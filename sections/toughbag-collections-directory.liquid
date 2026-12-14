@@ -1,0 +1,207 @@
+{{ 'toughbag-collections.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'toughbag-collections.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign all_products_collection = collections['all']
+  assign catalog_collection = all_products_collection
+  assign all_products_url = routes.all_products_collection_url
+  if all_products_collection != blank
+    assign all_products_url = all_products_collection.url
+  endif
+  if request.page_type == 'collection' and collection != blank
+    assign catalog_collection = collection
+  endif
+  assign catalog_url = all_products_url
+  if catalog_collection != blank
+    assign catalog_url = catalog_collection.url
+  endif
+  assign is_specific_collection = false
+  if request.page_type == 'collection' and catalog_collection.handle != 'all'
+    assign is_specific_collection = true
+  endif
+  assign capacities = '13-gal|13 gallon,16-25-gal|16–25 gallon,30-33-gal|30–33 gallon,40-45-gal|40–45 gallon,50-gal|50 gallon,55-60-gal|55–60 gallon,65-gal|65 gallon,95-96-gal|95–96 gallon'
+  assign capacity_items = capacities | split: ','
+  assign applications = 'home-1|Kitchen,outdoor|Outdoor,storage|Storage,construction|Construction,landscaping|Landscaping,janitorial|Janitorial,public-sector|Public sector,biohazard|Biohazard'
+-%}
+
+<section id="ToughBagCollections-{{ section.id }}" class="tb-collections" aria-label="ToughBag collections">
+  <div class="tb-collections__container">
+    <section class="tb-collections__applications" aria-labelledby="tb-applications-title-{{ section.id }}">
+      <div class="tb-collections__section-heading">
+        <div>
+          <p class="tb-collections__eyebrow">Shop for the job</p>
+          <h1 id="tb-applications-title-{{ section.id }}">{%- if is_specific_collection -%}{{ catalog_collection.title | escape }}{%- else -%}Browse by application{%- endif -%}</h1>
+          {%- if is_specific_collection and catalog_collection.description != blank -%}
+            <p>{{ catalog_collection.description | strip_html | strip | truncate: 180 | escape }}</p>
+          {%- else -%}
+            <p>Choose a work area to find bags made for the cleanup.</p>
+          {%- endif -%}
+        </div>
+        <a href="{{ all_products_url }}" class="tb-collections__text-link">View all bags <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="tb-collections__application-grid">
+        {%- assign application_items = applications | split: ',' -%}
+        {%- for item in application_items -%}
+          {%- assign application_parts = item | split: '|' -%}
+          {%- assign application_collection = collections[application_parts[0]] -%}
+          {%- if application_collection != blank -%}
+            <a class="tb-collections__application-card" href="{{ application_collection.url }}">
+              <span class="tb-collections__application-image">
+                {%- if application_collection.featured_image != blank -%}
+                  {{ application_collection.featured_image | image_url: width: 220 | image_tag: widths: '110, 160, 220', sizes: '(min-width: 1000px) 76px, 64px', loading: 'lazy', alt: application_collection.title | escape }}
+                {%- else -%}
+                  <span class="tb-collections__application-initial" aria-hidden="true">{{ application_parts[1] | slice: 0 }}</span>
+                {%- endif -%}
+              </span>
+              <span class="tb-collections__application-copy">
+                <strong>{{ application_parts[1] | escape }}</strong>
+                <span>{{ application_collection.products_count }} products</span>
+              </span>
+              <span class="tb-collections__application-arrow" aria-hidden="true">→</span>
+            </a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </section>
+
+    <section id="tb-collection-products-{{ section.id }}" class="tb-collections__catalog" aria-labelledby="tb-products-title-{{ section.id }}">
+      <div class="tb-collections__catalog-heading">
+        <div>
+          <p class="tb-collections__eyebrow">Built for real work</p>
+          <h2 id="tb-products-title-{{ section.id }}">{%- if is_specific_collection -%}Shop {{ catalog_collection.title | escape }} bags{%- else -%}Shop ToughBag products{%- endif -%}</h2>
+          {%- if catalog_collection != blank -%}
+            <p>{{ catalog_collection.all_products_count }} products to compare by size, strength, and use.</p>
+          {%- else -%}
+            <p>Explore our bag collections and choose the right fit for your job.</p>
+          {%- endif -%}
+        </div>
+        <div class="tb-collections__catalog-tools">
+          <form class="tb-collections__search" action="{{ routes.search_url }}" method="get" role="search">
+            <label class="visually-hidden" for="tb-collection-search-{{ section.id }}">Search products</label>
+            <input id="tb-collection-search-{{ section.id }}" type="search" name="q" placeholder="Search by size, thickness, or product" value="{{ search.terms | escape }}">
+            <input type="hidden" name="type" value="product">
+            <button type="submit" aria-label="Search products"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"></circle><path d="m16 16 5 5"></path></svg></button>
+          </form>
+          {%- if catalog_collection != blank -%}
+            <form class="tb-collections__sort" action="{{ catalog_url }}" method="get">
+              <label for="tb-collection-sort-{{ section.id }}">Sort by</label>
+              <select id="tb-collection-sort-{{ section.id }}" name="sort_by" data-tb-auto-submit>
+                {%- assign active_sort = catalog_collection.sort_by | default: catalog_collection.default_sort_by -%}
+                {%- for option in catalog_collection.sort_options -%}
+                  <option value="{{ option.value | escape }}"{% if option.value == active_sort %} selected{% endif %}>{{ option.name | escape }}</option>
+                {%- endfor -%}
+              </select>
+            </form>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="tb-collections__catalog-layout">
+        <button class="tb-collections__filter-trigger" type="button" aria-controls="tb-filter-panel-{{ section.id }}" aria-expanded="false" data-tb-filter-open>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10m-7 6h4"></path></svg>Filter products
+        </button>
+        <div class="tb-collections__filter-backdrop" data-tb-filter-backdrop></div>
+        <aside id="tb-filter-panel-{{ section.id }}" class="tb-collections__filters" aria-label="Product filters" data-tb-filter-panel>
+          <div class="tb-collections__filter-mobile-head">
+            <strong>Filter products</strong>
+            <button type="button" aria-label="Close filters" data-tb-filter-close>×</button>
+          </div>
+          {%- if catalog_collection != blank and catalog_collection.filters != empty -%}
+            <form action="{{ catalog_url }}" method="get" class="tb-collections__filter-form">
+              {%- if catalog_collection.sort_by != blank -%}<input type="hidden" name="sort_by" value="{{ catalog_collection.sort_by | escape }}">{%- endif -%}
+              <div class="tb-collections__filter-top"><h3>Refine your bags</h3><a href="{{ catalog_url }}">Clear filters</a></div>
+              {%- for filter in catalog_collection.filters -%}
+                {%- case filter.type -%}
+                  {%- when 'list', 'boolean' -%}
+                    <details class="tb-collections__filter-group"{% if forloop.first %} open{% endif %}>
+                      <summary>{{ filter.label | escape }}<span aria-hidden="true">+</span></summary>
+                      <div class="tb-collections__filter-options">
+                        {%- for filter_value in filter.values -%}
+                          <label class="tb-collections__filter-option">
+                            <input type="checkbox" name="{{ filter_value.param_name | escape }}" value="{{ filter_value.value | escape }}"{% if filter_value.active %} checked{% endif %}{% if filter_value.count == 0 and filter_value.active == false %} disabled{% endif %}>
+                            <span>{{ filter_value.label | escape }}</span><small>{{ filter_value.count }}</small>
+                          </label>
+                        {%- endfor -%}
+                      </div>
+                    </details>
+                  {%- when 'price_range' -%}
+                    <details class="tb-collections__filter-group">
+                      <summary>{{ filter.label | escape }}<span aria-hidden="true">+</span></summary>
+                      <div class="tb-collections__price-range">
+                        <label><span>Minimum</span><input type="number" name="{{ filter.min_value.param_name }}" min="0" max="{{ filter.range_max | money_without_currency | replace: ',', '' }}" value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}" placeholder="0"></label>
+                        <label><span>Maximum</span><input type="number" name="{{ filter.max_value.param_name }}" min="0" max="{{ filter.range_max | money_without_currency | replace: ',', '' }}" value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}" placeholder="{{ filter.range_max | money_without_currency | replace: ',', '' }}"></label>
+                      </div>
+                    </details>
+                {%- endcase -%}
+              {%- endfor -%}
+              <button class="tb-collections__apply-filters" type="submit">Apply filters</button>
+              <p class="tb-collections__filter-note">Filters open the full product catalog with your selection.</p>
+            </form>
+          {%- else -%}
+            <div class="tb-collections__filter-fallback">
+              <div class="tb-collections__filter-top"><h3>Shop by capacity</h3></div>
+              {%- for item in capacity_items -%}
+                {%- assign capacity_parts = item | split: '|' -%}
+                {%- assign capacity_collection = collections[capacity_parts[0]] -%}
+                <a href="{% if capacity_collection != blank %}{{ capacity_collection.url }}{% else %}{{ routes.collections_url }}/{{ capacity_parts[0] }}{% endif %}">{{ capacity_parts[1] | escape }}<span aria-hidden="true">→</span></a>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </aside>
+
+        <div class="tb-collections__catalog-main">
+          {%- if catalog_collection != blank and catalog_collection.products_count > 0 -%}
+            {%- paginate catalog_collection.products by section.settings.products_per_page -%}
+              <div class="tb-collections__result-line">
+                <p>Showing <strong>{{ paginate.items }}</strong> of <strong>{{ catalog_collection.all_products_count }}</strong> products</p>
+                <a href="{{ all_products_url }}">View full catalog <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="tb-collections__product-grid">
+                {%- for product in catalog_collection.products -%}
+                  <div class="tb-collections__product-card">
+                    {%- render 'card-product',
+                      product: product,
+                      section_index: 3,
+                      index: forloop.index,
+                      enable_quick_add: true,
+                      enable_quick_view: false,
+                      show_type: true,
+                      show_price: true,
+                      image_sizes: '(min-width: 1400px) 360px, (min-width: 900px) 30vw, (min-width: 600px) 45vw, 100vw',
+                      pcard_style: 'card',
+                      parent_color_scheme: 'scheme-1'
+                    -%}
+                  </div>
+                {%- endfor -%}
+              </div>
+              {%- if paginate.pages > 1 -%}
+                <nav class="tb-collections__pagination" aria-label="Product pages">
+                  {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}" rel="prev">← Previous</a>{%- else -%}<span aria-disabled="true">← Previous</span>{%- endif -%}
+                  <span>Page {{ paginate.current_page }} of {{ paginate.pages }}</span>
+                  {%- if paginate.next -%}<a href="{{ paginate.next.url }}" rel="next">Next →</a>{%- else -%}<span aria-disabled="true">Next →</span>{%- endif -%}
+                </nav>
+              {%- endif -%}
+            {%- endpaginate -%}
+          {%- else -%}
+            <div class="tb-collections__empty"><h3>Browse ToughBag collections</h3><p>Choose a capacity or application above to find the right bag.</p><a href="{{ routes.collections_url }}">Explore collections →</a></div>
+          {%- endif -%}
+        </div>
+      </div>
+    </section>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ToughBag collections",
+  "tag": "section",
+  "class": "section-toughbag-collections",
+  "settings": [
+    { "type": "range", "id": "products_per_page", "label": "Products per page", "min": 8, "max": 24, "step": 4, "default": 16 },
+  ],
+  "presets": [
+    { "name": "ToughBag collections" }
+  ]
+}
+{% endschema %}

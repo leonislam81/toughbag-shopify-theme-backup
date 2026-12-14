@@ -1,0 +1,93 @@
+{% assign b2b_section_id = b2b_section.id | default: 'business-bulk-orders' %}
+{{ 'toughbag-b2b-business.css' | asset_url | stylesheet_tag }}
+
+<div class="tb-b2b" id="tb-b2b-{{ b2b_section_id }}">
+  <nav class="biz-crumbs biz-container" aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span><span aria-current="page">Business &amp; Bulk Orders</span>
+  </nav>
+
+  <section class="biz-hero">
+    <div class="biz-container biz-hero__inner">
+      <div>
+        <p class="eyebrow">{{ b2b_section.settings.hero_eyebrow | default: 'ToughBag for business' | escape }}</p>
+        <h1>{{ b2b_section.settings.hero_heading | default: 'Bulk trash bags for business, without the guesswork.' | escape }}</h1>
+        <p class="biz-hero__lead">{{ b2b_section.settings.hero_text | default: 'For facilities, contractors, and property teams, a better bulk order starts with the right spec. Match your can capacity, compare bag dimensions and thickness, then choose from the case and pallet options listed for each product.' | escape }}</p>
+        <div class="biz-hero__actions">
+          <a class="biz-button biz-button--primary" href="{{ collections['business'].url }}">{{ b2b_section.settings.primary_label | default: 'Browse business bags' | escape }} <span aria-hidden="true">→</span></a>
+          <a class="biz-button biz-button--outline" href="{{ pages['contact'].url }}">{{ b2b_section.settings.secondary_label | default: 'Talk through an order' | escape }}</a>
+        </div>
+        <ul class="biz-hero__proof" aria-label="ToughBag business order details">
+          <li><i aria-hidden="true">✓</i>Made in the USA</li>
+          <li><i aria-hidden="true">✓</i>Dimensions and thickness listed</li>
+          <li><i aria-hidden="true">✓</i>Per-bag prices on products</li>
+        </ul>
+      </div>
+
+      <aside class="biz-guide" aria-label="Bulk order checklist">
+        <div class="biz-guide__head">
+          <div><small>BUSINESS BUYING GUIDE</small><h2>Check these 4 details before ordering</h2></div>
+          <span class="biz-guide__tag">CASE → PALLET</span>
+        </div>
+        <div class="biz-guide__row"><span class="biz-guide__num">01</span><div><strong>Can capacity</strong><p>Use gallons as a starting point for the bin you need to line.</p></div></div>
+        <div class="biz-guide__row"><span class="biz-guide__num">02</span><div><strong>Bag dimensions</strong><p>Compare width and length with the can opening and height.</p></div></div>
+        <div class="biz-guide__row"><span class="biz-guide__num">03</span><div><strong>Thickness and use</strong><p>Review the listed mil rating alongside the cleanup type.</p></div></div>
+        <div class="biz-guide__row"><span class="biz-guide__num">04</span><div><strong>Case count and tier</strong><p>Check bags per case and the order quantities available for that item.</p></div></div>
+        <a class="biz-guide__link" href="{{ collections['all-trash-bags'].url }}">Browse all bag sizes <span aria-hidden="true">→</span></a>
+      </aside>
+    </div>
+  </section>
+
+  <div class="biz-ribbon"><div class="biz-container biz-ribbon__inner">
+    <div class="biz-ribbon__item"><b>01</b>Find the right capacity</div><div class="biz-ribbon__item"><b>02</b>Compare dimensions</div><div class="biz-ribbon__item"><b>03</b>Choose the strength</div><div class="biz-ribbon__item"><b>04</b>Order by case or pallet</div>
+  </div></div>
+
+  <section class="biz-block biz-block--white"><div class="biz-container">
+    <div class="biz-block__head"><p class="eyebrow">Start where you are</p><h2>What do you already know about your order?</h2><p>Choose the path that best matches your team’s next step. Each option takes you to existing ToughBag products or the team.</p></div>
+    <div class="biz-paths">
+      <a class="biz-path" href="{{ collections['all-trash-bags'].url }}"><span class="biz-path__kicker">I know the bin</span><h3>Start with capacity and fit</h3><p>Use your can size, then check bag width and length before selecting a liner.</p><span class="biz-path__go">Compare bag sizes →</span></a>
+      <a class="biz-path" href="{{ collections['business'].url }}"><span class="biz-path__kicker">I know the job</span><h3>Browse by bag type</h3><p>Compare commercial liners and contractor-grade bags by the specs shown on each product.</p><span class="biz-path__go">Browse business bags →</span></a>
+      <a class="biz-path" href="{{ pages['contact'].url }}"><span class="biz-path__kicker">I’m planning a larger order</span><h3>Ask our team a question</h3><p>Share the size, thickness, or order details you’re comparing and get help finding the right page.</p><span class="biz-path__go">Contact ToughBag →</span></a>
+    </div>
+  </div></section>
+
+  <section class="biz-block biz-block--soft"><div class="biz-container">
+    <div class="biz-block__head"><p class="eyebrow">Product selection notes</p><h2>Don’t choose on gallon capacity alone.</h2><p>For commercial trash bags, checking the full product spec helps your team compare products consistently across sites and bins.</p></div>
+    <div class="biz-spec-layout">
+      <div class="biz-spec-note"><small>THE SPECS THAT MATTER</small><h2>One product page. Four useful checks.</h2><p>Keep these details together when you’re comparing a current liner with a new option or preparing a case order.</p><a class="biz-button biz-button--primary" href="{{ routes.all_products_collection_url }}">View product catalog <span aria-hidden="true">→</span></a></div>
+      <div class="biz-spec-table"><div class="biz-spec-row"><strong>Capacity</strong><p>Match the stated gallon range to the can or toter you are lining.</p></div><div class="biz-spec-row"><strong>Bag dimensions</strong><p>Compare width × length with the container opening and depth; capacity by itself does not confirm fit.</p></div><div class="biz-spec-row"><strong>Thickness</strong><p>Use the mil rating to compare construction, together with the product description and cleanup needs.</p></div><div class="biz-spec-row"><strong>Pack &amp; price</strong><p>Check bags per case, price per case, per-bag cost, and any case or pallet tiers listed for that product.</p></div></div>
+    </div>
+  </div></section>
+
+  <section class="biz-block biz-block--white"><div class="biz-container">
+    <div class="biz-block__head"><p class="eyebrow">Plan a repeatable order</p><h2>A simple checklist for your purchasing team.</h2><p>Use the same details when comparing a new bag or restocking for a different location.</p></div>
+    <div class="biz-ops"><article class="biz-ops__step"><span>01 · LOCATION</span><h3>Which bins are you stocking?</h3><p>Note the can type and capacity for each area or site.</p></article><article class="biz-ops__step"><span>02 · FIT</span><h3>Confirm dimensions</h3><p>Record width and length, not just the gallon label.</p></article><article class="biz-ops__step"><span>03 · SPEC</span><h3>Keep thickness consistent</h3><p>Compare the mil rating and product description to your use.</p></article><article class="biz-ops__step"><span>04 · QUANTITY</span><h3>Check the price tiers</h3><p>Match bags per case to the case or pallet option you need.</p></article></div>
+  </div></section>
+
+  <section class="biz-block biz-block--soft"><div class="biz-container">
+    <div class="biz-block__head"><p class="eyebrow">Shop by work</p><h2>Find bags for the work your team handles.</h2><p>Start with a product family, then compare the exact dimensions, thickness, and order tiers on the product page.</p></div>
+    <div class="biz-uses">
+      <article class="biz-use"><div class="biz-use__top"><span class="biz-use__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V7l8-4 8 4v13M8 20v-6h8v6M8 9h.01M12 9h.01M16 9h.01"/></svg></span><span>Facilities &amp; janitorial</span></div><p>Browse everyday and high-density liners for bins across offices, schools, and shared spaces.</p><a href="{{ routes.all_products_collection_url }}">Browse liner options →</a></article>
+      <article class="biz-use"><div class="biz-use__top"><span class="biz-use__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 20 9-16 9 16H3Z"/><path d="M8 20v-5h8v5M12 9v2"/></svg></span><span>Contractors &amp; job sites</span></div><p>Compare contractor-grade bags by capacity, thickness, case count, and listed dimensions.</p><a href="{{ collections['business'].url }}">Shop contractor bags →</a></article>
+      <article class="biz-use"><div class="biz-use__top"><span class="biz-use__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-5h6v5M8 10h.01M16 10h.01"/></svg></span><span>Property &amp; grounds teams</span></div><p>Look at larger-capacity bags for outdoor bins and grounds cleanup, then confirm the fit by dimensions.</p><a href="{{ collections['outdoor'].url }}">Explore outdoor bags →</a></article>
+    </div>
+  </div></section>
+
+  <section class="biz-volume"><div class="biz-container biz-volume__inner">
+    <div><p class="eyebrow">Case and pallet options</p><h2>See the actual price breaks for each bag.</h2><p>Order tiers vary by product. Product pages show the available case quantities and per-bag cost, so you can compare the item before adding it to your cart.</p><p class="biz-volume__shipping"><a href="{{ shop.shipping_policy.url }}">Review shipping information →</a></p></div>
+    <div class="biz-volume__points"><article class="biz-volume__point"><small>PRODUCT PAGE</small><h3>Choose a bag</h3><p>Check its capacity, measurements, thickness, and case pack.</p></article><article class="biz-volume__point"><small>ORDER TIERS</small><h3>Compare quantity</h3><p>Review the case or pallet options available on that item.</p></article><article class="biz-volume__point"><small>YOUR CART</small><h3>Confirm your order</h3><p>Add the selected tier and confirm current shipping details.</p></article><p class="biz-volume__foot">Shipping terms and eligibility can change; use the current shipping policy for the latest details.</p></div>
+  </div></section>
+
+  <section class="biz-logos"><div class="biz-container"><div class="biz-logos__head"><div><p class="eyebrow">Built for real work</p><h2>{{ b2b_section.settings.logos_heading | default: 'Trusted by businesses' | escape }}</h2></div><p>{{ b2b_section.settings.logos_text | default: 'Dependable bags for teams with a lot of work to get through.' | escape }}</p></div><div class="biz-logo-viewport" data-biz-logo-carousel role="region" aria-roledescription="carousel" aria-label="ToughBag customer logos"><ul class="biz-logo-track" data-biz-logo-track>
+    {% if b2b_section.blocks.size > 0 %}{% for block in b2b_section.blocks %}{% if block.settings.logo_url != blank %}<li class="biz-logo-card" {{ block.shopify_attributes }}><img src="{{ block.settings.logo_url | escape }}" alt="{{ block.settings.company_name | escape }}" width="320" height="120" loading="lazy" decoding="async"></li>{% endif %}{% endfor %}{% else %}<li class="biz-logo-card"><img src="https://toughbag.com/cdn/shop/files/customers_logos_0000_Layer-56-copy.png?v=1791557853&width=320" alt="American Airlines" width="320" height="120" loading="lazy" decoding="async"></li><li class="biz-logo-card"><img src="https://toughbag.com/cdn/shop/files/customers_logos_0001_Layer-55.png?v=1791557853&width=320" alt="SpaceX" width="320" height="120" loading="lazy" decoding="async"></li><li class="biz-logo-card"><img src="https://toughbag.com/cdn/shop/files/customers_logos_0011_Layer-44.png?v=1791557853&width=320" alt="Chevron" width="320" height="120" loading="lazy" decoding="async"></li><li class="biz-logo-card"><img src="https://toughbag.com/cdn/shop/files/customers_logos_0004_Layer-48.png?v=1791557853&width=320" alt="Harley-Davidson" width="320" height="120" loading="lazy" decoding="async"></li><li class="biz-logo-card"><img src="https://toughbag.com/cdn/shop/files/customers_logos_0007_Whole_Foods_Market_201x_logo_svg.png?v=1791557853&width=320" alt="Whole Foods Market" width="320" height="120" loading="lazy" decoding="async"></li><li class="biz-logo-card"><img src="https://toughbag.com/cdn/shop/files/customers_logos_0002_Layer-54.png?v=1791557853&width=320" alt="UPS" width="320" height="120" loading="lazy" decoding="async"></li><li class="biz-logo-card"><img src="https://toughbag.com/cdn/shop/files/customers_logos_0005_Layer-57.png?v=1791557853&width=320" alt="Harvard University" width="320" height="120" loading="lazy" decoding="async"></li><li class="biz-logo-card"><img src="https://toughbag.com/cdn/shop/files/customers_logos_0006_Layer-56.png?v=1791557853&width=320" alt="The New York Times" width="320" height="120" loading="lazy" decoding="async"></li><li class="biz-logo-card"><img src="https://toughbag.com/cdn/shop/files/customers_logos_0008_Layer-47.png?v=1791557853&width=320" alt="U.S. Air Force" width="320" height="120" loading="lazy" decoding="async"></li><li class="biz-logo-card"><img src="https://toughbag.com/cdn/shop/files/customers_logos_0010_Layer-45.png?v=1791557853&width=320" alt="Planet Fitness" width="320" height="120" loading="lazy" decoding="async"></li><li class="biz-logo-card"><img src="https://toughbag.com/cdn/shop/files/customers_logos_0003_Layer-58.png?v=1791557853&width=320" alt="Georgia-Pacific" width="320" height="120" loading="lazy" decoding="async"></li><li class="biz-logo-card"><img src="https://toughbag.com/cdn/shop/files/customers_logos_0009_Layer-46.png?v=1791557853&width=320" alt="RAC" width="320" height="120" loading="lazy" decoding="async"></li>{% endif %}
+  </ul></div></div></section>
+
+  <section class="biz-block biz-block--faq"><div class="biz-container biz-faq">
+    <div class="biz-faq__lead"><p class="eyebrow">Business order help</p><h2>Answers before you place the order.</h2><p>For a product-specific question, send the size or product you’re comparing to our team.</p><a class="biz-faq__contact" href="{{ pages['contact'].url }}">Contact ToughBag →</a></div>
+    <div class="biz-faq__items"><details><summary>Why check dimensions if I already know the gallon size?</summary><p>Gallon capacity is a useful starting point, but bag dimensions help confirm that the liner can fit over the can opening and reach the needed depth.</p></details><details><summary>How should I compare thickness?</summary><p>Compare the mil rating and product description with the type of cleanup you handle. If you are unsure between options, contact our team with your use case.</p></details><details><summary>Do all bags have the same case and pallet quantities?</summary><p>No. Available pack sizes and price tiers depend on the product. Check the product page for its current options.</p></details><details><summary>Where can I see shipping terms for bulk orders?</summary><p>See the current <a href="{{ shop.shipping_policy.url }}">shipping policy</a> for eligibility, costs, and timing details.</p></details></div>
+  </div></section>
+
+  <section class="biz-closing"><div class="biz-container"><div class="biz-closing__panel"><div><p class="eyebrow">Ready to compare?</p><h2>Build your next order from the product specs.</h2><p>Browse business bags, check the fit, and review current case or pallet pricing.</p></div><a class="biz-button biz-button--primary" href="{{ collections['business'].url }}">Browse business bags <span aria-hidden="true">→</span></a></div></div></section>
+</div>
+
+<script src="{{ 'toughbag-b2b-business.js' | asset_url }}" defer></script>
+

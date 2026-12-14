@@ -1,0 +1,49 @@
+{%- if page.handle == 'business-bulk-orders' -%}
+  {% render 'b2b-business-content', b2b_section: blank %}
+{%- elsif page.handle != 'about-us' -%}
+  <section class="tb-content-page" aria-labelledby="tb-content-title-{{ section.id }}">
+    <div class="tb-content-page__container">
+      <nav class="tb-content-page__breadcrumb" aria-label="Breadcrumb">
+        <a href="{{ routes.root_url }}">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{{ page.title | escape }}</span>
+      </nav>
+
+      <header class="tb-content-page__heading">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="tb-content-page__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        <h1 id="tb-content-title-{{ section.id }}">{{ page.title | escape }}</h1>
+      </header>
+
+      {%- if page.content != blank -%}
+        <article class="tb-content-page__article">
+          <div class="tb-content-page__body rte">
+            {{ page.content }}
+          </div>
+        </article>
+      {%- endif -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Content page",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "Help & information"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Content page"
+    }
+  ]
+}
+{% endschema %}

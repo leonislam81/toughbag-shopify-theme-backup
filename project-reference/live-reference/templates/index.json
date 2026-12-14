@@ -1,0 +1,2446 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "image_with_text_rxpR9r": {
+      "type": "image-with-text",
+      "blocks": {
+        "badge_AB9Fc8": {
+          "type": "badge",
+          "disabled": true,
+          "settings": {
+            "color_scheme": "",
+            "text": "image with text - spinning text -",
+            "position_mobile": "right"
+          }
+        },
+        "subheading_rBVie4": {
+          "type": "subheading",
+          "disabled": true,
+          "settings": {
+            "subheading": "Add a tagline"
+          }
+        },
+        "heading_bppzWc": {
+          "type": "heading",
+          "settings": {
+            "heading": "Trash bags for every need",
+            "highlight_style": "none",
+            "highlight_font_style": "normal",
+            "highlight_style_color": "",
+            "highlight_text_color": "",
+            "heading_size": "hd2"
+          }
+        },
+        "text_D6nD6E": {
+          "type": "text",
+          "settings": {
+            "text": "<p>It doesn't matter what job you have ahead of you. We got the bag you need.</p>",
+            "subtext_color": true
+          }
+        },
+        "button_tbfPAd": {
+          "type": "button",
+          "settings": {
+            "button_label": "Explore Collections",
+            "button_link": "shopify://collections",
+            "button_style": "btn--primary",
+            "button_icon": "none"
+          }
+        }
+      },
+      "block_order": [
+        "badge_AB9Fc8",
+        "subheading_rBVie4",
+        "heading_bppzWc",
+        "text_D6nD6E",
+        "button_tbfPAd"
+      ],
+      "custom_css": [
+        ".section--padding {--section-padding-bottom-mobile: 32px;}"
+      ],
+      "name": "t:sections.image-with-text.name",
+      "settings": {
+        "container": "full",
+        "color_scheme": "scheme-11",
+        "image": "shopify://shop_images/header_toughbag_web3.png",
+        "image_position": "right",
+        "image_width": 60,
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "center",
+        "mobile_content_alignment": "center",
+        "show_section_divider": false,
+        "divider_width": "full",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "buttons_with_icon_cAmzYx": {
+      "type": "buttons-with-icon",
+      "blocks": {
+        "button_item_WiMtrK": {
+          "type": "button_item",
+          "settings": {
+            "button_label": "13 GAL",
+            "button_link": "shopify://collections/13-gal",
+            "icon": "check"
+          }
+        },
+        "button_item_HwfYnY": {
+          "type": "button_item",
+          "settings": {
+            "button_label": "16-25 GAL",
+            "button_link": "shopify://collections/16-25-gal",
+            "icon": "check"
+          }
+        },
+        "button_item_g8E6cR": {
+          "type": "button_item",
+          "settings": {
+            "button_label": "30-33 GAL",
+            "button_link": "shopify://collections/30-33-gal",
+            "icon": "check"
+          }
+        },
+        "button_item_ALzt3J": {
+          "type": "button_item",
+          "disabled": true,
+          "settings": {
+            "button_label": "33 GAL",
+            "button_link": "shopify://collections/33-gal",
+            "icon": "check"
+          }
+        },
+        "button_item_6DY9Wk": {
+          "type": "button_item",
+          "disabled": true,
+          "settings": {
+            "button_label": "42 GAL",
+            "button_link": "shopify://collections/42-gal",
+            "icon": "check"
+          }
+        },
+        "button_item_DFAWhd": {
+          "type": "button_item",
+          "settings": {
+            "button_label": "40-45 GAL",
+            "button_link": "shopify://collections/40-45-gal",
+            "icon": "check"
+          }
+        },
+        "button_item_gkxKPU": {
+          "type": "button_item",
+          "disabled": true,
+          "settings": {
+            "button_label": "45 GAL",
+            "button_link": "shopify://collections/45-gal",
+            "icon": "check"
+          }
+        },
+        "button_item_Ubwa7t": {
+          "type": "button_item",
+          "settings": {
+            "button_label": "50 GAL",
+            "button_link": "shopify://collections/50-gal",
+            "icon": "check"
+          }
+        },
+        "button_item_9eYJ79": {
+          "type": "button_item",
+          "settings": {
+            "button_label": "55-60 GAL",
+            "button_link": "shopify://collections/55-60-gal",
+            "icon": "check"
+          }
+        },
+        "button_item_P7XzEW": {
+          "type": "button_item",
+          "settings": {
+            "button_label": "64-65 GAL",
+            "button_link": "shopify://collections/65-gal",
+            "icon": "check"
+          }
+        },
+        "button_item_Q7QxEN": {
+          "type": "button_item",
+          "settings": {
+            "button_label": "95-96 GAL",
+            "button_link": "shopify://collections/95-96-gal",
+            "icon": "check"
+          }
+        }
+      },
+      "block_order": [
+        "button_item_WiMtrK",
+        "button_item_HwfYnY",
+        "button_item_g8E6cR",
+        "button_item_ALzt3J",
+        "button_item_6DY9Wk",
+        "button_item_DFAWhd",
+        "button_item_gkxKPU",
+        "button_item_Ubwa7t",
+        "button_item_9eYJ79",
+        "button_item_P7XzEW",
+        "button_item_Q7QxEN"
+      ],
+      "custom_css": [
+        "@media (max-width: 767.98px) {.button-list__items {display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; } .button-list__item, .button-item, .button-item__inner {width: 100% !important; } .button-item__inner {justify-content: center; }}",
+        "@media (max-width: 767.98px) {.section__content {display: block !important; width: 100% !important; } .button-list__items {margin: 0 !important; }}",
+        "@media (max-width: 767.98px) {.section__heading {line-height: 1 !important; }}"
+      ],
+      "name": "t:sections.buttons-with-icon.name",
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-2",
+        "section_header_alignment": "center",
+        "section_header_alignment_mobile": "inherit",
+        "subheading": "",
+        "heading": "SHOP BY CAPACITY",
+        "highlight_style": "none",
+        "highlight_font_style": "italic",
+        "highlight_style_color": "#ff7700",
+        "highlight_text_color": "",
+        "heading_size": "hd1",
+        "item_alignment": "center",
+        "item_button_style": "btn--primary",
+        "item_button_font": "heading",
+        "enable_slider": true,
+        "swipe_on_mobile": false,
+        "show_section_divider": false,
+        "divider_width": "fixed",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "collection_list_8ip3cz": {
+      "type": "collection-list",
+      "blocks": {
+        "featured_collection_Hdwf84": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "home-1",
+            "image": "shopify://shop_images/kitchen_lifestyle_7ee06e84-5042-47d8-a53e-c7378d4a911d.jpg",
+            "title": "KITCHEN"
+          }
+        },
+        "featured_collection_jh6MtU": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "outdoor",
+            "title": "OUTDOOR"
+          }
+        },
+        "featured_collection_AcAHKB": {
+          "type": "featured_collection",
+          "disabled": true,
+          "settings": {
+            "collection": "bathroom",
+            "title": "BATHROOM"
+          }
+        },
+        "featured_collection_nbALUe": {
+          "type": "featured_collection",
+          "disabled": true,
+          "settings": {
+            "collection": "hospitality",
+            "title": "HOSPITALITY"
+          }
+        },
+        "featured_collection_zLjWVh": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "storage",
+            "title": "STORAGE"
+          }
+        },
+        "featured_collection_GAfPaF": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "construction",
+            "title": "CONSTRUCTION"
+          }
+        },
+        "featured_collection_YE9A4w": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "landscaping",
+            "title": "LANDSCAPING"
+          }
+        },
+        "featured_collection_ag8fGH": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "janitorial",
+            "title": "JANITORIAL"
+          }
+        },
+        "featured_collection_9TJwNg": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "public-sector",
+            "title": "PUBLIC SECTOR"
+          }
+        },
+        "featured_collection_hwxRt4": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "biohazard",
+            "image": "shopify://shop_images/quirofano_lifrstyle.jpg",
+            "title": "BIOHAZARD"
+          }
+        }
+      },
+      "block_order": [
+        "featured_collection_Hdwf84",
+        "featured_collection_jh6MtU",
+        "featured_collection_AcAHKB",
+        "featured_collection_nbALUe",
+        "featured_collection_zLjWVh",
+        "featured_collection_GAfPaF",
+        "featured_collection_YE9A4w",
+        "featured_collection_ag8fGH",
+        "featured_collection_9TJwNg",
+        "featured_collection_hwxRt4"
+      ],
+      "custom_css": [
+        "@media (max-width: 767.98px) {.collection-card__title {font-family: \"Encode Sans Semi Condensed\", Montserrat, sans-serif !important; font-weight: 700 !important; font-size: min(16px, 4.3vw) !important; white-space: nowrap; }}"
+      ],
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "",
+        "section_header_alignment": "center",
+        "section_header_alignment_mobile": "inherit",
+        "subheading": "",
+        "heading": "EXPLORE COLLECTIONS",
+        "highlight_style": "none",
+        "highlight_font_style": "italic",
+        "highlight_style_color": "",
+        "highlight_text_color": "",
+        "heading_size": "h2",
+        "description": "",
+        "text_size": "text-base",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "btn--underline",
+        "button_icon": "none",
+        "card_color_scheme": "",
+        "card_style": "card",
+        "card_heading_size": "h5",
+        "card_text_line_limit": "none",
+        "card_image_ratio": "4/3",
+        "card_image_width": "full",
+        "card_image_padding": "none",
+        "rounded_card_image": false,
+        "card_show_border": false,
+        "mobile_layout": "vertical",
+        "columns_desktop": 4,
+        "column_gap": "medium",
+        "row_gap": "medium",
+        "grid_bordered": false,
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 30,
+        "padding_bottom": 30,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "collection_list_slider_6qbNfj": {
+      "type": "collection-list-slider",
+      "blocks": {
+        "featured_collection_L9N3Tg": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "home-1",
+            "image": "shopify://shop_images/kitchen_c2e0267a-0744-4846-85fd-c74bb081b50f.jpg",
+            "title": "Kitchen"
+          }
+        },
+        "featured_collection_gxdACj": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "outdoor",
+            "image": "shopify://shop_images/outdoors_c10a5433-81f0-424b-a6d2-23ae24b75fe0.jpg",
+            "title": "Outdoor"
+          }
+        },
+        "featured_collection_jQXtir": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "bathroom",
+            "image": "shopify://shop_images/bathroom_65cc6474-d435-43e6-9b55-75e9c6ed4f53.jpg",
+            "title": "Bathroom"
+          }
+        },
+        "featured_collection_4H9LzM": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "hospitality",
+            "image": "shopify://shop_images/hospitality_0417e2fe-4e84-4308-949b-34ca72f7892f.jpg",
+            "title": "Hospitality"
+          }
+        },
+        "featured_collection_jMA9xm": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "storage",
+            "image": "shopify://shop_images/storage_e52e5675-e629-4e0c-8bea-9c86c86d229a.jpg",
+            "title": "Storage"
+          }
+        },
+        "featured_collection_J6hxH9": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "construction",
+            "image": "shopify://shop_images/construction_cd858e06-a6d8-4dfd-8b51-61524aa68879.jpg",
+            "title": "Construction"
+          }
+        },
+        "featured_collection_HwzPfD": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "landscaping",
+            "image": "shopify://shop_images/gardening_dd402b36-859d-44f6-a87f-88eb436b94ff.jpg",
+            "title": "Landscaping"
+          }
+        },
+        "featured_collection_GW3kAL": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "janitorial",
+            "image": "shopify://shop_images/janitor_f904299f-67e3-41a9-b1f3-c6263f6a2bd9.jpg",
+            "title": "Janitorial"
+          }
+        },
+        "featured_collection_J6V8fx": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "public-sector",
+            "image": "shopify://shop_images/public_1e240094-d710-4371-a984-af5521ce6963.jpg",
+            "title": "Public Sector"
+          }
+        },
+        "featured_collection_QhJ4HW": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "biohazard",
+            "image": "shopify://shop_images/biohazard_96abca5e-70b2-4e76-a9ef-5157df6d20a8.jpg",
+            "title": "Biohazard"
+          }
+        }
+      },
+      "block_order": [
+        "featured_collection_L9N3Tg",
+        "featured_collection_gxdACj",
+        "featured_collection_jQXtir",
+        "featured_collection_4H9LzM",
+        "featured_collection_jMA9xm",
+        "featured_collection_J6hxH9",
+        "featured_collection_HwzPfD",
+        "featured_collection_GW3kAL",
+        "featured_collection_J6V8fx",
+        "featured_collection_QhJ4HW"
+      ],
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "",
+        "section_header_alignment": "center",
+        "section_header_alignment_mobile": "center",
+        "subheading": "",
+        "heading": "",
+        "highlight_style": "none",
+        "highlight_font_style": "italic",
+        "highlight_style_color": "",
+        "highlight_text_color": "",
+        "heading_size": "h1",
+        "description": "",
+        "text_size": "text-base",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "btn--underline",
+        "button_icon": "none",
+        "card_color_scheme": "",
+        "card_style": "standard",
+        "card_heading_size": "text-base",
+        "card_image_ratio": "1/1",
+        "card_image_width": "medium",
+        "card_image_padding": "none",
+        "rounded_card_image": true,
+        "mobile_layout": "vertical",
+        "carousel_item_size": "fixed",
+        "columns_desktop": 10,
+        "carousel_control_color_scheme": "",
+        "padding_top": 28,
+        "padding_bottom": 0,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "slideshow_q3U4Jn": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_JhU8hg": {
+          "type": "slide",
+          "settings": {
+            "color_scheme": "scheme-inverse",
+            "background": "shopify://shop_images/canliners_6b94b1f7-169f-46ea-8d54-767bd4a38dac.jpg",
+            "image_overlay_opacity": 20,
+            "content_position": "middle-center",
+            "text_alignment": "center",
+            "subheading": "Made To Fit",
+            "title": "Choose Your Liner",
+            "highlight_style": "none",
+            "highlight_font_style": "italic",
+            "highlight_style_color": "",
+            "highlight_text_color": "",
+            "heading_size": "hd1",
+            "description": "",
+            "description_size": "text-base",
+            "button_label": "Shop collection",
+            "button_link": "shopify://collections/liners",
+            "button_style": "btn--primary",
+            "button_icon": "none",
+            "enable_preload_image": true
+          }
+        },
+        "slide_U9bPyj": {
+          "type": "slide",
+          "settings": {
+            "color_scheme": "scheme-inverse",
+            "background": "shopify://shop_images/bins_08ba4a8d-d8b9-4adc-b38f-8f45d2b1ab28.jpg",
+            "image_overlay_opacity": 30,
+            "content_position": "middle-center",
+            "text_alignment": "center",
+            "subheading": "Different Options",
+            "title": "There Is a Size For Every Need",
+            "highlight_style": "none",
+            "highlight_font_style": "italic",
+            "highlight_style_color": "",
+            "highlight_text_color": "",
+            "heading_size": "hd1",
+            "description": "",
+            "description_size": "text-base",
+            "button_label": "Explore collections",
+            "button_link": "shopify://collections",
+            "button_style": "btn--primary",
+            "button_icon": "none",
+            "enable_preload_image": false
+          }
+        },
+        "slide_cQ6eF8": {
+          "type": "slide",
+          "settings": {
+            "color_scheme": "scheme-inverse",
+            "background": "shopify://shop_images/cover_web_030b3746-233b-40c8-9c86-c4328216ea2d.jpg",
+            "image_overlay_opacity": 0,
+            "content_position": "middle-center",
+            "text_alignment": "center",
+            "subheading": "",
+            "title": "",
+            "highlight_style": "none",
+            "highlight_font_style": "italic",
+            "highlight_style_color": "",
+            "highlight_text_color": "",
+            "heading_size": "hd1",
+            "description": "",
+            "description_size": "text-base",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "btn--primary",
+            "button_icon": "none",
+            "enable_preload_image": false
+          }
+        }
+      },
+      "block_order": [
+        "slide_JhU8hg",
+        "slide_U9bPyj",
+        "slide_cQ6eF8"
+      ],
+      "disabled": true,
+      "settings": {
+        "container": "full",
+        "slide_height": "large",
+        "show_controls": true,
+        "autoplay": true,
+        "autoplay_delay": 6,
+        "show_text_below": false,
+        "text_alignment_mobile": "center",
+        "accessibility_info": "Slideshow about our brand"
+      }
+    },
+    "featured_collection_RWUfH9": {
+      "type": "featured-collection",
+      "blocks": {
+        "collection_tqdqYc": {
+          "type": "collection",
+          "settings": {
+            "collection": "best-sellers",
+            "title": "",
+            "show_banner": false,
+            "color_scheme": "",
+            "card_link": "",
+            "image_overlay_opacity": 0,
+            "content_position": "top-left",
+            "content_alignment": "left",
+            "subheading": "",
+            "subheading_style": "",
+            "heading": "Collections",
+            "highlight_style": "none",
+            "highlight_font_style": "italic",
+            "highlight_style_color": "",
+            "highlight_text_color": "",
+            "heading_size": "h2",
+            "heading_size_mobile": "inherit",
+            "heading_size_custom": 18,
+            "description": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--primary",
+            "button_icon": "none"
+          }
+        }
+      },
+      "block_order": [
+        "collection_tqdqYc"
+      ],
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-1",
+        "section_header_alignment": "center",
+        "section_header_alignment_mobile": "inherit",
+        "subheading": "",
+        "heading": "BEST SELLERS",
+        "highlight_style": "none",
+        "highlight_font_style": "normal",
+        "highlight_style_color": "",
+        "highlight_text_color": "",
+        "heading_size": "h2",
+        "description": "<p>Our customer's most wanted</p>",
+        "text_size": "text-base",
+        "button_label": "Shop All Products",
+        "button_link": "shopify://collections",
+        "button_style": "btn--plain",
+        "button_icon": "caret-right",
+        "limit": 5,
+        "columns": 5,
+        "column_gap": "medium",
+        "row_gap": "inherit",
+        "enable_slider": true,
+        "content_overflow": true,
+        "navigation_position": "bottom",
+        "pcard_image_ratio": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "show_progress_bar": true,
+        "padding_top": 30,
+        "padding_bottom": 30,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "lookbook_banner_9zhAPh": {
+      "type": "lookbook-banner",
+      "blocks": {
+        "hotspot_TjYNfr": {
+          "type": "hotspot",
+          "settings": {
+            "image": "shopify://shop_images/small_pedal.jpg",
+            "heading": "<a href=\"/collections/13-gal\" title=\"13 GAL\">13 GAL TALL KITCHEN BINS</a>",
+            "description": "",
+            "top": 42,
+            "left": 6,
+            "top_mobile": 13,
+            "left_mobile": 0
+          }
+        },
+        "hotspot_pfzd9B": {
+          "type": "hotspot",
+          "settings": {
+            "image": "shopify://shop_images/slim.jpg",
+            "heading": "<a href=\"/collections/16-25-gal\" title=\"16-25 GAL\">16-25 GAL ROUND & SQUARE CANS</a>",
+            "description": "",
+            "top": 80,
+            "left": 16,
+            "top_mobile": 90,
+            "left_mobile": 13
+          }
+        },
+        "hotspot_hPprnd": {
+          "type": "hotspot",
+          "settings": {
+            "image": "shopify://shop_images/square.jpg",
+            "heading": "<a href=\"/collections/30-33-gal\" title=\"30-33 GAL\">30-33 GAL ROUND & SQUARE CANS</a>",
+            "description": "",
+            "top": 35,
+            "left": 22,
+            "top_mobile": 13,
+            "left_mobile": 21
+          }
+        },
+        "hotspot_AyBpd8": {
+          "type": "hotspot",
+          "settings": {
+            "image": "shopify://shop_images/rounded.jpg",
+            "heading": "<a href=\"/collections/33-gal\" title=\"33 GAL\">33 GAL CANS</a>",
+            "description": "",
+            "top": 72,
+            "left": 31,
+            "top_mobile": 90,
+            "left_mobile": 30
+          }
+        },
+        "hotspot_fXFT6y": {
+          "type": "hotspot",
+          "settings": {
+            "image": "shopify://shop_images/park.jpg",
+            "heading": "<a href=\"/collections/42-gal\" title=\"42 GAL\">42 GAL CANS</a>",
+            "description": "",
+            "top": 32,
+            "left": 39,
+            "top_mobile": 9,
+            "left_mobile": 38
+          }
+        },
+        "hotspot_adWPVc": {
+          "type": "hotspot",
+          "settings": {
+            "image": "shopify://shop_images/brute.jpg",
+            "heading": "<a href=\"/collections/40-45-gal\" title=\"40-45 GAL\">40-45 GAL CANS & BINS</a>",
+            "description": "",
+            "top": 70,
+            "left": 48,
+            "top_mobile": 90,
+            "left_mobile": 48
+          }
+        },
+        "hotspot_zeiCX9": {
+          "type": "hotspot",
+          "settings": {
+            "image": "shopify://shop_images/wheeled.jpg",
+            "heading": "<a href=\"/collections/50-gal\" title=\"50 GAL\">50 GAL CANS & BINS</a>",
+            "description": "",
+            "top": 25,
+            "left": 54,
+            "top_mobile": 6,
+            "left_mobile": 54
+          }
+        },
+        "hotspot_apTGL8": {
+          "type": "hotspot",
+          "settings": {
+            "image": "shopify://shop_images/contractor_drum.jpg",
+            "heading": "<a href=\"/collections/55-60-gal\" title=\"55-60 GAL\">55-60 GAL CANS & 55 GAL DRUMS</a>",
+            "description": "",
+            "top": 70,
+            "left": 66,
+            "top_mobile": 90,
+            "left_mobile": 67
+          }
+        },
+        "hotspot_43c3NM": {
+          "type": "hotspot",
+          "settings": {
+            "image": "shopify://shop_images/tote.jpg",
+            "heading": "<a href=\"/collections/65-gal\" title=\"64-65 GAL\">64-65 GAL WHEELED TOTERS, CARTS & CANS</a>",
+            "description": "",
+            "top": 19,
+            "left": 70,
+            "top_mobile": 2,
+            "left_mobile": 72
+          }
+        },
+        "hotspot_VzVKPM": {
+          "type": "hotspot",
+          "settings": {
+            "image": "shopify://shop_images/recycling_95.jpg",
+            "heading": "<a href=\"/collections/95-96-gal\" title=\"95-96 GAL\">95-96 GAL TOTERS & WHEELED CARTS</a>",
+            "description": "",
+            "top": 42,
+            "left": 86,
+            "top_mobile": 40,
+            "left_mobile": 97
+          }
+        }
+      },
+      "block_order": [
+        "hotspot_TjYNfr",
+        "hotspot_pfzd9B",
+        "hotspot_hPprnd",
+        "hotspot_AyBpd8",
+        "hotspot_fXFT6y",
+        "hotspot_adWPVc",
+        "hotspot_zeiCX9",
+        "hotspot_apTGL8",
+        "hotspot_43c3NM",
+        "hotspot_VzVKPM"
+      ],
+      "custom_css": [
+        "@media (max-width: 767.98px) {.section__heading {line-height: 1 !important; }}"
+      ],
+      "name": "t:sections.banner-with-hotspots.name",
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-2",
+        "section_header_alignment": "center",
+        "section_header_alignment_mobile": "inherit",
+        "subheading": "",
+        "heading": "TAP THE CAN. WE MATCH THE BAGS.",
+        "highlight_style": "none",
+        "highlight_font_style": "italic",
+        "highlight_style_color": "",
+        "highlight_text_color": "",
+        "heading_size": "hd1",
+        "description": "",
+        "description_size": "text-base",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "btn--underline",
+        "button_icon": "none",
+        "image": "shopify://shop_images/bins_transparent_cropped2.png",
+        "icon_style": "plus",
+        "icon_color": "light",
+        "card_color_scheme": "",
+        "show_section_divider": false,
+        "divider_width": "fixed",
+        "padding_top": 30,
+        "padding_bottom": 24
+      }
+    },
+    "custom_content_JxRy7x": {
+      "type": "custom-content",
+      "blocks": {
+        "image_card_mL7WWJ": {
+          "type": "image_card",
+          "settings": {
+            "color_scheme": "scheme-1",
+            "image": "shopify://shop_images/home.jpg",
+            "image_ratio": "adapt",
+            "image_overlay_opacity": 0,
+            "content_position": "split-bottom-button",
+            "content_alignment": "center",
+            "content_spacing": "extra-small",
+            "content_gap": "tight",
+            "card_link": "shopify://collections/home",
+            "subheading": "",
+            "subheading_style": "",
+            "heading": "HOME",
+            "highlight_style": "none",
+            "highlight_font_style": "italic",
+            "highlight_style_color": "",
+            "highlight_text_color": "",
+            "heading_size": "h2",
+            "heading_size_mobile": "inherit",
+            "heading_size_custom": 18,
+            "description": "",
+            "button_label": "Shop Now",
+            "button_style": "btn--primary",
+            "button_icon": "none",
+            "show_badge": false,
+            "badge_color_scheme": "scheme-3",
+            "badge_shape": "circle",
+            "badge_position": "top-right",
+            "badge_subtext": "Save",
+            "badge_text": "40%",
+            "color_scheme_mobile": "scheme-1",
+            "show_text_below": false,
+            "content_alignment_mobile": "center",
+            "width": "50%",
+            "alignment": "center",
+            "block_custom_class": "",
+            "enable_preload_image": false
+          }
+        },
+        "image_card_Vj69GM": {
+          "type": "image_card",
+          "settings": {
+            "color_scheme": "scheme-1",
+            "image": "shopify://shop_images/business.jpg",
+            "image_ratio": "adapt",
+            "image_overlay_opacity": 0,
+            "content_position": "split-bottom-button",
+            "content_alignment": "center",
+            "content_spacing": "extra-small",
+            "content_gap": "tight",
+            "card_link": "shopify://collections/business-2",
+            "subheading": "",
+            "subheading_style": "",
+            "heading": "BUSINESS",
+            "highlight_style": "none",
+            "highlight_font_style": "italic",
+            "highlight_style_color": "",
+            "highlight_text_color": "",
+            "heading_size": "h2",
+            "heading_size_mobile": "inherit",
+            "heading_size_custom": 18,
+            "description": "",
+            "button_label": "Shop Now",
+            "button_style": "btn--primary",
+            "button_icon": "none",
+            "show_badge": false,
+            "badge_color_scheme": "scheme-8",
+            "badge_shape": "circle",
+            "badge_position": "top-right",
+            "badge_subtext": "Save",
+            "badge_text": "30%",
+            "color_scheme_mobile": "scheme-1",
+            "show_text_below": false,
+            "content_alignment_mobile": "left",
+            "width": "50%",
+            "alignment": "center",
+            "block_custom_class": "",
+            "enable_preload_image": false
+          }
+        }
+      },
+      "block_order": [
+        "image_card_mL7WWJ",
+        "image_card_Vj69GM"
+      ],
+      "disabled": true,
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "",
+        "enable_sticky_column": true,
+        "section_header_alignment": "center",
+        "section_header_alignment_mobile": "center",
+        "subheading": "",
+        "heading": "",
+        "highlight_style": "none",
+        "highlight_font_style": "italic",
+        "highlight_style_color": "",
+        "highlight_text_color": "",
+        "heading_size": "h3",
+        "description": "",
+        "text_size": "text-sm",
+        "column_gap": "medium",
+        "row_gap": "inherit",
+        "swipe_on_mobile": false,
+        "columns_mobile": "2",
+        "padding_top": 26,
+        "padding_bottom": 0,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "video_hero_rjXpYP": {
+      "type": "video-hero",
+      "blocks": {
+        "subheading_PPkP9f": {
+          "type": "subheading",
+          "disabled": true,
+          "settings": {
+            "subheading": "Add a tagline"
+          }
+        },
+        "heading_ePGFia": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "heading": "Video hero",
+            "highlight_style": "none",
+            "highlight_font_style": "italic",
+            "highlight_style_color": "",
+            "highlight_text_color": "",
+            "heading_size": "hd1"
+          }
+        }
+      },
+      "block_order": [
+        "subheading_PPkP9f",
+        "heading_ePGFia"
+      ],
+      "disabled": true,
+      "name": "t:sections.video-hero.name",
+      "settings": {
+        "container": "fixed",
+        "video": "shopify://files/videos/factory.mp4",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "description": "",
+        "video_height": "adapt",
+        "overlay_opacity": 0,
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "color_scheme": "",
+        "content_position": "middle-center",
+        "content_alignment": "center",
+        "video_mobile_height": "adapt",
+        "padding_top": 50,
+        "padding_bottom": 0,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "promotion_banner_VCkmzP": {
+      "type": "promotion-banner",
+      "blocks": {
+        "subheading_xKzbww": {
+          "type": "subheading",
+          "settings": {
+            "subheading": "Flash Sale now on!",
+            "subheading_icon": "none"
+          }
+        },
+        "timer_6FyFrY": {
+          "type": "timer",
+          "settings": {
+            "type": "evergreen",
+            "number_size": "h1",
+            "duration": "every_month",
+            "time": "2025/06/28 03:45 PM"
+          }
+        },
+        "text_QWap4d": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Save on best sellers + more</p>",
+            "text_color": "base-text"
+          }
+        },
+        "code_FWe4HN": {
+          "type": "code",
+          "settings": {
+            "discount_code": "FLASH30",
+            "button_label": "Use Code: FLASH30",
+            "button_style": "btn--primary",
+            "button_icon": "none"
+          }
+        }
+      },
+      "block_order": [
+        "subheading_xKzbww",
+        "timer_6FyFrY",
+        "text_QWap4d",
+        "code_FWe4HN"
+      ],
+      "disabled": true,
+      "settings": {
+        "container": "full",
+        "color_scheme": "scheme-info",
+        "layout": "horizontal",
+        "content_alignment": "center",
+        "content_alignment_mobile": "center",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "bag_price_finder_main": {
+      "type": "bag-price-finder",
+      "settings": {
+        "collection": "",
+        "promo_image": "shopify://shop_images/rolls.jpg",
+        "heading": "BUY MORE. PAY LESS.",
+        "subheading": "The more you buy, the less each bag costs.",
+        "bg": "#ff7a00",
+        "fg": "#ffffff",
+        "accent": "#000a4d"
+      }
+    },
+    "featured_collection_bdaamt": {
+      "type": "featured-collection",
+      "blocks": {
+        "collection_E83rKg": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "title": "Hot Items",
+            "show_banner": true,
+            "color_scheme": "scheme-2",
+            "card_link": "",
+            "banner_image": "shopify://shop_images/rolls.jpg",
+            "image_overlay_opacity": 0,
+            "content_position": "middle-center",
+            "content_alignment": "center",
+            "subheading": "",
+            "subheading_style": "",
+            "heading": "BUY MORE. PAY LESS.",
+            "highlight_style": "none",
+            "highlight_font_style": "normal",
+            "highlight_style_color": "",
+            "highlight_text_color": "",
+            "heading_size": "h1",
+            "heading_size_mobile": "inherit",
+            "heading_size_custom": 18,
+            "description": "<p>The more you pay, the less each bag costs.</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--primary",
+            "button_icon": "arrow-right"
+          }
+        }
+      },
+      "block_order": [
+        "collection_E83rKg"
+      ],
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-aae12640-0a30-4601-be75-75114da9df22",
+        "section_header_alignment": "center",
+        "section_header_alignment_mobile": "inherit",
+        "subheading": "",
+        "heading": "",
+        "highlight_style": "none",
+        "highlight_font_style": "italic",
+        "highlight_style_color": "",
+        "highlight_text_color": "#ff7700",
+        "heading_size": "h2",
+        "description": "",
+        "text_size": "text-base",
+        "button_label": "",
+        "button_link": "shopify://collections/new-arrivals",
+        "button_style": "btn--underline",
+        "button_icon": "none",
+        "limit": 4,
+        "columns": 5,
+        "column_gap": "medium",
+        "row_gap": "large",
+        "enable_slider": true,
+        "content_overflow": true,
+        "navigation_position": "bottom",
+        "pcard_image_ratio": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "show_progress_bar": true,
+        "padding_top": 22,
+        "padding_bottom": 30,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "custom_content_HPgFTK": {
+      "type": "custom-content",
+      "blocks": {
+        "image_card_with_product_qBJGcT": {
+          "type": "image_card_with_product",
+          "settings": {
+            "color_scheme": "scheme-inverse",
+            "image": "shopify://shop_images/71EmG2Lk5pL._AC_SL1500.jpg",
+            "image_ratio": "adapt",
+            "subheading": "",
+            "heading": "MULTIPURPOSE BAGS",
+            "highlight_style": "none",
+            "highlight_font_style": "italic",
+            "highlight_style_color": "",
+            "highlight_text_color": "",
+            "heading_size": "h1",
+            "description": "",
+            "button_label": "Shop",
+            "button_style": "btn--primary",
+            "button_icon": "none",
+            "product": "toughbag-55-gallon-trash-bags-55-60-gallon-trash-bags-heavy-duty-50-count-large-black-trash-can-liners-50-60-gal-for-contractors-commercial-and-lawn-made-in-usa",
+            "width": "25%",
+            "alignment": "center",
+            "block_custom_class": ""
+          }
+        },
+        "image_card_with_product_G77z3R": {
+          "type": "image_card_with_product",
+          "settings": {
+            "color_scheme": "scheme-inverse",
+            "image": "shopify://shop_images/71tlXvCVErL._AC_SL1500.jpg",
+            "image_ratio": "adapt",
+            "subheading": "",
+            "heading": "STORAGE BAGS",
+            "highlight_style": "none",
+            "highlight_font_style": "italic",
+            "highlight_style_color": "",
+            "highlight_text_color": "",
+            "heading_size": "h1",
+            "description": "",
+            "button_label": "Shop",
+            "button_style": "btn--primary",
+            "button_icon": "none",
+            "product": "55-gallon-trash-bags-3-mil-contractor-bags-large-trash-can-liners-38-x-58-for-55-60-gallon-trash-cans-outdoor-construction-lawn-custodian-landscape-leaf-made-in-usa-clear-50-count",
+            "width": "25%",
+            "alignment": "center",
+            "block_custom_class": ""
+          }
+        },
+        "image_card_with_product_3khACH": {
+          "type": "image_card_with_product",
+          "settings": {
+            "color_scheme": "scheme-inverse",
+            "image": "shopify://shop_images/TB5560BLK1001.2B.jpg",
+            "image_ratio": "adapt",
+            "subheading": "",
+            "heading": "HEAVY DUTY",
+            "highlight_style": "none",
+            "highlight_font_style": "italic",
+            "highlight_style_color": "",
+            "highlight_text_color": "",
+            "heading_size": "h1",
+            "description": "",
+            "button_label": "Shop",
+            "button_style": "btn--primary",
+            "button_icon": "none",
+            "product": "toughbag-55-60-gallon-trash-bags-100-count-black-58x38-1",
+            "width": "25%",
+            "alignment": "center",
+            "block_custom_class": ""
+          }
+        },
+        "image_card_with_product_dMnGc4": {
+          "type": "image_card_with_product",
+          "settings": {
+            "color_scheme": "scheme-inverse",
+            "image": "shopify://shop_images/0a774bc1.jpg",
+            "image_ratio": "adapt",
+            "subheading": "",
+            "heading": "LINERS",
+            "highlight_style": "none",
+            "highlight_font_style": "italic",
+            "highlight_style_color": "",
+            "highlight_text_color": "",
+            "heading_size": "h1",
+            "description": "",
+            "button_label": "Shop",
+            "button_style": "btn--primary",
+            "button_icon": "none",
+            "product": "toughbag-95-96-gallon-extra-large-trash-bags-61x68-black-garbage-bags-1-2-mil-thick-50-count-heavy-duty-outdoor-95-gallon-trash-bags-for-storage-custodial-landscape-made-in-usa",
+            "width": "25%",
+            "alignment": "center",
+            "block_custom_class": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_card_with_product_qBJGcT",
+        "image_card_with_product_G77z3R",
+        "image_card_with_product_3khACH",
+        "image_card_with_product_dMnGc4"
+      ],
+      "disabled": true,
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "",
+        "enable_sticky_column": false,
+        "section_header_alignment": "left",
+        "section_header_alignment_mobile": "inherit",
+        "subheading": "",
+        "heading": "",
+        "highlight_style": "none",
+        "highlight_font_style": "italic",
+        "highlight_style_color": "",
+        "highlight_text_color": "",
+        "heading_size": "h1",
+        "description": "",
+        "text_size": "text-base",
+        "column_gap": "2xs",
+        "row_gap": "large",
+        "swipe_on_mobile": true,
+        "columns_mobile": "1",
+        "padding_top": 40,
+        "padding_bottom": 0,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "collection_tabs_VexkkR": {
+      "type": "collection-tabs",
+      "blocks": {
+        "collection_kXyTe3": {
+          "type": "collection",
+          "settings": {
+            "collection": "recycling",
+            "title": "RECYCLE!",
+            "text": "<p>What do you have in mind to support the environment?</p>",
+            "button_label": "Shop Collection",
+            "button_style": "btn--primary",
+            "button_icon": "none"
+          }
+        },
+        "collection_qxfNFe": {
+          "type": "collection",
+          "disabled": true,
+          "settings": {
+            "collection": "",
+            "title": "",
+            "text": "",
+            "button_label": "Shop Collection",
+            "button_style": "btn--primary",
+            "button_icon": "none"
+          }
+        },
+        "collection_j3wCpz": {
+          "type": "collection",
+          "disabled": true,
+          "settings": {
+            "collection": "",
+            "title": "Solace Series",
+            "text": "<p>Designed with a silhouette inspired by the crossbars <br/>that provide strength and stability.</p>",
+            "button_label": "Shop Collection",
+            "button_style": "btn--primary",
+            "button_icon": "none"
+          }
+        }
+      },
+      "block_order": [
+        "collection_kXyTe3",
+        "collection_qxfNFe",
+        "collection_j3wCpz"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "@media (min-width: 1280px) {collection-tabs {padding-inline: 5rem; }}"
+      ],
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-1",
+        "heading": "Featured Collection",
+        "highlight_style": "none",
+        "highlight_font_style": "italic",
+        "highlight_style_color": "",
+        "highlight_text_color": "",
+        "heading_size": "h6",
+        "image_position": "right",
+        "image_ratio": "adapt",
+        "collection_heading_size": "h1",
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "favorite_products_6Tg9Pn": {
+      "type": "favorite-products",
+      "blocks": {
+        "product_XrLWzM": {
+          "type": "product",
+          "settings": {
+            "color_scheme": "scheme-7",
+            "product": "",
+            "text": "<p>“All products are manufactured in USA with high level standards\"</p>",
+            "text_size": "h2",
+            "author": "ToughBag",
+            "bio": "California"
+          }
+        },
+        "product_wByADN": {
+          "type": "product",
+          "settings": {
+            "color_scheme": "scheme-4",
+            "product": "",
+            "text": "<p>“Each piece is authentic and carefully sourced from its place of origin.”</p>",
+            "text_size": "h2",
+            "author": "Julie Mathers",
+            "bio": "Australia"
+          }
+        },
+        "product_8UUtBe": {
+          "type": "product",
+          "settings": {
+            "color_scheme": "scheme-6",
+            "product": "",
+            "text": "<p>“Crafted with care using local materials, each piece reflects the character of its origin.”</p>",
+            "text_size": "h2",
+            "author": "John Doe",
+            "bio": "New York"
+          }
+        }
+      },
+      "block_order": [
+        "product_XrLWzM",
+        "product_wByADN",
+        "product_8UUtBe"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".testimonial__content {max-width: 46rem;}"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "layout": "content-right",
+        "heading": "Proudly Made In USA",
+        "highlight_style": "none",
+        "highlight_font_style": "italic",
+        "highlight_style_color": "",
+        "highlight_text_color": "",
+        "slide_height": "small",
+        "pcard_style": "boxed",
+        "pcard_image_ratio": "",
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "lookbook_slider_9zCdQJ": {
+      "type": "lookbook-slider",
+      "blocks": {
+        "lookbook_card_8cicAx": {
+          "type": "lookbook_card",
+          "settings": {
+            "product_list": [],
+            "width": 59,
+            "width_mobile": 90,
+            "heading": "Shop this look",
+            "highlight_style": "none",
+            "highlight_font_style": "italic",
+            "highlight_style_color": "",
+            "highlight_text_color": "",
+            "heading_size": "h6"
+          }
+        },
+        "lookbook_card_eUB7yN": {
+          "type": "lookbook_card",
+          "settings": {
+            "product_list": [],
+            "width": 29,
+            "width_mobile": 65,
+            "heading": "Shop this look",
+            "highlight_style": "none",
+            "highlight_font_style": "italic",
+            "highlight_style_color": "",
+            "highlight_text_color": "",
+            "heading_size": "h6"
+          }
+        },
+        "lookbook_card_tHgUQt": {
+          "type": "lookbook_card",
+          "settings": {
+            "product_list": [],
+            "width": 59,
+            "width_mobile": 90,
+            "heading": "Shop this look",
+            "highlight_style": "none",
+            "highlight_font_style": "italic",
+            "highlight_style_color": "",
+            "highlight_text_color": "",
+            "heading_size": "h6"
+          }
+        },
+        "lookbook_card_8BaXc6": {
+          "type": "lookbook_card",
+          "settings": {
+            "product_list": [],
+            "width": 29,
+            "width_mobile": 65,
+            "heading": "Shop this look",
+            "highlight_style": "none",
+            "highlight_font_style": "italic",
+            "highlight_style_color": "",
+            "highlight_text_color": "",
+            "heading_size": "h6"
+          }
+        },
+        "lookbook_card_DtRhzC": {
+          "type": "lookbook_card",
+          "settings": {
+            "product_list": [],
+            "width": 59,
+            "width_mobile": 90,
+            "heading": "Shop this look",
+            "highlight_style": "none",
+            "highlight_font_style": "italic",
+            "highlight_style_color": "",
+            "highlight_text_color": "",
+            "heading_size": "h6"
+          }
+        }
+      },
+      "block_order": [
+        "lookbook_card_8cicAx",
+        "lookbook_card_eUB7yN",
+        "lookbook_card_tHgUQt",
+        "lookbook_card_8BaXc6",
+        "lookbook_card_DtRhzC"
+      ],
+      "disabled": true,
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "",
+        "section_header_alignment": "left",
+        "section_header_alignment_mobile": "inherit",
+        "subheading": "",
+        "heading": "Get Inspired by Spaces",
+        "highlight_style": "none",
+        "highlight_font_style": "italic",
+        "highlight_style_color": "",
+        "highlight_text_color": "",
+        "heading_size": "h2",
+        "description": "",
+        "description_size": "text-base",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "btn--primary",
+        "button_icon": "none",
+        "column_gap": "2xs",
+        "enable_slider": true,
+        "slide_height": "medium",
+        "enable_swiper_mobile": true,
+        "show_progress_bar": true,
+        "show_section_divider": false,
+        "divider_width": "fixed",
+        "padding_top": 60,
+        "padding_bottom": 0
+      }
+    },
+    "buttons_with_icon_7zH9F3": {
+      "type": "buttons-with-icon",
+      "blocks": {
+        "button_item_VQE7f9": {
+          "type": "button_item",
+          "settings": {
+            "button_label": "Living Room",
+            "button_link": "",
+            "icon": "check"
+          }
+        },
+        "button_item_A8ctbq": {
+          "type": "button_item",
+          "settings": {
+            "button_label": "Planters",
+            "button_link": "",
+            "icon": "check"
+          }
+        },
+        "button_item_gp6wzj": {
+          "type": "button_item",
+          "settings": {
+            "button_label": "Gravel Rug",
+            "button_link": "",
+            "icon": "check"
+          }
+        },
+        "button_item_KjqtJi": {
+          "type": "button_item",
+          "settings": {
+            "button_label": "Table Mirror",
+            "button_link": "",
+            "icon": "check"
+          }
+        },
+        "button_item_Q3cegW": {
+          "type": "button_item",
+          "settings": {
+            "button_label": "Table Wears",
+            "button_link": "",
+            "icon": "check"
+          }
+        },
+        "button_item_pqRX7H": {
+          "type": "button_item",
+          "settings": {
+            "button_label": "Dining Decor",
+            "button_link": "",
+            "icon": "check"
+          }
+        },
+        "button_item_en8WtA": {
+          "type": "button_item",
+          "settings": {
+            "button_label": "Ray Table Lamp",
+            "button_link": "",
+            "icon": "check"
+          }
+        },
+        "button_item_JnFWN8": {
+          "type": "button_item",
+          "settings": {
+            "button_label": "Chairs",
+            "button_link": "",
+            "icon": "check"
+          }
+        },
+        "button_item_FrFqff": {
+          "type": "button_item",
+          "settings": {
+            "button_label": "Living Room",
+            "button_link": "",
+            "icon": "check"
+          }
+        },
+        "button_item_mKVJW4": {
+          "type": "button_item",
+          "settings": {
+            "button_label": "Planters",
+            "button_link": "",
+            "icon": "check"
+          }
+        }
+      },
+      "block_order": [
+        "button_item_VQE7f9",
+        "button_item_A8ctbq",
+        "button_item_gp6wzj",
+        "button_item_KjqtJi",
+        "button_item_Q3cegW",
+        "button_item_pqRX7H",
+        "button_item_en8WtA",
+        "button_item_JnFWN8",
+        "button_item_FrFqff",
+        "button_item_mKVJW4"
+      ],
+      "disabled": true,
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "",
+        "section_header_alignment": "left",
+        "section_header_alignment_mobile": "inherit",
+        "subheading": "",
+        "heading": "",
+        "highlight_style": "none",
+        "highlight_font_style": "italic",
+        "highlight_style_color": "",
+        "highlight_text_color": "",
+        "heading_size": "h2",
+        "item_alignment": "left",
+        "item_button_style": "btn--icon",
+        "item_button_font": "button",
+        "enable_slider": true,
+        "swipe_on_mobile": true,
+        "show_section_divider": false,
+        "divider_width": "fixed",
+        "padding_top": 60,
+        "padding_bottom": 0
+      }
+    },
+    "brand_logos_home": {
+      "type": "brand-logos",
+      "blocks": {
+        "logo_84xbTa": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/customers_logos_0000_Layer-56-copy.png",
+            "image_link": ""
+          }
+        },
+        "logo_3KKHHh": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/customers_logos_0001_Layer-55.png",
+            "image_link": ""
+          }
+        },
+        "logo_GjzxXR": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/customers_logos_0011_Layer-44.png",
+            "image_link": ""
+          }
+        },
+        "logo_F43fzR": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/customers_logos_0004_Layer-48.png",
+            "image_link": ""
+          }
+        },
+        "logo_TLTAh9": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/customers_logos_0007_Whole_Foods_Market_201x_logo_svg.png",
+            "image_link": ""
+          }
+        },
+        "logo_Czye3q": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/customers_logos_0002_Layer-54.png",
+            "image_link": ""
+          }
+        },
+        "logo_mdBkUk": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/customers_logos_0005_Layer-57.png",
+            "image_link": ""
+          }
+        },
+        "logo_UCdKYN": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/customers_logos_0006_Layer-56.png",
+            "image_link": ""
+          }
+        },
+        "logo_EfMtYX": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/customers_logos_0008_Layer-47.png",
+            "image_link": ""
+          }
+        },
+        "logo_MaMMMq": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/customers_logos_0010_Layer-45.png",
+            "image_link": ""
+          }
+        },
+        "logo_8NxWAn": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/customers_logos_0003_Layer-58.png",
+            "image_link": ""
+          }
+        },
+        "logo_VQNNNa": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/customers_logos_0009_Layer-46.png",
+            "image_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "logo_84xbTa",
+        "logo_3KKHHh",
+        "logo_GjzxXR",
+        "logo_F43fzR",
+        "logo_TLTAh9",
+        "logo_Czye3q",
+        "logo_mdBkUk",
+        "logo_UCdKYN",
+        "logo_EfMtYX",
+        "logo_MaMMMq",
+        "logo_8NxWAn",
+        "logo_VQNNNa"
+      ],
+      "custom_css": [
+        "@media (max-width: 749px) {.swipe-mobile {overflow: visible; } .swipe-mobile__inner {grid: auto-flow / repeat(3, minmax(0, 1fr)) !important; column-gap: 16px; row-gap: 28px; } .brand-logos__image .media-wrapper {max-width: 72px; margin-inline: auto; }}"
+      ],
+      "name": "t:sections.brand-logos.presets",
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "",
+        "section_header_alignment": "center",
+        "section_header_alignment_mobile": "inherit",
+        "subheading": "",
+        "heading": "Companies trusting us",
+        "highlight_style": "none",
+        "highlight_font_style": "italic",
+        "highlight_style_color": "",
+        "highlight_text_color": "",
+        "heading_size": "h2",
+        "description": "",
+        "text_size": "text-sm",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "btn--underline",
+        "button_icon": "none",
+        "image_padding": "none",
+        "image_width": "large",
+        "columns_desktop": 6,
+        "column_gap": "extra-large",
+        "row_gap": "none",
+        "grid_bordered": false,
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "image_with_text_aXhRxw": {
+      "type": "image-with-text",
+      "blocks": {
+        "badge_fQjMHW": {
+          "type": "badge",
+          "settings": {
+            "color_scheme": "scheme-3",
+            "text": "",
+            "image": "shopify://shop_images/made_in_usa.jpg",
+            "position_mobile": "right"
+          }
+        },
+        "subheading_8kBXjM": {
+          "type": "subheading",
+          "settings": {
+            "subheading": "Why ToughBag?"
+          }
+        },
+        "heading_jnb9cP": {
+          "type": "heading",
+          "settings": {
+            "heading": "Extruded in America. Rated honestly. Sold by the case.",
+            "highlight_style": "none",
+            "highlight_font_style": "italic",
+            "highlight_style_color": "",
+            "highlight_text_color": "",
+            "heading_size": "h1"
+          }
+        },
+        "text_4pYVYF": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We publish the flat dimensions and the true mil on every product, because the most common complaint in this whole category is a bag that wasn't what the label implied. If a bag is a 1.2 mil liner, we call it a liner.</p>",
+            "subtext_color": true
+          }
+        },
+        "icon_with_text_8qCJiV": {
+          "type": "icon_with_text",
+          "settings": {
+            "icon": "map-pin",
+            "icon_width": 24,
+            "color": "#000000",
+            "heading": "Product locally in California",
+            "heading_size": "h5",
+            "text": "",
+            "vertical_alignment": "start"
+          }
+        },
+        "icon_with_text_w4D3R6": {
+          "type": "icon_with_text",
+          "disabled": true,
+          "settings": {
+            "icon": "smiley",
+            "icon_width": 24,
+            "color": "#000000",
+            "heading": "4,8 Review Score",
+            "heading_size": "h5",
+            "text": "",
+            "vertical_alignment": "start"
+          }
+        },
+        "icon_with_text_pcaqTj": {
+          "type": "icon_with_text",
+          "settings": {
+            "icon": "stool",
+            "icon_width": 24,
+            "color": "#000000",
+            "heading": "Over 30 References",
+            "heading_size": "h5",
+            "text": "",
+            "vertical_alignment": "start"
+          }
+        },
+        "button_aegkDr": {
+          "type": "button",
+          "settings": {
+            "button_label": "Contact Us",
+            "button_link": "shopify://pages/contact",
+            "button_style": "btn--primary",
+            "button_icon": "none"
+          }
+        }
+      },
+      "block_order": [
+        "badge_fQjMHW",
+        "subheading_8kBXjM",
+        "heading_jnb9cP",
+        "text_4pYVYF",
+        "icon_with_text_8qCJiV",
+        "icon_with_text_w4D3R6",
+        "icon_with_text_pcaqTj",
+        "button_aegkDr"
+      ],
+      "custom_css": [
+        ".image-with-text__content {max-width: 45rem; --text-margin-top: 2rem;}",
+        "@media (min-width: 1280px) {.image-with-text__media {padding-inline-start: 5rem; }}"
+      ],
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-info",
+        "image": "shopify://shop_images/BUSINESS.png",
+        "image_position": "left",
+        "image_width": 50,
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "center",
+        "mobile_content_alignment": "inherit",
+        "show_section_divider": false,
+        "divider_width": "fixed",
+        "padding_top": 30,
+        "padding_bottom": 30
+      }
+    },
+    "featured_collection_WUkYW6": {
+      "type": "featured-collection",
+      "blocks": {
+        "collection_3YPGBU": {
+          "type": "collection",
+          "settings": {
+            "collection": "new-arrivals",
+            "title": "",
+            "show_banner": true,
+            "color_scheme": "scheme-info",
+            "card_link": "",
+            "image_overlay_opacity": 20,
+            "content_position": "middle-center",
+            "content_alignment": "right",
+            "subheading": "",
+            "subheading_style": "",
+            "heading": "<strong>BUY MORE. PAY LESS.</strong>",
+            "highlight_style": "none",
+            "highlight_font_style": "normal",
+            "highlight_style_color": "",
+            "highlight_text_color": "",
+            "heading_size": "h1",
+            "heading_size_mobile": "inherit",
+            "heading_size_custom": 18,
+            "description": "<p><strong>The more you buy, the less each bag costs.</strong></p>",
+            "text_size": "text-lg",
+            "button_label": "",
+            "button_style": "btn--primary",
+            "button_icon": "arrow-right"
+          }
+        }
+      },
+      "block_order": [
+        "collection_3YPGBU"
+      ],
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-aae12640-0a30-4601-be75-75114da9df22",
+        "section_header_alignment": "center",
+        "section_header_alignment_mobile": "inherit",
+        "subheading": "",
+        "heading": "",
+        "highlight_style": "none",
+        "highlight_font_style": "italic",
+        "highlight_style_color": "",
+        "highlight_text_color": "#ff7700",
+        "heading_size": "h2",
+        "description": "",
+        "text_size": "text-base",
+        "button_label": "",
+        "button_link": "shopify://collections/new-arrivals",
+        "button_style": "btn--underline",
+        "button_icon": "none",
+        "limit": 4,
+        "columns": 5,
+        "column_gap": "medium",
+        "row_gap": "large",
+        "enable_slider": true,
+        "content_overflow": true,
+        "navigation_position": "bottom",
+        "pcard_image_ratio": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "show_progress_bar": true,
+        "padding_top": 22,
+        "padding_bottom": 30,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "testimonials_mLThk7": {
+      "type": "testimonials",
+      "blocks": {
+        "testimonial_EtxFFg": {
+          "type": "testimonial",
+          "settings": {
+            "icon": "none",
+            "heading": "Testimonials",
+            "text": "<p>“Really surprised at the size and durability of these bags, considering how many you get for the price. 100% will buy again! Delivery is very convenient.”</p>",
+            "author": "Paul Stevenson",
+            "bio": "",
+            "product": ""
+          }
+        },
+        "testimonial_QPUyLy": {
+          "type": "testimonial",
+          "settings": {
+            "icon": "none",
+            "heading": "Testimonials",
+            "text": "<p>“At this price and quality, they’re a great value and a must-have for anyone needing strong, dependable trash bags.”</p>",
+            "author": "Angel Smurf",
+            "bio": "",
+            "product": ""
+          }
+        },
+        "testimonial_iTzQDb": {
+          "type": "testimonial",
+          "settings": {
+            "icon": "none",
+            "heading": "Testimonials",
+            "text": "<p>“I've bought many boxes of these. They are very durable, work well with all the trash at the farm & outside the home.”</p>",
+            "author": "Cindie Ammons",
+            "bio": "",
+            "product": ""
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_EtxFFg",
+        "testimonial_QPUyLy",
+        "testimonial_iTzQDb"
+      ],
+      "custom_css": [
+        ".testimonial__inner {max-width: 64rem; margin-left: auto; margin-right: auto;}"
+      ],
+      "settings": {
+        "container": "full",
+        "color_scheme": "scheme-2",
+        "section_header_alignment": "center",
+        "section_header_alignment_mobile": "inherit",
+        "subheading": "",
+        "heading": "What Clients Talk About Us",
+        "highlight_style": "none",
+        "highlight_font_style": "italic",
+        "highlight_style_color": "",
+        "highlight_text_color": "",
+        "heading_size": "h6",
+        "description": "",
+        "text_size": "text-base",
+        "layout": "focused",
+        "card_color_scheme": "scheme-2",
+        "card_content_color_scheme": "",
+        "card_image_ratio": "adapt",
+        "card_heading_size": "h4",
+        "card_text_size": "h2",
+        "author_info_layout": "vertical",
+        "card_trigger_behavior": "click",
+        "show_image": false,
+        "show_author_image": false,
+        "columns_desktop": 2,
+        "column_gap": "medium",
+        "row_gap": "medium",
+        "enable_slider": true,
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "show_progress_bar": true,
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "slider_with_multicolumn_aJwbrc": {
+      "type": "slider-with-multicolumn",
+      "blocks": {
+        "slide_wNd9Jh": {
+          "type": "slide",
+          "settings": {
+            "color_scheme": "scheme-inverse",
+            "image_overlay_opacity": 20,
+            "content_position": "top-left",
+            "content_alignment": "left",
+            "subheading": "Hot Deals",
+            "heading": "The Bow Chairs Under $200",
+            "highlight_style": "none",
+            "highlight_font_style": "italic",
+            "highlight_style_color": "",
+            "highlight_text_color": "",
+            "heading_size": "h1",
+            "text": "<p>Introducing the latest styles in women's shoes tailored for every occasion taste.</p>",
+            "button_label": "Shop Now",
+            "button_link": "",
+            "button_style": "btn--primary",
+            "button_icon": "none"
+          }
+        },
+        "slide_cGYakP": {
+          "type": "slide",
+          "settings": {
+            "color_scheme": "scheme-inverse",
+            "image_overlay_opacity": 20,
+            "content_position": "top-left",
+            "content_alignment": "left",
+            "subheading": "Dining & Kitchen",
+            "heading": "Difference in the Details",
+            "highlight_style": "none",
+            "highlight_font_style": "italic",
+            "highlight_style_color": "",
+            "highlight_text_color": "",
+            "heading_size": "h1",
+            "text": "<p>Highlighting the unique touches that set every piece apart, crafted to elevate your style effortlessly.</p>",
+            "button_label": "Shop Now",
+            "button_link": "",
+            "button_style": "btn--primary",
+            "button_icon": "none"
+          }
+        },
+        "image_card_BXpdq6": {
+          "type": "image-card",
+          "settings": {
+            "color_scheme": "",
+            "content_alignment": "center",
+            "heading": "Select Table Lamps",
+            "highlight_style": "none",
+            "highlight_font_style": "italic",
+            "highlight_style_color": "",
+            "highlight_text_color": "",
+            "heading_size": "h5",
+            "heading_size_mobile": "inherit",
+            "heading_size_custom": 18,
+            "text": "<p>Get up to $100 Off</p>",
+            "card_link": ""
+          }
+        },
+        "image_card_yb3htw": {
+          "type": "image-card",
+          "settings": {
+            "color_scheme": "",
+            "content_alignment": "center",
+            "heading": "Select Lounge Chairs",
+            "highlight_style": "none",
+            "highlight_font_style": "italic",
+            "highlight_style_color": "",
+            "highlight_text_color": "",
+            "heading_size": "h5",
+            "heading_size_mobile": "inherit",
+            "heading_size_custom": 18,
+            "text": "<p>From $200</p>",
+            "card_link": ""
+          }
+        },
+        "image_card_7KqpyL": {
+          "type": "image-card",
+          "settings": {
+            "color_scheme": "",
+            "content_alignment": "center",
+            "heading": "Select Side tables",
+            "highlight_style": "none",
+            "highlight_font_style": "italic",
+            "highlight_style_color": "",
+            "highlight_text_color": "",
+            "heading_size": "h5",
+            "heading_size_mobile": "inherit",
+            "heading_size_custom": 18,
+            "text": "<p>Get up to $1.000</p>",
+            "card_link": ""
+          }
+        },
+        "image_card_ag7Eb3": {
+          "type": "image-card",
+          "settings": {
+            "color_scheme": "",
+            "content_alignment": "center",
+            "heading": "Select Home Decors",
+            "highlight_style": "none",
+            "highlight_font_style": "italic",
+            "highlight_style_color": "",
+            "highlight_text_color": "",
+            "heading_size": "h5",
+            "heading_size_mobile": "inherit",
+            "heading_size_custom": 18,
+            "text": "<p>Buy One Get One</p>",
+            "card_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_wNd9Jh",
+        "slide_cGYakP",
+        "image_card_BXpdq6",
+        "image_card_yb3htw",
+        "image_card_7KqpyL",
+        "image_card_ag7Eb3"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".slide__text {max-width: 37rem; --text-margin-top: 2rem;}"
+      ],
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-1",
+        "autoplay": true,
+        "autoplay_delay": 6,
+        "columns_desktop": 2,
+        "column_gap": "2xs",
+        "row_gap": "inherit",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "show_section_divider": false,
+        "divider_width": "fixed",
+        "padding_top": 60,
+        "padding_bottom": 0
+      }
+    },
+    "scrolling_promotion_9Hng8m": {
+      "type": "scrolling-promotion",
+      "blocks": {
+        "text_m9JnRY": {
+          "type": "text",
+          "settings": {
+            "text_link": "",
+            "text": "Lounge Chairs",
+            "text_size": "h2",
+            "text_opacity": 100,
+            "use_custom_color": true,
+            "custom_color": "#1d349a"
+          }
+        },
+        "image_pmGhNr": {
+          "type": "image",
+          "settings": {
+            "image_height": 72,
+            "image_rounded": false,
+            "image_link": "",
+            "image_height_mobile": 60
+          }
+        },
+        "text_gENJV7": {
+          "type": "text",
+          "settings": {
+            "text_link": "",
+            "text": "Bow Chairs",
+            "text_size": "h2",
+            "text_opacity": 100,
+            "use_custom_color": true,
+            "custom_color": "#1d349a"
+          }
+        },
+        "image_KBetgG": {
+          "type": "image",
+          "settings": {
+            "image_height": 72,
+            "image_rounded": false,
+            "image_link": "",
+            "image_height_mobile": 60
+          }
+        },
+        "text_ETiRz6": {
+          "type": "text",
+          "settings": {
+            "text_link": "",
+            "text": "Cross Chair",
+            "text_size": "h2",
+            "text_opacity": 100,
+            "use_custom_color": true,
+            "custom_color": "#1d349a"
+          }
+        },
+        "image_ypAQyf": {
+          "type": "image",
+          "settings": {
+            "image_height": 72,
+            "image_rounded": false,
+            "image_link": "",
+            "image_height_mobile": 60
+          }
+        }
+      },
+      "block_order": [
+        "text_m9JnRY",
+        "image_pmGhNr",
+        "text_gENJV7",
+        "image_KBetgG",
+        "text_ETiRz6",
+        "image_ypAQyf"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "",
+        "direction": "left",
+        "pause_on_hover": true,
+        "speed": 0.3,
+        "h_spacing": 16,
+        "show_section_divider": false,
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
+    },
+    "buttons_with_icon_c8CzHV": {
+      "type": "buttons-with-icon",
+      "blocks": {
+        "button_item_TXLwjF": {
+          "type": "button_item",
+          "settings": {
+            "button_label": "All eco-certified",
+            "button_link": "",
+            "icon": "check"
+          }
+        },
+        "button_item_tpCdia": {
+          "type": "button_item",
+          "settings": {
+            "button_label": "Product protection",
+            "button_link": "",
+            "icon": "check"
+          }
+        },
+        "button_item_wKgxpM": {
+          "type": "button_item",
+          "settings": {
+            "button_label": "Make it yours",
+            "button_link": "",
+            "icon": "check"
+          }
+        },
+        "button_item_Ngk44m": {
+          "type": "button_item",
+          "settings": {
+            "button_label": "Unique tailored",
+            "button_link": "",
+            "icon": "check"
+          }
+        }
+      },
+      "block_order": [
+        "button_item_TXLwjF",
+        "button_item_tpCdia",
+        "button_item_wKgxpM",
+        "button_item_Ngk44m"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".section__header {--header-padding-bottom: 2.4rem;}",
+        ".section__heading {max-width: 45rem;}"
+      ],
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-9",
+        "section_header_alignment": "center",
+        "section_header_alignment_mobile": "inherit",
+        "subheading": "",
+        "heading": "This approach resulted in the beautiful structure",
+        "highlight_style": "none",
+        "highlight_font_style": "italic",
+        "highlight_style_color": "",
+        "highlight_text_color": "",
+        "heading_size": "h2",
+        "item_alignment": "center",
+        "item_button_style": "btn--primary",
+        "item_button_font": "button",
+        "enable_slider": true,
+        "swipe_on_mobile": true,
+        "show_section_divider": true,
+        "divider_width": "full",
+        "padding_top": 60,
+        "padding_bottom": 0
+      }
+    },
+    "multicolumn_Ff4Wbj": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_YWTLnF": {
+          "type": "column",
+          "settings": {
+            "title": "Convenient",
+            "highlight_style": "none",
+            "highlight_font_style": "italic",
+            "highlight_style_color": "",
+            "highlight_text_color": "",
+            "heading_size": "h4",
+            "text": "<p>All Tough Bag trash bags are designed for each one of your needs.</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "btn--underline",
+            "button_icon": "none"
+          }
+        },
+        "column_AwmLJY": {
+          "type": "column",
+          "settings": {
+            "title": "Price transparency",
+            "highlight_style": "none",
+            "highlight_font_style": "italic",
+            "highlight_style_color": "",
+            "highlight_text_color": "",
+            "heading_size": "h4",
+            "text": "<p>Fair pricing ensures you know exactly what you’re paying for, with no hidden costs or markups.</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "btn--underline",
+            "button_icon": "none"
+          }
+        },
+        "column_j3Pdbn": {
+          "type": "column",
+          "settings": {
+            "title": "All eco-certified",
+            "highlight_style": "none",
+            "highlight_font_style": "italic",
+            "highlight_style_color": "",
+            "highlight_text_color": "",
+            "heading_size": "h4",
+            "text": "<p>All products consider a more holistic environmental impact and are designed using not harming materials.</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "btn--underline",
+            "button_icon": "none"
+          }
+        },
+        "column_MikwAx": {
+          "type": "column",
+          "settings": {
+            "title": "Sustainability",
+            "highlight_style": "none",
+            "highlight_font_style": "italic",
+            "highlight_style_color": "",
+            "highlight_text_color": "",
+            "heading_size": "h4",
+            "text": "<p>Committed to sustainable practices, ethical sourcing, and reducing environmental impact.</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "btn--underline",
+            "button_icon": "none"
+          }
+        }
+      },
+      "block_order": [
+        "column_YWTLnF",
+        "column_AwmLJY",
+        "column_j3Pdbn",
+        "column_MikwAx"
+      ],
+      "disabled": true,
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "",
+        "section_header_alignment": "left",
+        "section_header_alignment_mobile": "inherit",
+        "subheading": "",
+        "heading": "",
+        "highlight_style": "none",
+        "highlight_font_style": "italic",
+        "highlight_style_color": "",
+        "highlight_text_color": "",
+        "heading_size": "h1",
+        "description": "",
+        "text_size": "text-base",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "btn--underline",
+        "button_icon": "none",
+        "content_alignment": "left",
+        "show_col_count": false,
+        "show_image": true,
+        "columns_desktop": 4,
+        "column_gap": "medium",
+        "row_gap": "inherit",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "show_section_divider": false,
+        "divider_width": "fixed",
+        "padding_top": 40,
+        "padding_bottom": 60
+      }
+    }
+  },
+  "order": [
+    "image_with_text_rxpR9r",
+    "buttons_with_icon_cAmzYx",
+    "collection_list_8ip3cz",
+    "collection_list_slider_6qbNfj",
+    "slideshow_q3U4Jn",
+    "featured_collection_RWUfH9",
+    "lookbook_banner_9zhAPh",
+    "custom_content_JxRy7x",
+    "video_hero_rjXpYP",
+    "promotion_banner_VCkmzP",
+    "bag_price_finder_main",
+    "featured_collection_bdaamt",
+    "custom_content_HPgFTK",
+    "collection_tabs_VexkkR",
+    "favorite_products_6Tg9Pn",
+    "lookbook_slider_9zCdQJ",
+    "buttons_with_icon_7zH9F3",
+    "brand_logos_home",
+    "image_with_text_aXhRxw",
+    "featured_collection_WUkYW6",
+    "testimonials_mLThk7",
+    "slider_with_multicolumn_aJwbrc",
+    "scrolling_promotion_9Hng8m",
+    "buttons_with_icon_c8CzHV",
+    "multicolumn_Ff4Wbj"
+  ]
+}

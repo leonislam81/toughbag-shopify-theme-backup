@@ -1,0 +1,57 @@
+/* Shopify-managed policy pages */
+body.policy-template{background:#f3f5f8}
+body.policy-template .shopify-policy__container{width:min(1620px,calc(100% - 64px));max-width:none;margin:0 auto;padding:35px 0 72px}
+body.policy-template .shopify-policy__title{width:100%;max-width:1120px;margin:0 auto;padding:0 0 24px;text-align:left}
+body.policy-template .shopify-policy__title h1{margin:0;color:#071744;font-size:clamp(38px,4.2vw,56px);font-weight:850;letter-spacing:-.05em;line-height:1.04}
+body.policy-template .shopify-policy__body{width:100%;max-width:1120px;margin:0 auto;padding:clamp(28px,5vw,58px);border:1px solid #dce3ee;border-radius:15px;background:#fff}
+body.policy-template .shopify-policy__body .rte{color:#34425d;font-size:16px;line-height:1.8;overflow-wrap:anywhere}
+body.policy-template .shopify-policy__body .rte>*:first-child{margin-top:0}
+body.policy-template .shopify-policy__body .rte>*:last-child{margin-bottom:0}
+body.policy-template .shopify-policy__body .rte :is(h2,h3,h4){position:relative;margin:34px 0 12px;padding-left:15px;color:#071744;font-family:inherit;font-size:22px;font-weight:800;letter-spacing:-.025em;line-height:1.35;text-transform:none}
+body.policy-template .shopify-policy__body .rte :is(h2,h3,h4)::before{position:absolute;top:.2em;bottom:.2em;left:0;width:3px;border-radius:3px;background:#ff7800;content:""}
+body.policy-template .shopify-policy__body .rte p{margin:0 0 16px}
+body.policy-template .shopify-policy__body .rte ul,body.policy-template .shopify-policy__body .rte ol{margin:8px 0 20px;padding-left:24px}
+body.policy-template .shopify-policy__body .rte li{margin-bottom:8px;padding-left:3px}
+body.policy-template .shopify-policy__body .rte li::marker{color:#ff7800}
+body.policy-template .shopify-policy__body .rte a{color:#d95d0b;text-decoration:underline;text-underline-offset:3px}
+body.policy-template .shopify-policy__body .rte a:hover{color:#071744}
+body.policy-template .shopify-policy__body .rte hr{height:1px;margin:28px 0;border:0;background:#dce3ee}
+body.policy-template .shopify-policy__body .rte blockquote{margin:24px 0;padding:16px 20px;border-left:3px solid #ff7800;border-radius:0 8px 8px 0;color:#52617a;background:#f7f8fb}
+body.policy-template .shopify-policy__body .rte table{display:block;width:100%;max-width:100%;overflow-x:auto;border-collapse:collapse}
+body.policy-template .shopify-policy__body .rte th,body.policy-template .shopify-policy__body .rte td{padding:12px;border:1px solid #dce3ee;text-align:left;vertical-align:top}
+body.policy-template .shopify-policy__body .rte th{color:#071744;background:#f3f5f8}
+body.policy-template .shopify-policy__body .rte img,body.policy-template .shopify-policy__body .rte iframe{max-width:100%}
+
+/* Shopify page title and rich text */
+.tb-content-page{display:block;padding:0 0 72px;background:#f3f5f8;color:#111e3d}
+.tb-content-page__container{width:min(1620px,calc(100% - 64px));margin-inline:auto}
+.tb-content-page__breadcrumb{display:flex;min-height:54px;align-items:center;gap:9px;color:#63718a;font-size:13px}
+.tb-content-page__breadcrumb a{color:#d95d0b;text-decoration:none}
+.tb-content-page__breadcrumb a:hover{text-decoration:underline;text-underline-offset:3px}
+.tb-content-page__breadcrumb [aria-current]{color:#51617d}
+.tb-content-page__heading{max-width:1120px;margin:0 auto;padding:22px 0 24px}
+.tb-content-page__eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 13px;color:#071744;font-size:12px;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
+.tb-content-page__eyebrow::before{width:28px;height:2px;background:#ff7800;content:""}
+.tb-content-page__heading h1{margin:0;color:#071744;font-size:clamp(38px,4.2vw,56px);font-weight:850;letter-spacing:-.05em;line-height:1.04}
+.tb-content-page__article{width:100%;max-width:1120px;margin:0 auto;padding:clamp(28px,5vw,58px);border:1px solid #dce3ee;border-radius:15px;background:#fff}
+.tb-content-page__body{color:#34425d;font-size:16px;line-height:1.8;overflow-wrap:anywhere}
+.tb-content-page__body>*:first-child{margin-top:0}
+.tb-content-page__body>*:last-child{margin-bottom:0}
+.tb-content-page__body :is(h2,h3,h4){position:relative;margin:34px 0 12px;padding-left:15px;color:#071744;font-family:inherit;font-weight:800;letter-spacing:-.025em;line-height:1.35;text-transform:none}
+.tb-content-page__body h2{font-size:22px}
+.tb-content-page__body h3{font-size:19px}
+.tb-content-page__body h4{font-size:17px}
+.tb-content-page__body :is(h2,h3,h4)::before{position:absolute;top:.2em;bottom:.2em;left:0;width:3px;border-radius:3px;background:#ff7800;content:""}
+.tb-content-page__body p{margin:0 0 16px}
+.tb-content-page__body ul,.tb-content-page__body ol{margin:8px 0 20px;padding-left:24px}
+.tb-content-page__body li{margin-bottom:8px;padding-left:3px}
+.tb-content-page__body li::marker{color:#ff7800}
+.tb-content-page__body a{color:#d95d0b;text-decoration:underline;text-underline-offset:3px}
+.tb-content-page__body a:hover{color:#071744}
+.tb-content-page__body hr{height:1px;margin:28px 0;border:0;background:#dce3ee}
+.tb-content-page__body blockquote{margin:24px 0;padding:16px 20px;border-left:3px solid #ff7800;border-radius:0 8px 8px 0;color:#52617a;background:#f7f8fb}
+.tb-content-page__body table{display:block;width:100%;max-width:100%;overflow-x:auto;border-collapse:collapse}
+.tb-content-page__body th,.tb-content-page__body td{padding:12px;border:1px solid #dce3ee;text-align:left;vertical-align:top}
+.tb-content-page__body th{color:#071744;background:#f3f5f8}
+.tb-content-page__body img,.tb-content-page__body iframe{max-width:100%;height:auto}
+@media(max-width:760px){body.policy-template .shopify-policy__container,.tb-content-page__container{width:calc(100% - 36px)}body.policy-template .shopify-policy__container{padding:25px 0 48px}body.policy-template .shopify-policy__title{padding-bottom:18px}body.policy-template .shopify-policy__title h1,.tb-content-page__heading h1{font-size:38px}body.policy-template .shopify-policy__body,.tb-content-page__article{padding:24px 20px;border-radius:12px}body.policy-template .shopify-policy__body .rte,.tb-content-page__body{font-size:15px;line-height:1.75}body.policy-template .shopify-policy__body .rte :is(h2,h3,h4),.tb-content-page__body h2{margin-top:30px;font-size:20px}.tb-content-page__body h3{margin-top:24px;font-size:18px}.tb-content-page__body h4{margin-top:22px;font-size:16px}.tb-content-page{padding-bottom:48px}.tb-content-page__breadcrumb{min-height:45px;font-size:12px}.tb-content-page__heading{padding:20px 0 18px}.tb-content-page__article{padding:24px 20px}}

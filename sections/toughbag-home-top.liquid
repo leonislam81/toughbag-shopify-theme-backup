@@ -1,0 +1,275 @@
+{{ 'toughbag-homepage.css' | asset_url | stylesheet_tag }}
+
+<div class="tbh">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-content">
+        <div class="eyebrow">{{ section.settings.hero_eyebrow | escape }}</div>
+        <h1>{{ section.settings.hero_heading | escape }}</h1>
+        <p class="hero-copy">{{ section.settings.hero_copy | escape }}</p>
+        <ul class="hero-points">
+          <li><span class="check">✓</span>{{ section.settings.hero_point_usa | escape }}</li>
+          <li><span class="check">✓</span>{{ section.settings.hero_point_specs | escape }}</li>
+          <li><span class="check">✓</span>{{ section.settings.hero_point_pricing | escape }}</li>
+        </ul>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#capacity">{{ section.settings.cta_capacity | escape }} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="button button-secondary" href="#finder">{{ section.settings.cta_bulk | escape }}</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        {%- capture hero_stamp_label -%}{{ section.settings.stamp_line_1 | escape }} {{ section.settings.stamp_line_2 | escape }} {{ section.settings.stamp_line_3 | escape }}{%- endcapture -%}
+        <div class="hero-stamp" role="img" aria-label="{{ hero_stamp_label | strip }}">
+          <img class="hero-stamp__image" src="{{ 'made-in-usa-scalloped-seal.png' | asset_url }}" alt="" width="1254" height="1254" fetchpriority="high">
+        </div>
+        <div class="hero-image-shell">
+          <img class="hero-image" src="https://toughbag.com/cdn/shop/files/header_toughbag_web3.png?v=1789676839&amp;width=1400" alt="{{ section.settings.hero_image_alt | escape }}" width="1400" height="1061" fetchpriority="high">
+          <div class="hero-note"><div><small>{{ section.settings.hero_note_small | escape }}</small><strong>{{ section.settings.hero_note_heading | escape }}</strong></div><span class="usa-tag">{{ section.settings.hero_tag | escape }}</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust-strip" aria-label="{{ section.settings.trust_aria | escape }}">
+    <div class="wrap trust-grid">
+      <div class="trust-item"><span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 4.5 6v5.4c0 4.6 3.2 7.8 7.5 9.6 4.3-1.8 7.5-5 7.5-9.6V6L12 3Z"/><path d="m8.5 12 2.3 2.2 4.8-5"/></svg></span><div><strong>{{ section.settings.trust_usa_title | escape }}</strong><span>{{ section.settings.trust_usa_body | escape }}</span></div></div>
+      <div class="trust-item"><span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h18v13H3zM7 7V4h10v3M3 12h18M9 12v3h6v-3"/></svg></span><div><strong>{{ section.settings.trust_cases_title | escape }}</strong><span>{{ section.settings.trust_cases_body | escape }}</span></div></div>
+      <div class="trust-item"><span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 12h8M8 15h5"/></svg></span><div><strong>{{ section.settings.trust_specs_title | escape }}</strong><span>{{ section.settings.trust_specs_body | escape }}</span></div></div>
+      <a class="trust-item" href="tel:7188879899"><span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H8l-4 4V5Z"/><path d="M8 9h8M8 12h5"/></svg></span><div><strong>{{ section.settings.trust_help_title | escape }}</strong><span>{{ section.settings.trust_help_body | escape }}</span></div></a>
+    </div>
+  </section>
+
+  <section class="section capacity-section" id="capacity">
+    <div class="wrap">
+      <div class="section-heading">
+        <div><div class="eyebrow">{{ section.settings.capacity_eyebrow | escape }}</div><h2>{{ section.settings.capacity_heading | escape }}</h2><p>{{ section.settings.capacity_copy | escape }}</p></div>
+        <a class="text-link" href="{{ routes.all_products_collection_url }}">{{ section.settings.browse_bags | escape }} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="capacity-grid">
+        <a class="capacity-card" href="{{ collections['13-gal'].url | default: routes.all_products_collection_url }}"><span class="gallon">13 GAL</span><span class="cap-link">{{ section.settings.capacity_13 | escape }} <b aria-hidden="true">↗</b></span></a>
+        <a class="capacity-card" href="{{ collections['30-33-gal'].url | default: routes.all_products_collection_url }}"><span class="gallon">30–33 GAL</span><span class="cap-link">{{ section.settings.capacity_30_33 | escape }} <b aria-hidden="true">↗</b></span></a>
+        <a class="capacity-card" href="{{ collections['40-45-gal'].url | default: routes.all_products_collection_url }}"><span class="gallon">40–45 GAL</span><span class="cap-link">{{ section.settings.capacity_40_45 | escape }} <b aria-hidden="true">↗</b></span></a>
+        <a class="capacity-card" href="{{ collections['55-60-gal'].url | default: routes.all_products_collection_url }}"><span class="gallon">55–60 GAL</span><span class="cap-link">{{ section.settings.capacity_55_60 | escape }} <b aria-hidden="true">↗</b></span></a>
+        <a class="capacity-card" href="{{ collections['65-gal'].url | default: routes.all_products_collection_url }}"><span class="gallon">64–65 GAL</span><span class="cap-link">{{ section.settings.capacity_64_65 | escape }} <b aria-hidden="true">↗</b></span></a>
+        <a class="capacity-card" href="{{ collections['95-96-gal'].url | default: routes.all_products_collection_url }}"><span class="gallon">95–96 GAL</span><span class="cap-link">{{ section.settings.capacity_95_96 | escape }} <b aria-hidden="true">↗</b></span></a>
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "ToughBag home top",
+  "settings": [
+    {
+      "type": "text",
+      "id": "hero_eyebrow",
+      "label": "Hero Eyebrow",
+      "default": "Tough bags for real work"
+    },
+    {
+      "type": "text",
+      "id": "hero_heading",
+      "label": "Hero Heading",
+      "default": "The right bag for every job."
+    },
+    {
+      "type": "textarea",
+      "id": "hero_copy",
+      "label": "Hero Copy",
+      "default": "Shop by capacity, compare the dimensions and thickness, then choose the case size that works for you."
+    },
+    {
+      "type": "text",
+      "id": "hero_point_usa",
+      "label": "Hero Point Usa",
+      "default": "Made in USA"
+    },
+    {
+      "type": "text",
+      "id": "hero_point_specs",
+      "label": "Hero Point Specs",
+      "default": "Dimensions & thickness listed"
+    },
+    {
+      "type": "text",
+      "id": "hero_point_pricing",
+      "label": "Hero Point Pricing",
+      "default": "Volume pricing by case"
+    },
+    {
+      "type": "text",
+      "id": "cta_capacity",
+      "label": "Cta Capacity",
+      "default": "Shop by capacity"
+    },
+    {
+      "type": "text",
+      "id": "cta_bulk",
+      "label": "Cta Bulk",
+      "default": "See bulk savings"
+    },
+    {
+      "type": "text",
+      "id": "stamp_line_1",
+      "label": "Stamp Line 1",
+      "default": "MADE"
+    },
+    {
+      "type": "text",
+      "id": "stamp_line_2",
+      "label": "Stamp Line 2",
+      "default": "IN THE"
+    },
+    {
+      "type": "text",
+      "id": "stamp_line_3",
+      "label": "Stamp Line 3",
+      "default": "USA"
+    },
+    {
+      "type": "text",
+      "id": "hero_image_alt",
+      "label": "Hero Image Alt",
+      "default": "ToughBag trash bags and packaging in a warehouse"
+    },
+    {
+      "type": "text",
+      "id": "hero_note_small",
+      "label": "Hero Note Small",
+      "default": "Built for home, business and job sites"
+    },
+    {
+      "type": "text",
+      "id": "hero_note_heading",
+      "label": "Hero Note Heading",
+      "default": "One dependable bag at a time."
+    },
+    {
+      "type": "text",
+      "id": "hero_tag",
+      "label": "Hero Tag",
+      "default": "ToughBag · USA"
+    },
+    {
+      "type": "text",
+      "id": "trust_aria",
+      "label": "Trust Aria",
+      "default": "ToughBag service highlights"
+    },
+    {
+      "type": "text",
+      "id": "trust_usa_title",
+      "label": "Trust Usa Title",
+      "default": "Made in USA"
+    },
+    {
+      "type": "text",
+      "id": "trust_usa_body",
+      "label": "Trust Usa Body",
+      "default": "Built with care"
+    },
+    {
+      "type": "text",
+      "id": "trust_cases_title",
+      "label": "Trust Cases Title",
+      "default": "Case & pallet pricing"
+    },
+    {
+      "type": "text",
+      "id": "trust_cases_body",
+      "label": "Trust Cases Body",
+      "default": "Save more as you stock up"
+    },
+    {
+      "type": "text",
+      "id": "trust_specs_title",
+      "label": "Trust Specs Title",
+      "default": "Specs you can compare"
+    },
+    {
+      "type": "text",
+      "id": "trust_specs_body",
+      "label": "Trust Specs Body",
+      "default": "Dimensions and thickness listed"
+    },
+    {
+      "type": "text",
+      "id": "trust_help_title",
+      "label": "Trust Help Title",
+      "default": "Need help choosing?"
+    },
+    {
+      "type": "text",
+      "id": "trust_help_body",
+      "label": "Trust Help Body",
+      "default": "Call 718-887-9899"
+    },
+    {
+      "type": "text",
+      "id": "capacity_eyebrow",
+      "label": "Capacity Eyebrow",
+      "default": "Start with the can"
+    },
+    {
+      "type": "text",
+      "id": "capacity_heading",
+      "label": "Capacity Heading",
+      "default": "Shop by capacity"
+    },
+    {
+      "type": "textarea",
+      "id": "capacity_copy",
+      "label": "Capacity Copy",
+      "default": "Choose a familiar gallon range, then check dimensions to confirm the fit."
+    },
+    {
+      "type": "text",
+      "id": "browse_bags",
+      "label": "Browse Bags",
+      "default": "Browse all bags"
+    },
+    {
+      "type": "text",
+      "id": "capacity_13",
+      "label": "Capacity 13",
+      "default": "Tall kitchen"
+    },
+    {
+      "type": "text",
+      "id": "capacity_30_33",
+      "label": "Capacity 30 33",
+      "default": "Home & work"
+    },
+    {
+      "type": "text",
+      "id": "capacity_40_45",
+      "label": "Capacity 40 45",
+      "default": "Commercial"
+    },
+    {
+      "type": "text",
+      "id": "capacity_55_60",
+      "label": "Capacity 55 60",
+      "default": "Large cans"
+    },
+    {
+      "type": "text",
+      "id": "capacity_64_65",
+      "label": "Capacity 64 65",
+      "default": "Rollaway cans"
+    },
+    {
+      "type": "text",
+      "id": "capacity_95_96",
+      "label": "Capacity 95 96",
+      "default": "Outdoor toters"
+    }
+  ],
+  "presets": [
+    {
+      "name": "ToughBag home top"
+    }
+  ]
+}
+{% endschema %}

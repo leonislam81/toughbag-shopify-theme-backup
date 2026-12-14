@@ -1,0 +1,119 @@
+{% if page.handle == 'about-us' %}
+{{ 'toughbag-about-us.css' | asset_url | stylesheet_tag }}
+
+<div class="tb-about" data-tb-about-section="{{ section.id }}">
+  <nav class="tb-about__crumbs tb-about__container" aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span><span aria-current="page">About Us</span>
+  </nav>
+  <section class="tb-about__hero"><div class="tb-about__container tb-about__hero-inner">
+    <div class="tb-about__hero-copy">
+      <p class="tb-about__eyebrow">{{ section.settings.hero_eyebrow | escape }}</p>
+      <h1>{{ section.settings.hero_heading | escape }}</h1>
+      <p class="tb-about__lead">{{ section.settings.hero_text | escape }}</p>
+      <div class="tb-about__actions">
+        <a class="tb-about__button tb-about__button--primary" href="{{ section.settings.primary_url | default: routes.all_products_collection_url }}">{{ section.settings.primary_label | escape }} <span aria-hidden="true">→</span></a>
+        <a class="tb-about__button tb-about__button--outline" href="{{ section.settings.secondary_url | default: '/pages/contact' }}">{{ section.settings.secondary_label | escape }}</a>
+      </div>
+      <ul class="tb-about__proof" aria-label="ToughBag benefits"><li><span aria-hidden="true">✓</span>{{ section.settings.proof_one | escape }}</li><li><span aria-hidden="true">✓</span>{{ section.settings.proof_two | escape }}</li><li><span aria-hidden="true">✓</span>{{ section.settings.proof_three | escape }}</li></ul>
+    </div>
+    <div class="tb-about__hero-visual"><div class="tb-about__hero-image">
+      {% if section.settings.hero_image != blank %}
+        {{ section.settings.hero_image | image_url: width: 1200 | image_tag: loading: 'eager', alt: section.settings.hero_image_alt, widths: '480, 720, 960, 1200' }}
+      {% else %}
+        <img src="{{ 'BUSINESS.png' | file_url }}" alt="{{ section.settings.hero_image_alt | escape }}" width="1100" height="1100" loading="eager" fetchpriority="high">
+      {% endif %}
+    </div><div class="tb-about__usa-badge" role="img" aria-label="Made in the USA"><img src="{{ 'made-in-usa-scalloped-seal.png' | asset_url }}" alt="" width="1254" height="1254" loading="lazy"></div></div>
+  </div></section>
+
+  <section class="tb-about__story"><div class="tb-about__container tb-about__story-grid">
+    <div class="tb-about__story-photo">
+      {% if section.settings.story_image != blank %}
+        {{ section.settings.story_image | image_url: width: 1400 | image_tag: loading: 'lazy', alt: section.settings.story_image_alt, widths: '480, 720, 960, 1200, 1400' }}
+      {% else %}
+        <img src="{{ 'header_toughbag_web3.png' | file_url }}" alt="{{ section.settings.story_image_alt | escape }}" width="1400" height="598" loading="lazy">
+      {% endif %}
+      <span class="tb-about__photo-tag">Ready for the real work</span>
+    </div>
+    <div class="tb-about__story-copy"><p class="tb-about__eyebrow">{{ section.settings.story_eyebrow | escape }}</p><h2>{{ section.settings.story_heading | escape }}</h2><p>{{ section.settings.story_text_one | escape }}</p><p>{{ section.settings.story_text_two | escape }}</p><div class="tb-about__signature"><span aria-hidden="true">TB</span><strong>Built around what customers need from a bag.</strong></div></div>
+  </div></section>
+
+  <section class="tb-about__promise"><div class="tb-about__container tb-about__promise-inner"><div><p class="tb-about__eyebrow">{{ section.settings.promise_eyebrow | escape }}</p><h2>{{ section.settings.promise_heading | escape }}</h2></div><div class="tb-about__promise-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5 39 11v11c0 10-6 16-15 21C15 38 9 32 9 22V11l15-6Z"/><path d="m17 24 5 5 10-11"/></svg></div></div></section>
+
+  <section class="tb-about__values"><div class="tb-about__container"><div class="tb-about__section-head"><p class="tb-about__eyebrow">{{ section.settings.values_eyebrow | escape }}</p><h2>{{ section.settings.values_heading | escape }}</h2><p>{{ section.settings.values_intro | escape }}</p></div><div class="tb-about__value-grid">
+    {% for block in section.blocks %}{% if block.type == 'value' %}
+      <article class="tb-about__value-card" {{ block.shopify_attributes }}><span class="tb-about__value-icon" aria-hidden="true">
+        {% case block.settings.icon %}
+          {% when 'message' %}<svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4V5Z"/><path d="M8 9h8M8 12h5"/></svg>
+          {% when 'shield' %}<svg viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 5-3 8-8 10-5-2-8-5-8-10V6l8-3Z"/><path d="m8 12 2.5 2.5L16 9"/></svg>
+          {% when 'bag' %}<svg viewBox="0 0 24 24"><path d="M7 4h10l2 4v12H5V8l2-4Z"/><path d="M8 4v4h8V4M8 13h8M8 16h5"/></svg>
+          {% when 'bulk' %}<svg viewBox="0 0 24 24"><path d="M4 7h16v13H4zM7 7V4h10v3M4 12h16"/><path d="M10 12v2h4v-2"/></svg>
+          {% when 'clock' %}<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2M4 5l2 2M20 5l-2 2"/></svg>
+          {% else %}<svg viewBox="0 0 24 24"><path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11Z"/><path d="m9 12 2 2 4-4"/></svg>
+        {% endcase %}
+      </span><h3>{{ block.settings.heading | escape }}</h3><p>{{ block.settings.text | escape }}</p></article>
+    {% endif %}{% endfor %}
+  </div></div></section>
+
+  <section class="tb-about__trusted" aria-labelledby="tb-about-trusted-{{ section.id }}"><div class="tb-about__container">
+    <div class="tb-about__trusted-head"><div><p class="tb-about__eyebrow">{{ section.settings.trusted_eyebrow | escape }}</p><h2 id="tb-about-trusted-{{ section.id }}">{{ section.settings.trusted_heading | escape }}</h2></div><p>{{ section.settings.trusted_text | escape }}</p></div>
+    <div class="tb-about__logo-carousel" data-tb-about-carousel data-interval="4600" role="region" aria-roledescription="carousel" aria-label="ToughBag customer logos"><ul class="tb-about__logo-track" data-tb-about-track tabindex="0" aria-label="Customer logos">
+      {% for block in section.blocks %}{% if block.type == 'logo' and block.settings.logo_url != blank %}<li class="tb-about__logo-card" {{ block.shopify_attributes }}><img src="{{ block.settings.logo_url | escape }}" alt="{{ block.settings.company_name | escape }}" width="320" height="120" loading="lazy" decoding="async"></li>{% endif %}{% endfor %}
+    </ul></div>
+  </div></section>
+
+  <section class="tb-about__contact"><div class="tb-about__container"><div class="tb-about__contact-panel"><div><p class="tb-about__eyebrow">{{ section.settings.contact_eyebrow | escape }}</p><h2>{{ section.settings.contact_heading | escape }}</h2><p>{{ section.settings.contact_text | escape }}</p></div><a class="tb-about__button tb-about__button--primary" href="{{ section.settings.contact_url | default: '/pages/contact' }}">{{ section.settings.contact_label | escape }} <span aria-hidden="true">→</span></a></div></div></section>
+</div>
+
+<script src="{{ 'toughbag-about-us.js' | asset_url }}" defer></script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "ToughBag About Us",
+  "tag": "section",
+  "class": "section-tb-about-us",
+  "settings": [
+    { "type": "text", "id": "hero_eyebrow", "label": "Hero eyebrow", "default": "About ToughBag" },
+    { "type": "text", "id": "hero_heading", "label": "Hero heading", "default": "Good bags should be the last thing on your mind." },
+    { "type": "textarea", "id": "hero_text", "label": "Hero text", "default": "Nobody gets excited about trash bags—and nobody should have to. We make dependable bags and ship them fast, so you can focus on your home, your crew, or your business." },
+    { "type": "image_picker", "id": "hero_image", "label": "Hero image" },
+    { "type": "text", "id": "hero_image_alt", "label": "Hero image alt text", "default": "ToughBag bags ready for demanding work" },
+    { "type": "text", "id": "primary_label", "label": "Primary button label", "default": "Shop all bags" },
+    { "type": "url", "id": "primary_url", "label": "Primary button link" },
+    { "type": "text", "id": "secondary_label", "label": "Secondary button label", "default": "Talk to our team" },
+    { "type": "url", "id": "secondary_url", "label": "Secondary button link" },
+    { "type": "text", "id": "proof_one", "label": "First proof point", "default": "Made in the USA" },
+    { "type": "text", "id": "proof_two", "label": "Second proof point", "default": "Strength you can count on" },
+    { "type": "text", "id": "proof_three", "label": "Third proof point", "default": "Case & pallet pricing" },
+    { "type": "text", "id": "story_eyebrow", "label": "Story eyebrow", "default": "A little about us" },
+    { "type": "text", "id": "story_heading", "label": "Story heading", "default": "We make the bags dependable, so you can get on with your day." },
+    { "type": "textarea", "id": "story_text_one", "label": "Story paragraph one", "default": "Trash bags only get noticed when something goes wrong: a bag splits on the way to the curb, or an order runs late and you’re left without liners. Your time is better spent running your home, your crew, or your business." },
+    { "type": "textarea", "id": "story_text_two", "label": "Story paragraph two", "default": "At ToughBag, our job is to make sure that never happens. We make heavy-duty bags that hold up, and we ship them fast, so you can forget about them." },
+    { "type": "image_picker", "id": "story_image", "label": "Story image" },
+    { "type": "text", "id": "story_image_alt", "label": "Story image alt text", "default": "ToughBag products stocked in a warehouse" },
+    { "type": "text", "id": "promise_eyebrow", "label": "Promise eyebrow", "default": "Our promise" },
+    { "type": "text", "id": "promise_heading", "label": "Promise heading", "default": "From kitchen liners to contractor bags, we help you find a fit you can count on." },
+    { "type": "text", "id": "values_eyebrow", "label": "Values eyebrow", "default": "What matters to us" },
+    { "type": "text", "id": "values_heading", "label": "Values heading", "default": "Our values, in every bag." },
+    { "type": "textarea", "id": "values_intro", "label": "Values intro", "default": "Clear help, dependable products, and service that respects your time and your work." },
+    { "type": "text", "id": "trusted_eyebrow", "label": "Customer logos eyebrow", "default": "Built for real work" },
+    { "type": "text", "id": "trusted_heading", "label": "Customer logos heading", "default": "Trusted by businesses" },
+    { "type": "textarea", "id": "trusted_text", "label": "Customer logos text", "default": "Dependable bags for teams with a lot of work to get through." },
+    { "type": "text", "id": "contact_eyebrow", "label": "Contact eyebrow", "default": "Need a hand?" },
+    { "type": "text", "id": "contact_heading", "label": "Contact heading", "default": "Let’s find the right bag for your work." },
+    { "type": "textarea", "id": "contact_text", "label": "Contact text", "default": "Questions about sizing, thickness, or bulk orders? Our team is ready to help." },
+    { "type": "text", "id": "contact_label", "label": "Contact button label", "default": "Contact our team" },
+    { "type": "url", "id": "contact_url", "label": "Contact button link" }
+  ],
+  "blocks": [
+    { "type": "value", "name": "Core value", "settings": [
+      { "type": "select", "id": "icon", "label": "Icon", "options": [ { "value": "message", "label": "Answers" }, { "value": "shield", "label": "USA / trust" }, { "value": "bag", "label": "Strength" }, { "value": "bulk", "label": "Bulk pricing" }, { "value": "clock", "label": "Fast delivery" }, { "value": "heart", "label": "Satisfaction" } ], "default": "message" },
+      { "type": "text", "id": "heading", "label": "Heading", "default": "Straight Answers" },
+      { "type": "textarea", "id": "text", "label": "Text", "default": "Not sure which bag fits your can or your job? We’ll help you pick the right size and thickness—and tell you if we don’t carry what you need." }
+    ] },
+    { "type": "logo", "name": "Customer logo", "settings": [ { "type": "url", "id": "logo_url", "label": "Logo image URL" }, { "type": "text", "id": "company_name", "label": "Company name" } ] }
+  ],
+  "max_blocks": 20,
+  "presets": [ { "name": "ToughBag About Us" } ]
+}
+{% endschema %}

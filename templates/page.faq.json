@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-content-page",
+      "settings": {
+        "eyebrow": "Help & information"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

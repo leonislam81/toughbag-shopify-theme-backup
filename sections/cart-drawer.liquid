@@ -1,0 +1,151 @@
+{%- comment -%}
+  Cart drawer: the theme's <cart-drawer> shell (slide-in, overlay, open/close) with the
+  ToughBag cart inside (snippets/tb-cart.liquid + assets/tb-cart.js). Original file is kept
+  as sections/cart-drawer-original.liquid.
+{%- endcomment -%}
+{%- if request.page_type != 'cart' and settings.cart_type == 'drawer' -%}
+  {{ 'cart.css' | asset_url | stylesheet_tag }}
+  {{ 'tb-cart.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'tb-cart.js' | asset_url }}" defer="defer"></script>
+
+  <cart-drawer id="CartDrawer" class="drawer cart-drawer drawer--right" data-section-id="{{ section.id }}" hidden>
+    <div class="fixed-overlay" aria-controls="CartDrawer"></div>
+    <div class="drawer__inner">
+      <div id="CartDrawer-{{ section.id }}" class="drawer__content flex flex-col h-full w-full">
+        {%- render 'tb-cart' -%}
+      </div>
+    </div>
+  </cart-drawer>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.cart-drawer.name",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "[Read How-to](https://go.foxecom.com/B1DwsD5)"
+    },
+    {
+      "type": "header",
+      "content": "t:general.general.name"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart_note",
+      "label": "t:sections.cart-drawer.settings.show_cart_note.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_shipping_rates_calculator",
+      "label": "t:sections.cart-drawer.settings.show_shipping_rates_calculator.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart_coupon",
+      "label": "t:sections.cart-drawer.settings.show_cart_coupon.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_free_shipping_goal",
+      "label": "t:sections.cart-drawer.settings.show_free_shipping_goal.label",
+      "default": true,
+      "info": "t:settings_schema.cart.settings.free_shipping_minimum_amount.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.cart-drawer.settings.cart_recommendations.header.content"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:sections.cart-drawer.settings.cart_recommendations.paragraph.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_cart_recommendations",
+      "label": "t:sections.cart-drawer.settings.cart_recommendations.enable.label",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "cart_recommendations_color_scheme",
+      "label": "t:general.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "cart_recommendations_heading",
+      "label": "t:general.heading.label",
+      "default": "You may also like"
+    },
+    {
+      "type": "range",
+      "id": "cart_recommendations_limit",
+      "label": "t:general.grid.product_limit.label",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "product_list",
+      "id": "cart_recommendations_products",
+      "label": "t:sections.cart-drawer.settings.cart_recommendations.product_list.label"
+    },
+    {
+      "type": "select",
+      "id": "cart_recommendations_layout",
+      "label": "t:sections.main-product.blocks.complementary_products.settings.layout.label",
+      "default": "grid",
+      "options": [
+        {
+          "value": "grid",
+          "label": "t:sections.main-product.blocks.complementary_products.settings.layout.options__1.label"
+        },
+        {
+          "value": "horizontal-list",
+          "label": "t:sections.main-product.blocks.complementary_products.settings.layout.options__2.label"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:sections.cart-drawer.settings.cart_message.header.content"
+    },
+    {
+      "type": "color_scheme",
+      "id": "cart_mess_color_scheme",
+      "label": "t:general.colors.label",
+      "default": "scheme-inverse"
+    },
+    {
+      "type": "text",
+      "id": "cart_message",
+      "label": "t:general.message.label"
+    },
+    {
+      "type": "select",
+      "id": "cart_message_alignment",
+      "label": "t:general.text_alignment.label",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:general.text_alignment.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:general.text_alignment.options__2.label"
+        },
+        {
+          "value": "right",
+          "label": "t:general.text_alignment.options__3.label"
+        }
+      ],
+      "default": "center"
+    }
+  ]
+}
+{% endschema %}

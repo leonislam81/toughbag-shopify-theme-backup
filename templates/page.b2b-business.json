@@ -1,0 +1,24 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-b2b-business",
+      "settings": {},
+      "blocks": {
+        "logo_aa": { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0000_Layer-56-copy.png?v=1791557853&width=320", "company_name": "American Airlines" } },
+        "logo_spacex": { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0001_Layer-55.png?v=1791557853&width=320", "company_name": "SpaceX" } },
+        "logo_chevron": { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0011_Layer-44.png?v=1791557853&width=320", "company_name": "Chevron" } },
+        "logo_harley": { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0004_Layer-48.png?v=1791557853&width=320", "company_name": "Harley-Davidson" } },
+        "logo_whole_foods": { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0007_Whole_Foods_Market_201x_logo_svg.png?v=1791557853&width=320", "company_name": "Whole Foods Market" } },
+        "logo_ups": { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0002_Layer-54.png?v=1791557853&width=320", "company_name": "UPS" } },
+        "logo_harvard": { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0005_Layer-57.png?v=1791557853&width=320", "company_name": "Harvard University" } },
+        "logo_nyt": { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0006_Layer-56.png?v=1791557853&width=320", "company_name": "The New York Times" } },
+        "logo_air_force": { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0008_Layer-47.png?v=1791557853&width=320", "company_name": "U.S. Air Force" } },
+        "logo_planet_fitness": { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0010_Layer-45.png?v=1791557853&width=320", "company_name": "Planet Fitness" } },
+        "logo_gp": { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0003_Layer-58.png?v=1791557853&width=320", "company_name": "Georgia-Pacific" } },
+        "logo_rac": { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0009_Layer-46.png?v=1791557853&width=320", "company_name": "RAC" } }
+      },
+      "block_order": [ "logo_aa", "logo_spacex", "logo_chevron", "logo_harley", "logo_whole_foods", "logo_ups", "logo_harvard", "logo_nyt", "logo_air_force", "logo_planet_fitness", "logo_gp", "logo_rac" ]
+    }
+  },
+  "order": [ "main" ]
+}

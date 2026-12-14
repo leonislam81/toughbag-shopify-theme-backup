@@ -1,0 +1,55 @@
+{%- comment -%}
+  ToughBag cart drawer contents. Rendered inside <cart-drawer> by sections/cart-drawer.liquid.
+  All UI is drawn by assets/tb-cart.js from the JSON below, so the theme's section re-render
+  (after add to cart) simply swaps in fresh data.
+{%- endcomment -%}
+{%- liquid
+  assign tbc_b2b = false
+  if customer
+    if customer.b2b?
+      assign tbc_b2b = true
+    endif
+    for t in customer.tags
+      assign tl = t | downcase
+      if tl == 'b2b'
+        assign tbc_b2b = true
+      endif
+    endfor
+  endif
+-%}
+<div class="tbc" data-tbc-root>
+  <script type="application/json" data-tbc-data>
+    {
+      "count": {{ cart.item_count }},
+      "total": {{ cart.total_price }},
+      "currency": {{ cart.currency.iso_code | json }},
+      "po": {{ cart.attributes['PO Number'] | default: '' | json }},
+      "b2b": {{ tbc_b2b }},
+      "items": [
+        {%- for item in cart.items -%}
+          {
+            "key": {{ item.key | json }},
+            "vid": {{ item.variant_id }},
+            "pid": {{ item.product_id }},
+            "tiered": {% if item.product.tags contains 'tiered-discount' %}true{% else %}false{% endif %},
+            "qty": {{ item.quantity }},
+            "title": {{ item.product.title | json }},
+            "url": {{ item.url | json }},
+            "sku": {{ item.sku | json }},
+            "img": {% if item.image %}{{ item.image | image_url: width: 180 | json }}{% elsif item.product.featured_image %}{{ item.product.featured_image | image_url: width: 180 | json }}{% else %}null{% endif %},
+            "vtitle": {{ item.variant.title | json }},
+            "options": {{ item.variant.options | json }},
+            "line": {{ item.final_line_price }},
+            "orig": {{ item.original_line_price }},
+            "disc": [{%- for a in item.line_level_discount_allocations -%}{"title": {{ a.discount_application.title | json }}, "amount": {{ a.amount }}},{%- endfor -%}null],
+            "plan": {% if item.selling_plan_allocation %}{{ item.selling_plan_allocation.selling_plan.id }}{% else %}null{% endif %},
+            "variants": [{%- for v in item.product.variants -%}{"id": {{ v.id }}, "options": {{ v.options | json }}, "price": {{ v.price }}, "available": {{ v.available }}, "sku": {{ v.sku | json }}},{%- endfor -%}null],
+            "plans": [{%- for g in item.product.selling_plan_groups -%}{%- for p in g.selling_plans -%}{"id": {{ p.id }}, "name": {{ p.name | json }}},{%- endfor -%}{%- endfor -%}null]
+          },
+        {%- endfor -%}
+        null
+      ]
+    }
+  </script>
+  <div class="tbc__view" data-tbc-view></div>
+</div>

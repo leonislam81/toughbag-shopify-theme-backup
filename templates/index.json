@@ -1,0 +1,235 @@
+{
+  "sections": {
+    "toughbag_home_top": {
+      "type": "toughbag-home-top",
+      "settings": {}
+    },
+    "lookbook_banner_9zhAPh": {
+      "type": "lookbook-banner",
+      "blocks": {
+        "hotspot_TjYNfr": {
+          "type": "hotspot",
+          "settings": {
+            "image": "shopify://shop_images/small_pedal.jpg",
+            "heading": "<a href=\"/collections/13-gal\" title=\"13 GAL\">13 GAL TALL KITCHEN BINS</a>",
+            "description": "",
+            "top": 42,
+            "left": 6,
+            "top_mobile": 13,
+            "left_mobile": 0
+          }
+        },
+        "hotspot_pfzd9B": {
+          "type": "hotspot",
+          "settings": {
+            "image": "shopify://shop_images/slim.jpg",
+            "heading": "<a href=\"/collections/16-25-gal\" title=\"16-25 GAL\">16-25 GAL ROUND & SQUARE CANS</a>",
+            "description": "",
+            "top": 80,
+            "left": 16,
+            "top_mobile": 90,
+            "left_mobile": 13
+          }
+        },
+        "hotspot_hPprnd": {
+          "type": "hotspot",
+          "settings": {
+            "image": "shopify://shop_images/square.jpg",
+            "heading": "<a href=\"/collections/30-33-gal\" title=\"30-33 GAL\">30-33 GAL ROUND & SQUARE CANS</a>",
+            "description": "",
+            "top": 35,
+            "left": 22,
+            "top_mobile": 13,
+            "left_mobile": 21
+          }
+        },
+        "hotspot_AyBpd8": {
+          "type": "hotspot",
+          "settings": {
+            "image": "shopify://shop_images/rounded.jpg",
+            "heading": "<a href=\"/collections/33-gal\" title=\"33 GAL\">33 GAL CANS</a>",
+            "description": "",
+            "top": 72,
+            "left": 31,
+            "top_mobile": 90,
+            "left_mobile": 30
+          }
+        },
+        "hotspot_fXFT6y": {
+          "type": "hotspot",
+          "settings": {
+            "image": "shopify://shop_images/park.jpg",
+            "heading": "<a href=\"/collections/42-gal\" title=\"42 GAL\">42 GAL CANS</a>",
+            "description": "",
+            "top": 32,
+            "left": 39,
+            "top_mobile": 9,
+            "left_mobile": 38
+          }
+        },
+        "hotspot_adWPVc": {
+          "type": "hotspot",
+          "settings": {
+            "image": "shopify://shop_images/brute.jpg",
+            "heading": "<a href=\"/collections/40-45-gal\" title=\"40-45 GAL\">40-45 GAL CANS & BINS</a>",
+            "description": "",
+            "top": 70,
+            "left": 48,
+            "top_mobile": 90,
+            "left_mobile": 48
+          }
+        },
+        "hotspot_zeiCX9": {
+          "type": "hotspot",
+          "settings": {
+            "image": "shopify://shop_images/wheeled.jpg",
+            "heading": "<a href=\"/collections/50-gal\" title=\"50 GAL\">50 GAL CANS & BINS</a>",
+            "description": "",
+            "top": 25,
+            "left": 54,
+            "top_mobile": 6,
+            "left_mobile": 54
+          }
+        },
+        "hotspot_apTGL8": {
+          "type": "hotspot",
+          "settings": {
+            "image": "shopify://shop_images/contractor_drum.jpg",
+            "heading": "<a href=\"/collections/55-60-gal\" title=\"55-60 GAL\">55-60 GAL CANS & 55 GAL DRUMS</a>",
+            "description": "",
+            "top": 70,
+            "left": 66,
+            "top_mobile": 90,
+            "left_mobile": 67
+          }
+        },
+        "hotspot_43c3NM": {
+          "type": "hotspot",
+          "settings": {
+            "image": "shopify://shop_images/tote.jpg",
+            "heading": "<a href=\"/collections/65-gal\" title=\"64-65 GAL\">64-65 GAL WHEELED TOTERS, CARTS & CANS</a>",
+            "description": "",
+            "top": 19,
+            "left": 70,
+            "top_mobile": 2,
+            "left_mobile": 72
+          }
+        },
+        "hotspot_VzVKPM": {
+          "type": "hotspot",
+          "settings": {
+            "image": "shopify://shop_images/recycling_95.jpg",
+            "heading": "<a href=\"/collections/95-96-gal\" title=\"95-96 GAL\">95-96 GAL TOTERS & WHEELED CARTS</a>",
+            "description": "",
+            "top": 42,
+            "left": 86,
+            "top_mobile": 40,
+            "left_mobile": 97
+          }
+        }
+      },
+      "block_order": [
+        "hotspot_TjYNfr",
+        "hotspot_pfzd9B",
+        "hotspot_hPprnd",
+        "hotspot_AyBpd8",
+        "hotspot_fXFT6y",
+        "hotspot_adWPVc",
+        "hotspot_zeiCX9",
+        "hotspot_apTGL8",
+        "hotspot_43c3NM",
+        "hotspot_VzVKPM"
+      ],
+      "custom_css": [
+        "@media (max-width: 767.98px) {.section__heading {line-height: 1 !important; }}"
+      ],
+      "name": "t:sections.banner-with-hotspots.name",
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-2",
+        "section_header_alignment": "center",
+        "section_header_alignment_mobile": "inherit",
+        "subheading": "",
+        "heading": "TAP THE CAN. WE MATCH THE BAGS.",
+        "highlight_style": "none",
+        "highlight_font_style": "italic",
+        "highlight_style_color": "",
+        "highlight_text_color": "",
+        "heading_size": "hd1",
+        "description": "",
+        "description_size": "text-base",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "btn--underline",
+        "button_icon": "none",
+        "image": "shopify://shop_images/bins_transparent_cropped2.png",
+        "icon_style": "plus",
+        "icon_color": "light",
+        "card_color_scheme": "",
+        "show_section_divider": false,
+        "divider_width": "fixed",
+        "padding_top": 30,
+        "padding_bottom": 24
+      }
+    },
+    "bag_price_finder_main": {
+      "type": "bag-price-finder",
+      "settings": {
+        "collection": "",
+        "heading": "Buy more. Pay less.",
+        "subheading": "Pick a color, size, thickness and count to compare case pricing. Your per-bag cost is shown beside every tier.",
+        "bg": "#000a4d",
+        "fg": "#ffffff",
+        "accent": "#ff7816"
+      }
+    },
+    "toughbag_home_middle": {
+      "type": "toughbag-home-middle",
+      "settings": {}
+    },
+    "toughbag_trusted_by": {
+      "type": "tb-trusted-by",
+      "settings": {},
+      "blocks": {
+        "logo_aa": { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0000_Layer-56-copy.png?v=1791557853&width=320", "company_name": "American Airlines" } },
+        "logo_spacex": { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0001_Layer-55.png?v=1791557853&width=320", "company_name": "SpaceX" } },
+        "logo_chevron": { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0011_Layer-44.png?v=1791557853&width=320", "company_name": "Chevron" } },
+        "logo_harley": { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0004_Layer-48.png?v=1791557853&width=320", "company_name": "Harley-Davidson" } },
+        "logo_whole_foods": { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0007_Whole_Foods_Market_201x_logo_svg.png?v=1791557853&width=320", "company_name": "Whole Foods Market" } },
+        "logo_ups": { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0002_Layer-54.png?v=1791557853&width=320", "company_name": "UPS" } },
+        "logo_harvard": { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0005_Layer-57.png?v=1791557853&width=320", "company_name": "Harvard University" } },
+        "logo_nyt": { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0006_Layer-56.png?v=1791557853&width=320", "company_name": "The New York Times" } },
+        "logo_air_force": { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0008_Layer-47.png?v=1791557853&width=320", "company_name": "U.S. Air Force" } },
+        "logo_planet_fitness": { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0010_Layer-45.png?v=1791557853&width=320", "company_name": "Planet Fitness" } },
+        "logo_gp": { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0003_Layer-58.png?v=1791557853&width=320", "company_name": "Georgia-Pacific" } },
+        "logo_rac": { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0009_Layer-46.png?v=1791557853&width=320", "company_name": "RAC" } }
+      },
+      "block_order": [
+        "logo_aa",
+        "logo_spacex",
+        "logo_chevron",
+        "logo_harley",
+        "logo_whole_foods",
+        "logo_ups",
+        "logo_harvard",
+        "logo_nyt",
+        "logo_air_force",
+        "logo_planet_fitness",
+        "logo_gp",
+        "logo_rac"
+      ]
+    },
+    "toughbag_home_bottom": {
+      "type": "toughbag-home-bottom",
+      "settings": {}
+    }
+  },
+  "order": [
+    "toughbag_home_top",
+    "toughbag_home_middle",
+    "lookbook_banner_9zhAPh",
+    "bag_price_finder_main",
+    "toughbag_trusted_by",
+    "toughbag_home_bottom"
+  ]
+}

@@ -1,0 +1,581 @@
+{% liquid
+  assign localized_root_url = routes.root_url | append: '/'
+  assign localized_root_url = localized_root_url | replace: '//', '/'
+  assign about_page = pages['about-us']
+  assign contact_page = pages['contact']
+  assign faq_page = pages['faqs']
+  assign returns_page = pages['returns-exchanges']
+  assign track_order_page = pages['track-order']
+  assign b2b_page = pages['business-bulk-orders']
+  assign shipping_url = localized_root_url | append: 'policies/shipping-policy'
+  assign refund_url = localized_root_url | append: 'policies/refund-policy'
+  assign privacy_url = localized_root_url | append: 'policies/privacy-policy'
+  assign terms_url = localized_root_url | append: 'policies/terms-of-service'
+  assign current_year = 'now' | date: '%Y'
+  assign newsletter_id = 'TbFooterNewsletter-' | append: section.id
+  assign newsletter_email_id = 'TbFooterEmail-' | append: section.id
+  assign language_form_id = 'tb-footer-language-' | append: section.id
+%}
+
+<div class="tb-footer">
+  <div class="tb-footer__inner">
+    <section class="tb-footer__help" aria-labelledby="tb-footer-help-{{ section.id }}">
+      <div class="tb-footer__help-copy">
+        <span class="tb-footer__help-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-2a8 8 0 0 1 16 0v2"/><path d="M4 12H3a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2v-6Zm16 0h1a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2v-6Z"/><path d="M18 18a6 6 0 0 1-6 4h-1"/></svg>
+        </span>
+        <div class="tb-footer__help-text">
+          <span class="tb-footer__eyebrow">{{ 'sections.tb_footer.support_eyebrow' | t }}</span>
+          <h2 id="tb-footer-help-{{ section.id }}">{{ 'sections.tb_footer.support_heading' | t }}</h2>
+          <p>{{ 'sections.tb_footer.support_copy' | t }}</p>
+        </div>
+      </div>
+      <a class="tb-footer__phone" href="tel:7188879899">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.5v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 1.1 3.7 2 2 0 0 1 3.1 1.5h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L7 9.2a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 2 2.4Z"/></svg>
+        <span>{{ 'sections.tb_footer.call_team' | t: phone: '718-887-9899'  }}</span>
+      </a>
+    </section>
+
+    <div class="tb-footer__grid">
+      <section class="tb-footer__brand" aria-label="{{ 'sections.tb_footer.about_brand' | t }}">
+        <a class="tb-footer__logo" href="{{ routes.root_url }}" aria-label="{{ 'sections.tb_footer.home_link' | t: shop: shop.name  }}">
+          {% if settings.logo != blank %}
+            {{ settings.logo | image_url: width: 320 | image_tag: widths: '160, 240, 320', sizes: '160px', loading: 'lazy', alt: shop.name }}
+          {% else %}
+            <span>{{ shop.name | escape }}</span>
+          {% endif %}
+        </a>
+        <p class="tb-footer__summary">{{ 'sections.tb_footer.brand_summary' | t }}</p>
+        <span class="tb-footer__brand-tag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.4c0 4.6 3.2 7.8 7.5 9.6 4.3-1.8 7.5-5 7.5-9.6V6L12 3Z"/><path d="m8.5 12 2.3 2.2 4.8-5"/></svg>
+          {{ 'sections.tb_footer.brand_tag' | t }}
+        </span>
+      </section>
+
+      <nav class="tb-footer__column" aria-label="{{ 'sections.tb_footer.tools_heading' | t }}">
+        <h2><span class="tb-footer__column-icon" aria-hidden="true">🛠️</span>{{ 'sections.tb_footer.tools_heading' | t }}</h2>
+        <ul>
+          <li><a href="{{ routes.all_products_collection_url }}">{{ 'sections.tb_footer.shop_by_catalog' | t }}</a></li>
+          <li><a href="{% if b2b_page != blank %}{{ b2b_page.url }}{% else %}{{ localized_root_url | append: 'pages/business-bulk-orders' }}{% endif %}">{% if request.locale.iso_code contains 'es' %}Negocios y pedidos al por mayor{% else %}Business &amp; Bulk Orders{% endif %}</a></li>
+          <li><a href="{% if returns_page != blank %}{{ returns_page.url }}{% else %}{{ localized_root_url | append: 'pages/returns-exchanges' }}{% endif %}">{{ 'sections.tb_footer.returns_exchange' | t }}</a></li>
+          <li><a href="{{ refund_url }}">{{ 'sections.tb_footer.refund_policy' | t }}</a></li>
+          <li><a href="{% if faq_page != blank %}{{ faq_page.url }}{% else %}{{ localized_root_url | append: 'pages/faqs' }}{% endif %}">{{ 'sections.tb_footer.faq_short' | t }}</a></li>
+        </ul>
+      </nav>
+
+      <nav class="tb-footer__column" aria-label="{{ 'sections.tb_footer.my_account_heading' | t }}">
+        <h2><span class="tb-footer__column-icon" aria-hidden="true">👤</span>{{ 'sections.tb_footer.my_account_heading' | t }}</h2>
+        <ul>
+          <li><a href="{{ routes.account_login_url }}">{{ 'sections.tb_footer.create_login' | t }}</a></li>
+          <li><a href="{{ routes.account_url }}">{{ 'sections.tb_footer.my_account_link' | t }}</a></li>
+          <li><a href="{% if track_order_page != blank %}{{ track_order_page.url }}{% else %}{{ localized_root_url | append: 'pages/track-order' }}{% endif %}">{{ 'sections.tb_footer.track_order' | t }}</a></li>
+        </ul>
+      </nav>
+
+      <nav class="tb-footer__column" aria-label="{{ 'sections.tb_footer.company_heading' | t }}">
+        <h2><span class="tb-footer__column-icon" aria-hidden="true">ℹ️</span>{{ 'sections.tb_footer.company_heading' | t }}</h2>
+        <ul>
+          <li><a href="{% if about_page != blank %}{{ about_page.url }}{% else %}{{ localized_root_url | append: 'pages/about-us' }}{% endif %}">{{ 'sections.tb_footer.about_us' | t }}</a></li>
+          <li><a href="{{ shipping_url }}">{{ 'sections.tb_footer.shipping_info' | t }}</a></li>
+          <li><a href="{{ privacy_url }}">{{ 'sections.tb_footer.privacy_policy' | t }}</a></li>
+          <li><a href="{% if contact_page != blank %}{{ contact_page.url }}{% else %}{{ localized_root_url | append: 'pages/contact' }}{% endif %}">{{ 'sections.tb_footer.contact_us' | t }}</a></li>
+          <li><a href="{{ terms_url }}">{{ 'sections.tb_footer.terms_of_service' | t }}</a></li>
+        </ul>
+      </nav>
+
+      <section class="tb-footer__newsletter" aria-labelledby="tb-footer-newsletter-{{ section.id }}">
+        <h2 id="tb-footer-newsletter-{{ section.id }}">{{ 'sections.tb_footer.newsletter_heading' | t }}</h2>
+        <p>{{ 'sections.tb_footer.newsletter_copy' | t }}</p>
+        {%- form 'customer', id: newsletter_id, class: 'tb-footer__form' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <label class="tb-footer__visually-hidden" for="{{ newsletter_email_id }}">{{ 'sections.tb_footer.email_label' | t }}</label>
+          <input id="{{ newsletter_email_id }}" type="email" name="contact[email]" autocomplete="email" autocapitalize="off" placeholder="{{ 'sections.tb_footer.email_placeholder' | t }}" required>
+          <button type="submit" aria-label="{{ 'sections.tb_footer.subscribe' | t }}">
+            <span class="tb-footer__visually-hidden">{{ 'sections.tb_footer.subscribe' | t }}</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg>
+          </button>
+          {%- if form.posted_successfully? -%}
+            <p class="tb-footer__form-message" role="status">{{ 'sections.tb_footer.subscribe_success' | t }}</p>
+          {%- elsif form.errors -%}
+            <div class="tb-footer__form-message" role="alert">{{ form.errors | default_errors }}</div>
+          {%- endif -%}
+        {%- endform -%}
+        <p class="tb-footer__consent">{{ 'sections.tb_footer.newsletter_consent' | t }}</p>
+      </section>
+    </div>
+
+    <div class="tb-footer__promises" aria-label="{{ 'sections.tb_footer.promises_label' | t }}">
+      <div class="tb-footer__promise">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 7 3v5c0 4.1-2.7 7.3-7 10-4.3-2.7-7-5.9-7-10V6l7-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>
+        <div><strong>{{ 'sections.tb_footer.promise_usa' | t }}</strong><span>{{ 'sections.tb_footer.promise_usa_copy' | t }}</span></div>
+      </div>
+      <div class="tb-footer__promise">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v13H3zM7 7V4h10v3M3 12h18M9 12v3h6v-3"/></svg>
+        <div><strong>{{ 'sections.tb_footer.promise_volume' | t }}</strong><span>{{ 'sections.tb_footer.promise_volume_copy' | t }}</span></div>
+      </div>
+      <div class="tb-footer__promise">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-8-4.4-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.6-8 11-8 11Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>
+        <div><strong>{{ 'sections.tb_footer.promise_guarantee' | t }}</strong><span>{{ 'sections.tb_footer.promise_guarantee_copy' | t }}</span></div>
+      </div>
+    </div>
+
+    <div class="tb-footer__bottom">
+      <p>{{ 'sections.tb_footer.copyright' | t: year: current_year, shop: shop.name  }}</p>
+      <ul class="tb-footer__legal" aria-label="{{ 'sections.tb_footer.legal_label' | t }}">
+        {% if privacy_url != blank %}<li><a href="{{ privacy_url }}">{{ 'sections.tb_footer.privacy' | t }}</a></li>{% endif %}
+        <li><a href="{{ refund_url }}">{{ 'sections.tb_footer.refund_policy' | t }}</a></li>
+        <li><a href="{{ shipping_url }}">{{ 'sections.tb_footer.shipping_returns' | t }}</a></li>
+        <li><a href="{{ routes.root_url }}">{{ 'sections.tb_footer.back_to_store' | t }}</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tb-footer__payment-strip">
+    <div class="tb-footer__payment-inner">
+      <div class="tb-footer__language">
+        {% render 'language-selector', class: 'tb-footer__language-control', position: 'up', plain: true, form_id: language_form_id %}
+      </div>
+      <div class="tb-footer__payments">
+        <span class="tb-footer__visually-hidden">{{ 'general.payment.methods' | t }}</span>
+        <ul>
+          {%- for type in shop.enabled_payment_types -%}
+            <li>{{ type | payment_type_svg_tag: class: 'tb-footer__payment-icon' }}</li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .tb-footer,
+  .tb-footer * {
+    box-sizing: border-box;
+  }
+
+  .tb-footer {
+    --tb-footer-navy: #050d31;
+    --tb-footer-blue: #0d1b49;
+    --tb-footer-orange: #f97316;
+    --tb-footer-orange-light: #ffb477;
+    --tb-footer-white: #ffffff;
+    --tb-footer-muted: #b5c0d4;
+    --tb-footer-line: rgba(255, 255, 255, .13);
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: var(--tb-footer-navy);
+    color: var(--tb-footer-white);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .tb-footer::before {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: linear-gradient(90deg, var(--tb-footer-orange) 0 18%, var(--tb-footer-orange-light) 45%, rgba(255, 180, 119, 0) 100%);
+    content: '';
+  }
+
+  .tb-footer a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .tb-footer a:focus-visible,
+  .tb-footer button:focus-visible,
+  .tb-footer input:focus-visible,
+  .tb-footer select:focus-visible {
+    outline: 2px solid var(--tb-footer-orange-light);
+    outline-offset: 3px;
+  }
+
+  .tb-footer__inner,
+  .tb-footer__payment-inner {
+    width: min(1620px, calc(100% - 48px));
+    margin-inline: auto;
+  }
+
+  .tb-footer__inner {
+    padding: 40px 0 20px;
+  }
+
+  .tb-footer__help {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    margin-bottom: 48px;
+    padding: 22px 26px;
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: 14px;
+    background: linear-gradient(110deg, #0b1948, #101f53);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .12);
+  }
+
+  .tb-footer__help-copy {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    min-width: 0;
+  }
+
+  .tb-footer__help-icon {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    place-items: center;
+    border-radius: 13px;
+    background: rgba(249, 115, 22, .16);
+    color: var(--tb-footer-orange-light);
+  }
+
+  .tb-footer__help-icon svg { width: 23px; height: 23px; }
+
+  .tb-footer__eyebrow {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--tb-footer-orange-light);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .tb-footer__help h2 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(18px, 2vw, 22px);
+    font-weight: 750;
+    line-height: 1.25;
+    letter-spacing: -.025em;
+  }
+
+  .tb-footer__help p {
+    margin: 5px 0 0;
+    color: #b7c2d8;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .tb-footer__phone {
+    display: inline-flex;
+    min-height: 48px;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 0 17px;
+    border: 1px solid var(--tb-footer-orange-light);
+    border-radius: 7px;
+    background: rgba(255, 255, 255, .06);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: border-color .18s ease, background .18s ease;
+  }
+
+  .tb-footer__phone:hover { border-color: var(--tb-footer-orange-light); background: rgba(255, 255, 255, .06); }
+  .tb-footer__phone svg { width: 16px; height: 16px; color: var(--tb-footer-orange-light); }
+
+  .tb-footer__grid {
+    display: grid;
+    grid-template-columns: 1.3fr .9fr .95fr .95fr 1.35fr;
+    gap: clamp(22px, 2.5vw, 36px);
+    padding-bottom: 38px;
+  }
+
+  .tb-footer__brand { min-width: 0; }
+
+  .tb-footer__logo {
+    display: inline-flex;
+    width: 176px;
+    min-height: 68px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    padding: 10px 14px;
+    border-radius: 9px;
+    background: #fff;
+    color: #07164c;
+    font-size: 17px;
+    font-weight: 800;
+  }
+
+  .tb-footer__logo img { display: block; width: 100%; max-width: 150px; height: auto; }
+
+  .tb-footer__summary {
+    max-width: 260px;
+    margin: 0;
+    color: var(--tb-footer-muted);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .tb-footer__brand-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    padding: 8px 10px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 6px;
+    color: #e9eef7;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+
+  .tb-footer__brand-tag svg { width: 15px; height: 15px; color: var(--tb-footer-orange-light); }
+
+  .tb-footer__column h2,
+  .tb-footer__newsletter h2 {
+    margin: 4px 0 17px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0;
+    text-transform: uppercase;
+  }
+
+  .tb-footer__column h2 { display: flex; align-items: center; gap: 8px; text-transform: none; }
+  .tb-footer__column-icon { flex: 0 0 auto; font-size: 16px; line-height: 1; }
+
+  .tb-footer__column ul,
+  .tb-footer__legal,
+  .tb-footer__payments ul {
+    display: grid;
+    gap: 11px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tb-footer__column a {
+    display: inline-flex;
+    align-items: center;
+    color: var(--tb-footer-muted);
+    font-size: 14px;
+    line-height: 1.5;
+    transition: color .18s ease, transform .18s ease;
+  }
+
+  .tb-footer__column a:hover { color: #fff; transform: translateX(2px); }
+
+  .tb-footer__newsletter {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid rgba(255, 255, 255, .11);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, .045);
+  }
+
+  .tb-footer__newsletter h2 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    letter-spacing: -.01em;
+    text-transform: none;
+  }
+
+  .tb-footer__newsletter > p {
+    margin: 0 0 15px;
+    color: var(--tb-footer-muted);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .tb-footer__form {
+    display: flex;
+    position: relative;
+    gap: 7px;
+  }
+
+  .tb-footer__form input[type='email'] {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 0 12px;
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 6px;
+    background: #fff;
+    color: #15213b;
+    font: inherit;
+    font-size: 13px;
+  }
+
+  .tb-footer__form input[type='email']::placeholder { color: #5f6b7e; opacity: 1; }
+
+  .tb-footer__form button {
+    display: grid;
+    width: 48px;
+    min-width: 48px;
+    min-height: 46px;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: var(--tb-footer-orange);
+    color: #fff;
+    cursor: pointer;
+    transition: background .18s ease, transform .18s ease;
+  }
+
+  .tb-footer__form button:hover { transform: translateY(-1px); background: #e9660d; }
+  .tb-footer__form button svg { width: 19px; height: 19px; }
+
+  .tb-footer__visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    clip-path: inset(50%) !important;
+  }
+
+  .tb-footer__form-message {
+    width: 100%;
+    margin: 4px 0 0;
+    color: #d8f5e3;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .tb-footer__form-message ul { margin: 0; padding-left: 18px; }
+  .tb-footer__form-message li { font-size: 12px; }
+
+  .tb-footer__newsletter .tb-footer__consent {
+    margin: 10px 0 0;
+    color: #a1adc2;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .tb-footer__promises {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--tb-footer-line);
+    border-bottom: 1px solid var(--tb-footer-line);
+  }
+
+  .tb-footer__promise {
+    display: flex;
+    min-height: 72px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px;
+    color: #e7edf8;
+  }
+
+  .tb-footer__promise + .tb-footer__promise { border-left: 1px solid var(--tb-footer-line); }
+  .tb-footer__promise > svg { width: 19px; height: 19px; flex: 0 0 19px; color: var(--tb-footer-orange-light); }
+  .tb-footer__promise strong { display: block; font-size: 13px; font-weight: 700; }
+  .tb-footer__promise span { display: block; margin-top: 3px; color: #a6b2c8; font-size: 12px; }
+
+  .tb-footer__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 18px;
+    color: #aab5c8;
+    font-size: 12px;
+  }
+
+  .tb-footer__bottom > p { margin: 0; font-size: 12px; line-height: 1.5; }
+
+  .tb-footer__legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+  }
+
+  .tb-footer__legal a { color: #aab5c8; font-size: 12px; transition: color .18s ease; }
+  .tb-footer__legal a:hover { color: #fff; }
+
+  .tb-footer__payment-strip { background: #dfe5ff; color: #07164c; }
+
+  .tb-footer__payment-inner {
+    display: flex;
+    min-height: 60px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-block: 10px;
+  }
+
+  .tb-footer__language { position: relative; min-height: 38px; }
+  .tb-footer__language .language-switcher { display: inline-flex; min-height: 38px; align-items: center; }
+  .tb-footer__language .disclosure__toggle { min-height: 38px; padding: 0 8px; color: #07164c; font-family: inherit; font-size: 14px; font-weight: 600; }
+  .tb-footer__language .icon { color: #31426b; }
+  .tb-footer__payments ul { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 7px; }
+  .tb-footer__payments li { display: flex; align-items: center; }
+  .tb-footer__payment-icon { display: block; width: 40px; height: 26px; }
+
+  @media (max-width: 1080px) {
+    .tb-footer__grid { grid-template-columns: 1.05fr 1fr 1fr; gap: 30px 26px; }
+    .tb-footer__brand { grid-column: 1; }
+    .tb-footer__newsletter { grid-column: 2 / 4; }
+  }
+
+  @media (max-width: 700px) {
+    .tb-footer__inner,
+    .tb-footer__payment-inner { width: min(100% - 32px, 1620px); }
+    .tb-footer__inner { padding-top: 26px; }
+    .tb-footer__help { align-items: flex-start; flex-direction: column; gap: 18px; margin-bottom: 34px; padding: 18px; }
+    .tb-footer__help-copy { align-items: flex-start; gap: 12px; }
+    .tb-footer__help-icon { width: 42px; height: 42px; flex-basis: 42px; border-radius: 11px; }
+    .tb-footer__phone { width: 100%; }
+    .tb-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 18px; padding-bottom: 28px; }
+    .tb-footer__brand,
+    .tb-footer__newsletter { grid-column: 1 / -1; }
+    .tb-footer__logo { width: 160px; min-height: 60px; }
+    .tb-footer__summary { max-width: 360px; }
+    .tb-footer__column h2 { margin-bottom: 13px; font-size: 14px; }
+    .tb-footer__column ul { gap: 11px; }
+    .tb-footer__newsletter { padding: 16px; }
+    .tb-footer__promises { grid-template-columns: 1fr; }
+    .tb-footer__promise { min-height: 60px; justify-content: flex-start; padding: 10px 4px; }
+    .tb-footer__promise + .tb-footer__promise { border-top: 1px solid var(--tb-footer-line); border-left: 0; }
+    .tb-footer__bottom { align-items: flex-start; flex-direction: column; gap: 12px; padding-top: 16px; }
+    .tb-footer__legal { gap: 8px 14px; }
+    .tb-footer__payment-inner { align-items: flex-start; flex-direction: column; gap: 8px; padding-block: 12px; }
+    .tb-footer__payments { width: 100%; }
+    .tb-footer__payments ul { display: grid; grid-template-columns: repeat(4, max-content); justify-content: space-between; gap: 8px; }
+  }
+
+  @media (max-width: 360px) {
+    .tb-footer__inner,
+    .tb-footer__payment-inner { width: min(100% - 26px, 1620px); }
+    .tb-footer__grid { gap: 26px 12px; }
+    .tb-footer__help { padding: 16px; }
+    .tb-footer__help p { font-size: 12px; }
+    .tb-footer__legal { gap: 8px 11px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tb-footer *,
+    .tb-footer *::before,
+    .tb-footer *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "ToughBag footer",
+  "tag": "footer",
+  "class": "tb-footer-section",
+  "settings": [],
+  "presets": [
+    {
+      "name": "ToughBag footer"
+    }
+  ]
+}
+{% endschema %}

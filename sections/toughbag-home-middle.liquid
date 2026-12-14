@@ -1,0 +1,328 @@
+<div class="tbh tbh-bottom">
+  <section class="section use-section" id="use">
+    <div class="wrap">
+      <div class="section-heading">
+        <div><div class="eyebrow">{{ section.settings.use_eyebrow | escape }}</div><h2>{{ section.settings.use_heading | escape }}</h2><p>{{ section.settings.use_copy | escape }}</p></div>
+        <a class="text-link" href="{{ routes.all_products_collection_url }}">See all applications <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="use-grid">
+        <a class="use-card" href="{{ collections['home-1'].url | default: routes.all_products_collection_url }}"><img src="https://toughbag.com/cdn/shop/files/kitchen_lifestyle_7ee06e84-5042-47d8-a53e-c7378d4a911d.jpg?v=1790252549&amp;width=700" alt="{{ section.settings.use_kitchen | escape }}" width="700" height="500" loading="lazy"><span class="use-info"><span><small>{{ section.settings.use_daily | escape }}</small><strong>{{ section.settings.use_kitchen | escape }}</strong></span><span class="circle-arrow" aria-hidden="true">→</span></span></a>
+        <a class="use-card" href="{{ collections['outdoor'].url | default: routes.all_products_collection_url }}"><img src="https://toughbag.com/cdn/shop/collections/outdoor_lifestyle.jpg?v=1790196196&amp;width=700" alt="{{ section.settings.use_outdoor | escape }}" width="700" height="500" loading="lazy"><span class="use-info"><span><small>{{ section.settings.use_large_cans | escape }}</small><strong>{{ section.settings.use_outdoor | escape }}</strong></span><span class="circle-arrow" aria-hidden="true">→</span></span></a>
+        <a class="use-card" href="{{ collections['construction'].url | default: routes.all_products_collection_url }}"><img src="https://toughbag.com/cdn/shop/collections/magnific_create-a-group-of-3-black_Lw7wO2kswO.jpg?v=1790196319&amp;width=700" alt="{{ section.settings.use_construction | escape }}" width="700" height="500" loading="lazy"><span class="use-info"><span><small>{{ section.settings.use_heavy_duty | escape }}</small><strong>{{ section.settings.use_construction | escape }}</strong></span><span class="circle-arrow" aria-hidden="true">→</span></span></a>
+        <a class="use-card" href="{{ collections['janitorial'].url | default: routes.all_products_collection_url }}"><img src="https://toughbag.com/cdn/shop/collections/janitorial_lifrstyle.jpg?v=1790195501&amp;width=700" alt="{{ section.settings.use_janitorial | escape }}" width="700" height="500" loading="lazy"><span class="use-info"><span><small>{{ section.settings.use_facility | escape }}</small><strong>{{ section.settings.use_janitorial | escape }}</strong></span><span class="circle-arrow" aria-hidden="true">→</span></span></a>
+        <a class="use-card" href="{{ collections['landscaping'].url | default: routes.all_products_collection_url }}"><img src="https://toughbag.com/cdn/shop/collections/landscaping_lifestyle.jpg?v=1790252304&amp;width=700" alt="{{ section.settings.use_landscaping | escape }}" width="700" height="500" loading="lazy"><span class="use-info"><span><small>{{ section.settings.use_yard | escape }}</small><strong>{{ section.settings.use_landscaping | escape }}</strong></span><span class="circle-arrow" aria-hidden="true">→</span></span></a>
+        <a class="use-card" href="{{ collections['storage'].url | default: routes.all_products_collection_url }}"><img src="https://toughbag.com/cdn/shop/collections/storage_lifestyle.jpg?v=1790253573&amp;width=700" alt="{{ section.settings.use_storage | escape }}" width="700" height="500" loading="lazy"><span class="use-info"><span><small>{{ section.settings.use_organize | escape }}</small><strong>{{ section.settings.use_storage | escape }}</strong></span><span class="circle-arrow" aria-hidden="true">→</span></span></a>
+        <a class="use-card" href="{{ collections['public-sector'].url | default: routes.all_products_collection_url }}"><img src="https://toughbag.com/cdn/shop/collections/public_lifestyle.jpg?v=1790340471&amp;width=700" alt="{{ section.settings.use_public | escape }}" width="700" height="500" loading="lazy"><span class="use-info"><span><small>{{ section.settings.use_public_small | escape }}</small><strong>{{ section.settings.use_public | escape }}</strong></span><span class="circle-arrow" aria-hidden="true">→</span></span></a>
+        <a class="use-card" href="{{ collections['biohazard'].url | default: routes.all_products_collection_url }}"><img src="https://toughbag.com/cdn/shop/files/quirofano_lifrstyle.jpg?v=1788874179&amp;width=700" alt="{{ section.settings.use_biohazard | escape }}" width="700" height="500" loading="lazy"><span class="use-info"><span><small>{{ section.settings.use_specialty | escape }}</small><strong>{{ section.settings.use_biohazard | escape }}</strong></span><span class="circle-arrow" aria-hidden="true">→</span></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section product-section" id="products">
+    <div class="wrap">
+      <div class="section-heading">
+        <div><div class="eyebrow">{{ section.settings.products_eyebrow | escape }}</div><h2 id="tb-products-heading-{{ section.id }}">{{ section.settings.products_heading | escape }}</h2><p>{{ section.settings.products_copy | escape }}</p></div>
+        <a class="text-link" href="{{ collections['best-sellers'].url | default: routes.all_products_collection_url }}">{{ section.settings.explore_bags | escape }} <span aria-hidden="true">→</span></a>
+      </div>
+      {% assign best_sellers = collections['best-sellers'] %}
+      {% if best_sellers != blank and best_sellers.products_count > 0 %}
+        <div class="product-carousel" data-product-carousel aria-labelledby="tb-products-heading-{{ section.id }}">
+          <div class="products products--mobile-carousel" id="tb-products-track-{{ section.id }}" data-product-track>
+          {% for product in best_sellers.products limit: 5 %}
+            {% assign card_variant = product.selected_or_first_available_variant %}
+            <article class="product-card">
+              <a class="product-image" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+                <span class="product-tag">{% if forloop.first %}{{ section.settings.top_pick | escape }}{% else %}{{ section.settings.best_seller | escape }}{% endif %}</span>
+                {% if product.featured_image %}{{ product.featured_image | image_url: width: 650 | image_tag: loading: 'lazy', alt: product.title }}{% endif %}
+              </a>
+              <div class="product-content">
+                {% if product.type != blank %}<div class="product-spec">{{ product.type | escape }}</div>{% endif %}
+                <h3><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
+                {% if card_variant and card_variant.title != 'Default Title' %}
+                  <div class="product-meta"><span>{{ card_variant.title | escape }}</span></div>
+                {% endif %}
+                {% assign card_price = product.price | money %}
+                <div class="product-price"><span>{{ section.settings.from_price_prefix | escape }} {{ card_price }}</span><small>{{ section.settings.per_case | escape }}</small></div>
+                <button type="button" class="product-cta" data-quick-add data-variant-id="{{ card_variant.id }}" data-add-label="{{ section.settings.add_to_cart | escape }}"{% unless card_variant and card_variant.available %} disabled{% endunless %}>
+                  {% if card_variant and card_variant.available %}{{ section.settings.add_to_cart | escape }}{% else %}{{ section.settings.sold_out | escape }}{% endif %}
+                </button>
+              </div>
+            </article>
+          {% endfor %}
+          </div>
+          <div class="product-carousel__controls" data-product-controls>
+            <button class="product-carousel__button" type="button" data-product-prev aria-label="{{ 'general.slider.previous_slide' | t }}" aria-controls="tb-products-track-{{ section.id }}" disabled>←</button>
+            <button class="product-carousel__button" type="button" data-product-next aria-label="{{ 'general.slider.next_slide' | t }}" aria-controls="tb-products-track-{{ section.id }}">→</button>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  var root = document.currentScript && document.currentScript.previousElementSibling;
+  if (!root || !root.matches('.tbh-bottom')) return;
+
+  root.querySelectorAll('[data-quick-add]').forEach(function (button) {
+    if (button.dataset.quickAddBound) return;
+    button.dataset.quickAddBound = 'true';
+    button.addEventListener('click', function () {
+      var variantId = Number(button.dataset.variantId);
+      if (button.disabled || !variantId) return;
+
+      var addLabel = button.dataset.addLabel || button.textContent.trim();
+      var rootPath = window.Shopify && Shopify.routes ? Shopify.routes.root : '/';
+      button.disabled = true;
+      button.textContent = 'Adding…';
+
+      fetch(rootPath + 'cart/add.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ items: [{ id: variantId, quantity: 1 }] })
+      }).then(function (response) {
+        if (!response.ok) throw new Error('Could not add this bag to the cart.');
+        button.disabled = false;
+        button.textContent = addLabel;
+        if (window.TBCart) window.TBCart.open();
+        else window.location.href = rootPath + 'cart';
+      }).catch(function () {
+        button.disabled = false;
+        button.textContent = 'Try again';
+      });
+    });
+  });
+
+  var productCarousel = root.querySelector('[data-product-carousel]');
+  if (productCarousel && !productCarousel.dataset.carouselBound) {
+    productCarousel.dataset.carouselBound = 'true';
+    var track = productCarousel.querySelector('[data-product-track]');
+    var cards = Array.prototype.slice.call(track.querySelectorAll('.product-card'));
+    var previous = productCarousel.querySelector('[data-product-prev]');
+    var next = productCarousel.querySelector('[data-product-next]');
+    var controls = productCarousel.querySelector('[data-product-controls]');
+    var syncFrame = 0;
+
+    if (cards.length <= 2) controls.hidden = true;
+
+    function getStep() {
+      if (cards.length > 1) {
+        var distance = cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
+        if (distance > 0) return distance;
+      }
+      var gap = parseFloat(window.getComputedStyle(track).gap) || 0;
+      return cards.length ? cards[0].getBoundingClientRect().width + gap : 0;
+    }
+
+    function updateControls() {
+      syncFrame = 0;
+      var maxScroll = track.scrollWidth - track.clientWidth;
+      previous.disabled = track.scrollLeft <= 1;
+      next.disabled = maxScroll <= 1 || track.scrollLeft >= maxScroll - 1;
+    }
+
+    function queueControlUpdate() {
+      if (!syncFrame) syncFrame = window.requestAnimationFrame(updateControls);
+    }
+
+    previous.addEventListener('click', function () {
+      track.scrollBy({ left: -getStep(), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+    next.addEventListener('click', function () {
+      track.scrollBy({ left: getStep(), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+    track.addEventListener('scroll', queueControlUpdate, { passive: true });
+    window.addEventListener('resize', queueControlUpdate);
+    updateControls();
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "ToughBag home middle",
+  "settings": [
+    {
+      "type": "text",
+      "id": "use_eyebrow",
+      "label": "Use Eyebrow",
+      "default": "Find your application"
+    },
+    {
+      "type": "text",
+      "id": "use_heading",
+      "label": "Use Heading",
+      "default": "Shop by the work ahead"
+    },
+    {
+      "type": "textarea",
+      "id": "use_copy",
+      "label": "Use Copy",
+      "default": "Choose a setting to find the right bags for the job."
+    },
+    {
+      "type": "text",
+      "id": "use_daily",
+      "label": "Use Daily",
+      "default": "Everyday"
+    },
+    {
+      "type": "text",
+      "id": "use_kitchen",
+      "label": "Use Kitchen",
+      "default": "Kitchen"
+    },
+    {
+      "type": "text",
+      "id": "use_large_cans",
+      "label": "Use Large Cans",
+      "default": "Large cans"
+    },
+    {
+      "type": "text",
+      "id": "use_outdoor",
+      "label": "Use Outdoor",
+      "default": "Outdoor"
+    },
+    {
+      "type": "text",
+      "id": "use_heavy_duty",
+      "label": "Use Heavy Duty",
+      "default": "Heavy duty"
+    },
+    {
+      "type": "text",
+      "id": "use_construction",
+      "label": "Use Construction",
+      "default": "Construction"
+    },
+    {
+      "type": "text",
+      "id": "use_facility",
+      "label": "Use Facility",
+      "default": "Facility care"
+    },
+    {
+      "type": "text",
+      "id": "use_janitorial",
+      "label": "Use Janitorial",
+      "default": "Janitorial"
+    },
+    {
+      "type": "text",
+      "id": "use_yard",
+      "label": "Use Yard",
+      "default": "Yard waste"
+    },
+    {
+      "type": "text",
+      "id": "use_landscaping",
+      "label": "Use Landscaping",
+      "default": "Landscaping"
+    },
+    {
+      "type": "text",
+      "id": "use_organize",
+      "label": "Use Organize",
+      "default": "Organize"
+    },
+    {
+      "type": "text",
+      "id": "use_storage",
+      "label": "Use Storage",
+      "default": "Storage"
+    },
+    {
+      "type": "text",
+      "id": "use_public_small",
+      "label": "Use Public Small",
+      "default": "Public spaces"
+    },
+    {
+      "type": "text",
+      "id": "use_public",
+      "label": "Use Public",
+      "default": "Public sector"
+    },
+    {
+      "type": "text",
+      "id": "use_specialty",
+      "label": "Use Specialty",
+      "default": "Specialty use"
+    },
+    {
+      "type": "text",
+      "id": "use_biohazard",
+      "label": "Use Biohazard",
+      "default": "Biohazard"
+    },
+    {
+      "type": "text",
+      "id": "products_eyebrow",
+      "label": "Products Eyebrow",
+      "default": "Customer favorites"
+    },
+    {
+      "type": "text",
+      "id": "products_heading",
+      "label": "Products Heading",
+      "default": "Best-selling bags"
+    },
+    {
+      "type": "textarea",
+      "id": "products_copy",
+      "label": "Products Copy",
+      "default": "Make the product specs easy to scan before opening a product page."
+    },
+    {
+      "type": "text",
+      "id": "explore_bags",
+      "label": "Explore Bags",
+      "default": "Explore all bags"
+    },
+    {
+      "type": "text",
+      "id": "top_pick",
+      "label": "Top pick badge",
+      "default": "TOP PICK"
+    },
+    {
+      "type": "text",
+      "id": "best_seller",
+      "label": "Best seller badge",
+      "default": "BEST SELLER"
+    },
+    {
+      "type": "text",
+      "id": "add_to_cart",
+      "label": "Add to cart button",
+      "default": "Add to Cart"
+    },
+    {
+      "type": "text",
+      "id": "sold_out",
+      "label": "Sold out button text",
+      "default": "Sold out"
+    },
+    {
+      "type": "text",
+      "id": "from_price_prefix",
+      "label": "Price prefix",
+      "default": "From"
+    },
+    {
+      "type": "text",
+      "id": "per_case",
+      "label": "Per case unit",
+      "default": "/ case"
+    }
+  ],
+  "presets": [
+    {
+      "name": "ToughBag home middle"
+    }
+  ]
+}
+{% endschema %}

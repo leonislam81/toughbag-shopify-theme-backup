@@ -1,0 +1,655 @@
+{%- comment -%}
+  Bulk buy box: case-quantity picker, quantity discount table + popup, purchase options
+  (one-time / subscribe), subscription popup, order-a-pallet popup, trust badges.
+  Pricing comes from the product's pack variants (1 Case / 3 Cases / 10 Cases / Pallet).
+  Usage: {% render 'bulk-buy-box', product: product, block: block %}
+{%- endcomment -%}
+
+{%- liquid
+  assign bs = block.settings
+  assign uid = 'bbb-' | append: block.id
+  assign pallet_img = nil
+  assign save_tag = nil
+  if bs.sub_pct > 0
+    assign save_tag = images['toughbag-save-10-tag.png']
+  endif
+  assign variant_skus = product.variants | map: 'sku'
+  if variant_skus
+    assign pallet_img = images['toughbag-pallet-popup.jpg']
+    assign sku_match = true
+    assign sub_img = images['toughbag-subscribe-popup.webp']
+    assign pallet_img_m = images['toughbag-pallet-popup-mobile.jpg']
+  endif
+  assign tb_es = false
+  if request.locale.iso_code == 'es'
+    assign tb_es = true
+  endif
+  assign has_plans = false
+  if product.selling_plan_groups.size > 0
+    assign has_plans = true
+  endif
+-%}
+
+<div class="bbb" id="{{ uid }}" style="--bbb-accent: {{ bs.accent | default: '#0B1A4F' }}; --bbb-orange: {{ bs.highlight | default: '#FF7A00' }};">
+  <div class="bbb__purchase-panel">
+  <div class="bbb__label">{% if tb_es %}Selecciona la cantidad de cajas{% else %}Select case quantity{% endif %}</div>
+  <div class="bbb__qty">
+    <button type="button" class="bbb__qty-toggle" aria-expanded="false">
+      <span class="bbb__qty-main"></span>
+      <span class="bbb__qty-side"></span>
+      <svg class="bbb__chev" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+    <div class="bbb__qty-list" hidden>
+      <div class="bbb__qty-options"></div>
+      <div class="bbb__qty-custom">
+        <input type="number" min="1" max="999" inputmode="numeric" placeholder="{% if tb_es %}Ingresa otro número de cajas{% else %}Enter a custom number of cases{% endif %}">
+        <button type="button">{% if tb_es %}Actualizar{% else %}Update{% endif %}</button>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" class="bbb__link" data-open="pricing">
+    <span class="bbb__pct" aria-hidden="true">%</span> {% if tb_es %}Detalles de precios con descuento{% else %}Discount pricing details{% endif %}
+  </button>
+
+  <div class="bbb__label bbb__label--gap">{% if tb_es %}Opciones de compra{% else %}Purchase options{% endif %}</div>
+  <div class="bbb__options">
+    <label class="bbb__opt is-active">
+      <input type="radio" name="{{ uid }}-plan" value="" checked>
+      <span class="bbb__opt-name">{% if tb_es %}Compra única{% else %}One-time purchase{% endif %}</span>
+      <span class="bbb__opt-price" data-onetime></span>
+    </label>
+    {%- if has_plans -%}
+      <label class="bbb__opt{% unless has_plans %} is-disabled{% endunless %}">
+        <input type="radio" name="{{ uid }}-plan" value="sub"{% unless has_plans %} disabled{% endunless %}>
+        <span class="bbb__opt-name">{% if tb_es %}Suscríbete y ahorra{% else %}Subscribe &amp; save{% endif %}{% unless has_plans %} <em class="bbb__soon">{% if tb_es %}Próximamente{% else %}Coming soon{% endif %}</em>{% endunless %}</span>
+        <span class="bbb__opt-price" data-sub></span>
+        {%- if save_tag -%}<img class="bbb__save-tag bbb__save-tag--corner" src="{{ save_tag | image_url: width: 242 }}" alt="{% if tb_es %}Ahorra 15%{% else %}Save 15%{% endif %}" width="242" height="146" loading="lazy">{%- endif -%}
+        <span class="bbb__opt-note">{{ bs.sub_note }}</span>
+        <span class="bbb__freq">
+          <span>{% if tb_es %}Entrega cada{% else %}Delivery every{% endif %}</span>
+          <select data-freq{% unless has_plans %} disabled{% endunless %}>
+            {%- if has_plans -%}
+              {%- for group in product.selling_plan_groups -%}
+                {%- for plan in group.selling_plans -%}
+                  <option value="{{ plan.id }}">{{ plan.name }}</option>
+                {%- endfor -%}
+              {%- endfor -%}
+            {%- else -%}
+              {% if tb_es %}<option>1 mes</option><option>2 meses</option><option>3 meses</option>{% else %}<option>1 month</option><option>2 months</option><option>3 months</option>{% endif %}
+            {%- endif -%}
+          </select>
+          {%- if save_tag -%}<img class="bbb__save-tag bbb__save-tag--inline" src="{{ save_tag | image_url: width: 242 }}" alt="" width="242" height="146" loading="lazy">{%- endif -%}
+        </span>
+      </label>
+      <button type="button" class="bbb__link bbb__link--sub" data-open="sub">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        {% if tb_es %}Detalles de la suscripción{% else %}Subscription details{% endif %}
+      </button>
+    {%- endif -%}
+  </div>
+
+  <div class="bbb__total">
+    <div class="bbb__total-price" data-total></div>
+    <div class="bbb__total-meta" data-total-meta></div>
+  </div>
+
+  <button type="button" class="bbb__atc" data-atc>{% if tb_es %}Agregar al carrito{% else %}Add to cart{% endif %}</button>
+  <div class="bbb__msg" data-msg role="status"></div>
+
+  <div class="bbb__row">
+    <button type="button" class="bbb__ghost" data-open="pallet">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h18M3 21h18M5 17v4M12 17v4M19 17v4M5 13V5h14v8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      {% if tb_es %}Pedir un palé{% else %}Order a pallet{% endif %}
+    </button>
+  </div>
+  </div>
+
+  <div class="bbb__trust">
+    <span><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>{% if tb_es %}Devoluciones en 30 días{% else %}30-Day Returns{% endif %}</span>
+    <span><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>{% if tb_es %}Pagos seguros{% else %}Secure Payments{% endif %}</span>
+    <span><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8c1.5 0 2.5 1 2.2 2.6L12.6 9H19a2 2 0 0 1 2 2.3l-1.2 6.5A2 2 0 0 1 17.8 20H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>{% if tb_es %}100% satisfacción{% else %}100% Satisfaction{% endif %}</span>
+  </div>
+
+  <div class="bbb__acc">
+    <button type="button" class="bbb__acc-head" aria-expanded="false">
+      <span class="bbb__acc-badge" aria-hidden="true">%</span>
+      <span class="bbb__acc-title">{% if tb_es %}Descuento por cantidad{% else %}Quantity Discount{% endif %}</span>
+      <svg class="bbb__acc-curve" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 5c9 0 14 5 14 14m-5-4 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg class="bbb__chev" width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+    <div class="bbb__acc-body"><table class="bbb__table"{% if sku_match %} data-table-acc{% else %} data-table{% endif %}></table></div>
+  </div>
+
+  <dialog class="bbb__modal{% if sku_match %} bbb__modal--qd{% endif %}" data-modal="pricing">
+    <button type="button" class="bbb__x" data-close aria-label="{% if tb_es %}Cerrar{% else %}Close{% endif %}">&times;</button>
+    {%- if sku_match -%}
+      <div class="bbb__qd-head">
+        <h3>{% if tb_es %}Precios con descuento por cantidad{% else %}Quantity discount pricing{% endif %}</h3>
+        <p>{% if tb_es %}Cuantas más cajas compras, menos pagas por caja. Los precios se actualizan automáticamente en tu carrito.{% else %}The more cases you buy, the less you pay per case. Prices update automatically in your cart.{% endif %}</p>
+      </div>
+      <div class="bbb__qd-cols" aria-hidden="true">{% if tb_es %}<span>Cantidad</span><span>Bolsas</span><span>Por caja</span><span>Total</span><span>Ahorras</span>{% else %}<span>Quantity</span><span>Bags</span><span>Per case</span><span>Total</span><span>You save</span>{% endif %}</div>
+      <div class="bbb__qd-list" data-qd-list></div>
+    {%- else -%}
+      <h3>{% if tb_es %}Precios con descuento por cantidad{% else %}Quantity discount pricing{% endif %}</h3>
+      <p class="bbb__modal-sub">{% if tb_es %}Cuantas más cajas compras, menos pagas por caja. Los precios se actualizan automáticamente en tu carrito.{% else %}The more cases you buy, the less you pay per case. Prices update automatically in your cart.{% endif %}</p>
+      <table class="bbb__table" data-table></table>
+    {%- endif -%}
+  </dialog>
+
+  <dialog class="bbb__modal{% if sub_img %} bbb__modal--media bbb__modal--sub{% endif %}" data-modal="sub">
+    {%- if sub_img -%}<div class="bbb__pm-media bbb__sm-media">{{ sub_img | image_url: width: 900 | image_tag: widths: '360, 540, 720, 900', sizes: '(max-width: 749px) 100vw, 370px', loading: 'lazy' }}</div>{%- endif -%}
+    <button type="button" class="bbb__x" data-close aria-label="{% if tb_es %}Cerrar{% else %}Close{% endif %}">&times;</button>
+    <div class="bbb__sub-body">
+    <h3>{% if tb_es %}Suscríbete y ahorra{% else %}Subscribe &amp; save{% endif %}</h3>
+    <p class="bbb__modal-sub">{{ bs.sub_note }}</p>
+    <ul class="bbb__bullets">
+      {%- if tb_es -%}
+      <li><strong>Nunca te quedes sin bolsas.</strong> Las bolsas llegan automáticamente según el calendario que elijas.</li>
+      <li><strong>Control total.</strong> Omite, reprograma, cambia la cantidad o cancela en cualquier momento desde tu cuenta.</li>
+      <li><strong>Sin compromiso.</strong> Sin número mínimo de entregas y sin cargos por cancelación.</li>
+      <li><strong>El mismo envío rápido.</strong> Cada entrega sale de nuestro almacén como un pedido normal.</li>
+      {%- else -%}
+      <li><strong>Never run out.</strong> Bags arrive automatically on the schedule you choose.</li>
+      <li><strong>Full control.</strong> Skip, reschedule, change quantity or cancel any time from your account.</li>
+      <li><strong>No commitment.</strong> No minimum number of deliveries and no cancellation fees.</li>
+      <li><strong>Same fast shipping.</strong> Every delivery ships from our warehouse like a regular order.</li>
+      {%- endif -%}
+    </ul>
+    {%- unless has_plans -%}<p class="bbb__soon-note">{% if tb_es %}Las suscripciones estarán disponibles pronto para este producto.{% else %}Subscriptions are coming soon to this product.{% endif %}</p>{%- endunless -%}
+    </div>
+  </dialog>
+
+  <dialog class="bbb__modal{% if pallet_img %} bbb__modal--media{% endif %}" data-modal="pallet">
+    {%- if pallet_img -%}
+      <div class="bbb__pm-media"><picture style="display:block;height:100%">{%- if pallet_img_m -%}<source media="(max-width: 749px)" srcset="{{ pallet_img_m | image_url: width: 450 }} 450w, {{ pallet_img_m | image_url: width: 675 }} 675w, {{ pallet_img_m | image_url: width: 899 }} 899w" sizes="100vw" width="899" height="889">{%- endif -%}{{ pallet_img | image_url: width: 900 | image_tag: widths: '360, 540, 720, 900', sizes: '(max-width: 749px) 100vw, 370px', loading: 'lazy' }}</picture></div>
+    {%- endif -%}
+    <button type="button" class="bbb__x" data-close aria-label="{% if tb_es %}Cerrar{% else %}Close{% endif %}">&times;</button>
+    <div class="bbb__pallet" data-pallet></div>
+  </dialog>
+
+  <script type="application/json" data-bbb>
+    {
+      "title": {{ product.title | json }},
+      "currency": {{ cart.currency.iso_code | json }},
+      "contact": {{ bs.contact_url | default: shop.email | json }},
+      "subPct": {{ bs.sub_pct | default: 0 }},
+      "es": {{ tb_es }},
+      "variants": [
+        {%- for v in product.variants -%}
+          {
+            "id": {{ v.id }},
+            "options": {{ v.options | json }},
+            "price": {{ v.price }},
+            "available": {{ v.available }},
+            "plans": [{%- for a in v.selling_plan_allocations -%}{"id": {{ a.selling_plan.id }}, "price": {{ a.price }}}{% unless forloop.last %},{% endunless %}{%- endfor -%}]
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+</div>
+
+<style>
+  #{{ uid }} { --bbb-line: #d9dbe3; margin: 8px 0 4px; color: #1a1a1a; }
+  #{{ uid }} button { font: inherit; }
+  #{{ uid }} .bbb__label { font-size: 13px; font-weight: 600; color: #555; margin-bottom: 8px; }
+  #{{ uid }} .bbb__label--gap { margin-top: 18px; }
+  #{{ uid }} .bbb__qty { position: relative; }
+  #{{ uid }} .bbb__qty-toggle { width: 100%; display: flex; align-items: center; gap: 10px; padding: 14px 16px; border: 1.5px solid var(--bbb-accent); border-radius: 8px; background: #fff; cursor: pointer; text-align: left; }
+  #{{ uid }} .bbb__qty-main { flex: 1; font-weight: 600; }
+  #{{ uid }} .bbb__qty-main small { font-weight: 400; color: #666; margin-left: 8px; }
+  #{{ uid }} .bbb__qty-side { color: var(--bbb-accent); font-weight: 700; }
+  #{{ uid }} .bbb__chev { transition: transform .2s; flex: 0 0 auto; }
+  #{{ uid }} [aria-expanded="true"] > .bbb__chev { transform: rotate(180deg); }
+  #{{ uid }} .bbb__qty-list { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); background: #fff; border: 1.5px solid var(--bbb-accent); border-radius: 8px; box-shadow: 0 12px 30px rgba(0,0,0,.15); overflow: hidden; }
+  #{{ uid }} .bbb__qty-item { width: 100%; display: flex; gap: 10px; align-items: center; padding: 11px 16px; border: 0; background: #fff; cursor: pointer; text-align: left; font-size: 14px; }
+  #{{ uid }} .bbb__qty-item:hover, #{{ uid }} .bbb__qty-item.is-active { background: #f1f3f9; }
+  #{{ uid }} .bbb__qty-item span:first-child { flex: 1; }
+  #{{ uid }} .bbb__qty-item small { color: #666; margin-left: 6px; }
+  #{{ uid }} .bbb__qty-item b { color: var(--bbb-accent); }
+  #{{ uid }} .bbb__tag { background: var(--bbb-orange); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 4px; }
+  #{{ uid }} .bbb__qty-custom { display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--bbb-line); }
+  #{{ uid }} .bbb__qty-custom input { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid var(--bbb-line); border-radius: 6px; font-size: 14px; }
+  #{{ uid }} .bbb__qty-custom button { padding: 10px 18px; border: 0; border-radius: 6px; background: var(--bbb-orange); color: #fff; font-weight: 700; cursor: pointer; }
+  #{{ uid }} .bbb__link { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 0; border: 0; background: none; color: var(--bbb-accent); font-weight: 600; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  #{{ uid }} .bbb__link--sub { color: var(--bbb-orange); margin-top: 4px; justify-self: start; }
+  #{{ uid }} .bbb__pct { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--bbb-accent); color: #fff; font-size: 11px; font-weight: 800; text-decoration: none; }
+  #{{ uid }} .bbb__options { display: grid; gap: 10px; }
+  #{{ uid }} .bbb__opt { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: center; padding: 14px 16px; border: 1.5px solid var(--bbb-line); border-radius: 8px; cursor: pointer; background: #fff; }
+  #{{ uid }} .bbb__opt.is-active { border-color: var(--bbb-accent); background: #f5f7fc; }
+  #{{ uid }} .bbb__opt.is-disabled { cursor: default; opacity: .75; }
+  #{{ uid }} .bbb__opt input { accent-color: var(--bbb-accent); margin: 0; }
+  #{{ uid }} .bbb__opt-name { font-weight: 600; }
+  #{{ uid }} .bbb__opt-price { font-weight: 700; }
+  #{{ uid }} .bbb__opt-note { grid-column: 2 / 4; font-size: 13px; color: #d9480f; }
+  #{{ uid }} .bbb__freq { grid-column: 2 / 4; display: flex; align-items: center; gap: 10px; font-size: 13px; color: #555; }
+  #{{ uid }} .bbb__freq select { padding: 6px 10px; border: 1px solid var(--bbb-line); border-radius: 6px; background: #fff; }
+  #{{ uid }} .bbb__soon { font-style: normal; font-size: 11px; font-weight: 700; color: #fff; background: #8a8fa3; padding: 2px 6px; border-radius: 4px; margin-left: 6px; vertical-align: 2px; }
+  #{{ uid }} .bbb__total { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 20px 0 12px; }
+  #{{ uid }} .bbb__total-price { font-size: 30px; font-weight: 800; }
+  #{{ uid }} .bbb__total-meta { font-size: 14px; color: #555; }
+  #{{ uid }} .bbb__save { color: #0a7a3d; font-weight: 700; }
+  #{{ uid }} .bbb__atc { width: 100%; padding: 16px; border: 0; border-radius: 8px; background: var(--bbb-orange); color: #fff; font-size: 16px; font-weight: 800; letter-spacing: .02em; cursor: pointer; transition: filter .15s; }
+  #{{ uid }} .bbb__atc:hover:not(:disabled) { filter: brightness(1.07); }
+  #{{ uid }} .bbb__atc:disabled { opacity: .55; cursor: not-allowed; }
+  #{{ uid }} .bbb__msg { min-height: 1.2em; margin-top: 6px; font-size: 13px; color: #c92a2a; }
+  #{{ uid }} .bbb__row { display: flex; gap: 10px; }
+  #{{ uid }} .bbb__ghost { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px; border: 1.5px solid var(--bbb-accent); border-radius: 8px; background: #fff; color: var(--bbb-accent); font-weight: 700; cursor: pointer; }
+  #{{ uid }} .bbb__ghost:hover { background: var(--bbb-accent); color: #fff; }
+  #{{ uid }} .bbb__trust { display: flex; justify-content: space-between; gap: 8px; margin: 22px 0; padding: 0 4px; font-size: 14px; color: #333; }
+  #{{ uid }} .bbb__trust span { display: inline-flex; align-items: center; gap: 8px; }
+  #{{ uid }} .bbb__trust span + span { border-left: 1px solid var(--bbb-line); padding-left: 12px; }
+  #{{ uid }} .bbb__trust svg { color: var(--bbb-accent); flex: 0 0 auto; }
+  #{{ uid }} .bbb__acc { border: 1px solid var(--bbb-line); border-radius: 6px; overflow: hidden; }
+  #{{ uid }} .bbb__acc-head { width: 100%; display: flex; align-items: center; gap: 12px; padding: 16px 20px; border: 0; background: var(--bbb-accent); color: #fff; cursor: pointer; }
+  #{{ uid }} .bbb__acc-badge { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #fff; color: var(--bbb-accent); font-weight: 800; font-size: 14px; }
+  #{{ uid }} .bbb__acc-title { font-size: 20px; font-weight: 800; }
+  #{{ uid }} .bbb__acc-curve { margin-right: auto; }
+  #{{ uid }} .bbb__acc .bbb__chev { transform: rotate(0deg); }
+  #{{ uid }} .bbb__acc.is-open .bbb__chev { transform: rotate(180deg); }
+  #{{ uid }} .bbb__acc:not(.is-open) .bbb__acc-body { display: none; }
+  #{{ uid }} .bbb__table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  #{{ uid }} .bbb__table th { text-align: left; font-weight: 700; padding: 14px 10px 8px; white-space: nowrap; }
+  #{{ uid }} .bbb__table td { padding: 8px 10px; }
+  #{{ uid }} .bbb__table td small { display: block; font-size: 11px; }
+  #{{ uid }} .bbb__table tr:last-child td { padding-bottom: 14px; }
+  #{{ uid }} .bbb__table th:first-child, #{{ uid }} .bbb__table td:first-child { padding-left: 20px; }
+  #{{ uid }} .bbb__table .is-current td { background: #fff4e8; font-weight: 700; }
+  #{{ uid }} .bbb__table .bbb__save-cell { color: #0a7a3d; font-weight: 700; }
+  #{{ uid }} .bbb__modal { width: min(560px, calc(100vw - 32px)); padding: 28px; border: 0; border-radius: 14px; box-shadow: 0 30px 80px rgba(0,0,0,.35); color: #1a1a1a; }
+  #{{ uid }} .bbb__modal::backdrop { background: rgba(10,15,40,.55); }
+  #{{ uid }} .bbb__modal h3 { margin: 0 0 6px; font-size: 22px; }
+  #{{ uid }} .bbb__modal-sub { margin: 0 0 16px; color: #555; font-size: 14px; }
+  #{{ uid }} .bbb__modal .bbb__table th:first-child, #{{ uid }} .bbb__modal .bbb__table td:first-child { padding-left: 0; }
+  #{{ uid }} .bbb__x { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; min-width: 0; min-height: 0; padding: 0; border: 0 !important; border-radius: 50%; background: #f1f3f9 !important; box-shadow: none !important; font-size: 24px; line-height: 36px; text-align: center; cursor: pointer; color: #333 !important; }
+  #{{ uid }} .bbb__bullets { margin: 0; padding-left: 18px; display: grid; gap: 10px; font-size: 15px; }
+  #{{ uid }} .bbb__soon-note { margin: 16px 0 0; padding: 10px 12px; background: #f1f3f9; border-radius: 6px; font-size: 13px; }
+  #{{ uid }} .bbb__pallet h3 { margin: 0; }
+  #{{ uid }} .bbb__pallet-badge { display: inline-block; margin: 8px 0 14px; background: var(--bbb-orange); color: #fff; font-weight: 800; padding: 4px 10px; border-radius: 6px; }
+  #{{ uid }} .bbb__pallet-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+  #{{ uid }} .bbb__pallet-facts div { background: #f1f3f9; border-radius: 8px; padding: 10px; text-align: center; font-size: 12px; color: #555; }
+  #{{ uid }} .bbb__pallet-facts b { display: block; font-size: 18px; color: var(--bbb-accent); }
+  #{{ uid }} .bbb__pallet-price { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; }
+  #{{ uid }} .bbb__pallet-price s { color: #888; }
+  #{{ uid }} .bbb__pallet-price b { font-size: 26px; }
+  #{{ uid }} .bbb__stepper { display: inline-flex; align-items: center; border: 1.5px solid var(--bbb-line); border-radius: 8px; margin-bottom: 14px; }
+  #{{ uid }} .bbb__stepper button { width: 40px; height: 40px; border: 0; background: none; font-size: 20px; cursor: pointer; }
+  #{{ uid }} .bbb__stepper span { min-width: 90px; text-align: center; font-weight: 700; }
+  #{{ uid }} .bbb__quote { margin: 12px 0 0; font-size: 13px; color: #555; }
+  #{{ uid }} .bbb__quote a { color: var(--bbb-accent); font-weight: 700; }
+  /* Pill-shaped buttons and dropdowns, matching the Quantity Discount bar */
+  #{{ uid }} .bbb__qty-toggle, #{{ uid }} .bbb__atc, #{{ uid }} .bbb__ghost, #{{ uid }} .bbb__freq select, #{{ uid }} .bbb__qty-custom input, #{{ uid }} .bbb__qty-custom button, #{{ uid }} .bbb__stepper { border-radius: 999px; }
+  #{{ uid }} .bbb__qty-toggle { padding-inline: 22px; }
+  #{{ uid }} .bbb__qty-custom input { padding-inline: 16px; }
+  #{{ uid }} .bbb__freq select { padding-inline: 14px; }
+  #{{ uid }} .bbb__qty-list { border-radius: 22px; }
+  #{{ uid }} .bbb__stepper button:first-child { margin-left: 4px; }
+  #{{ uid }} .bbb__stepper button:last-child { margin-right: 4px; }
+  /* Line up the % badge and the subscription icon with the purchase-option radio buttons (card border + padding) */
+  #{{ uid }} .bbb__link { padding-left: 21px; }
+  #{{ uid }} .bbb__link--sub { padding-left: 23px; }
+  /* Rounded purchase-option cards, matching the pill buttons */
+  #{{ uid }} .bbb__opt { border-radius: 28px; padding-inline: 20px; }
+  /* Desktop: the Save 10% tag sits right after the delivery dropdown; phones keep it under the price */
+  #{{ uid }} .bbb__save-tag.bbb__save-tag--inline { grid-column: auto; grid-row: auto; justify-self: auto; width: 92px; margin: -14px 0 -12px 8px; }
+  @media (min-width: 750px) { #{{ uid }} .bbb__save-tag--corner { display: none; } }
+  @media (max-width: 749px) { #{{ uid }} .bbb__save-tag--inline { display: none; } }
+  @media (min-width: 750px) {
+    #{{ uid }} .bbb__opt:has(.bbb__save-tag) { container-type: inline-size; }
+    #{{ uid }} .bbb__options .bbb__opt:has(.bbb__save-tag) .bbb__freq { grid-column: 2 / 4; grid-row: 3; flex-wrap: wrap; row-gap: 6px; }
+  }
+  /* Narrow desktop columns: label goes above so the dropdown and tag stay side by side */
+  @container (max-width: 560px) {
+    #{{ uid }} .bbb__freq > span:first-child { flex-basis: 100%; }
+    #{{ uid }} .bbb__save-tag.bbb__save-tag--inline { width: 84px; margin-top: -8px; }
+  }
+  /* "Save 10%" tag in the Subscribe & save card: right column, under the price */
+  #{{ uid }} .bbb__save-tag { grid-column: 3; grid-row: 2 / span 2; justify-self: end; align-self: center; width: 96px; max-width: none; height: auto; margin-right: -4px; pointer-events: none; }
+  #{{ uid }} .bbb__opt:has(.bbb__save-tag) .bbb__opt-note { grid-column: 2; grid-row: 2; }
+  #{{ uid }} .bbb__opt:has(.bbb__save-tag) .bbb__freq { grid-column: 2; grid-row: 3; flex-wrap: wrap; }
+  @media (max-width: 749px) {
+    #{{ uid }} .bbb__save-tag { width: 72px; grid-row: 2; margin-right: -6px; }
+    #{{ uid }} .bbb__opt:has(.bbb__save-tag) .bbb__freq { grid-column: 2 / 4; }
+  }
+  /* Subscribe & save popup with photo (enabled per SKU in Liquid) */
+  #{{ uid }} .bbb__pm-media.bbb__sm-media { background: #e9e2d8; }
+  #{{ uid }} .bbb__pm-media.bbb__sm-media img { object-fit: cover; object-position: 50% 50%; }
+  #{{ uid }} .bbb__modal--sub .bbb__sub-body { align-self: center; padding: 44px 36px 36px; }
+  #{{ uid }} .bbb__modal--sub .bbb__sub-body h3 { font-size: 28px; line-height: 1.15; padding-right: 36px; }
+  @media (max-width: 749px) {
+    #{{ uid }} .bbb__modal--sub .bbb__sub-body { padding: 20px 20px 24px; }
+    #{{ uid }} .bbb__modal--sub .bbb__sub-body h3 { font-size: 22px; padding-right: 0; }
+    #{{ uid }} .bbb__pm-media.bbb__sm-media img { aspect-ratio: 1 / 1; height: auto; }
+  }
+  #{{ uid }} .bbb__modal--qd { width: min(820px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; overflow: auto; }
+  #{{ uid }} .bbb__modal--qd .bbb__x { top: 18px; right: 18px; width: 44px; height: 44px; line-height: 44px; background: #fff !important; }
+  #{{ uid }} .bbb__qd-head { background: var(--bbb-accent); color: #fff; text-align: center; padding: 16px 76px 14px; }
+  #{{ uid }} .bbb__modal--qd .bbb__qd-head h3 { margin: 0 0 4px; font-size: 30px; line-height: 1.15; color: #fff; }
+  #{{ uid }} .bbb__qd-head p { margin: 0; font-size: 14px; color: #fff; opacity: .92; }
+  #{{ uid }} .bbb__qd-cols, #{{ uid }} .bbb__qd-row { display: grid; grid-template-columns: minmax(0, 2.6fr) repeat(4, minmax(0, 1fr)); align-items: center; column-gap: 8px; }
+  #{{ uid }} .bbb__qd-cols { background: #dfe2ea; padding: 10px 16px; font-weight: 700; font-size: 16px; text-align: center; }
+  #{{ uid }} .bbb__qd-list { display: grid; gap: 6px; padding: 10px 12px 12px; }
+  #{{ uid }} .bbb__qd-row { padding: 3px 4px; border-radius: 16px; }
+  #{{ uid }} .bbb__qd-row.is-current { background: #fff4e8; }
+  #{{ uid }} .bbb__qd-card { border: 2px solid var(--bbb-orange); border-radius: 14px; overflow: hidden; background: var(--bbb-orange); }
+  #{{ uid }} .bbb__qd-label { color: #fff; font-weight: 800; font-size: 15px; text-align: center; padding: 3px 6px 4px; }
+  #{{ uid }} .bbb__qd-bags { background: #fff; border-radius: 12px; min-height: 54px; padding: 5px 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #0aa3e3; }
+  #{{ uid }} .bbb__qd-line { display: flex; justify-content: center; }
+  #{{ uid }} .bbb__qd-line + .bbb__qd-line { margin-top: calc(var(--w) * -0.45); }
+  #{{ uid }} .bbb__qd-line svg { flex: 0 0 auto; width: var(--w); height: auto; margin-left: var(--o); filter: drop-shadow(-1.5px 0 0 rgba(4, 60, 120, .35)); }
+  #{{ uid }} .bbb__qd-line svg:first-child { margin-left: 0; }
+  #{{ uid }} .bbb__qd-line--l { --w: 36px; --o: 14px; }
+  #{{ uid }} .bbb__qd-line--l svg { filter: none; }
+  #{{ uid }} .bbb__qd-line--m { --w: 34px; --o: -9px; }
+  #{{ uid }} .bbb__qd-line--s { --w: 26px; --o: -7px; }
+  #{{ uid }} .bbb__qd-line--xs { --w: 18px; --o: -8px; }
+  #{{ uid }} .bbb__qd-cell { text-align: center; font-weight: 700; font-size: 18px; color: #111; }
+  #{{ uid }} .bbb__qd-save { color: #2f9e1f; }
+  @media (max-width: 749px) {
+    #{{ uid }} .bbb__modal--qd { width: calc(100vw - 24px); max-height: calc(100dvh - 24px); }
+    #{{ uid }} .bbb__modal--qd .bbb__x { top: 12px; right: 12px; width: 36px; height: 36px; line-height: 36px; }
+    #{{ uid }} .bbb__qd-head { padding: 16px 56px 14px 18px; text-align: left; }
+    #{{ uid }} .bbb__modal--qd .bbb__qd-head h3 { font-size: 22px; }
+    #{{ uid }} .bbb__qd-head p { font-size: 12.5px; }
+    #{{ uid }} .bbb__qd-cols { display: none; }
+    #{{ uid }} .bbb__qd-list { gap: 8px; padding: 10px 10px 14px; }
+    #{{ uid }} .bbb__qd-row { grid-template-columns: 46% minmax(0, 1fr) minmax(0, 1fr); row-gap: 6px; column-gap: 8px; }
+    #{{ uid }} .bbb__qd-card { grid-row: span 2; }
+    #{{ uid }} .bbb__qd-label { font-size: 13px; }
+    #{{ uid }} .bbb__qd-bags { min-height: 48px; padding: 6px; }
+    #{{ uid }} .bbb__qd-cell { font-size: 14px; text-align: left; }
+    #{{ uid }} .bbb__qd-cell::before { content: attr(data-label); display: block; font-size: 11px; font-weight: 600; color: #6b7080; }
+    #{{ uid }} .bbb__qd-line--l { --w: 21px; --o: 4px; }
+    #{{ uid }} .bbb__qd-line--m { --w: 20px; --o: -8px; }
+    #{{ uid }} .bbb__qd-line--s { --w: 16px; --o: -6px; }
+    #{{ uid }} .bbb__qd-line--xs { --w: 10px; --o: -5px; }
+  }
+  #{{ uid }} .bbb__modal--media { width: min(880px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; overflow: auto; }
+  #{{ uid }} .bbb__modal--media[open] { display: grid; grid-template-columns: 42% minmax(0, 1fr); }
+  #{{ uid }} .bbb__pm-media { background: linear-gradient(#0a1948 50%, #f6f6f6 50%); min-height: 100%; }
+  #{{ uid }} .bbb__pm-media img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 50%; }
+  #{{ uid }} .bbb__modal--media .bbb__pallet { align-self: center; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; padding: 44px 36px 32px; }
+  #{{ uid }} .bbb__modal--media .bbb__pallet > * { grid-column: 1 / -1; }
+  #{{ uid }} .bbb__modal--media .bbb__pallet h3 { font-size: 28px; line-height: 1.15; padding-right: 36px; }
+  #{{ uid }} .bbb__modal--media .bbb__pallet-badge { justify-self: start; margin: 10px 0 18px; }
+  #{{ uid }} .bbb__modal--media .bbb__pallet-facts { margin-bottom: 20px; }
+  #{{ uid }} .bbb__modal--media .bbb__pallet-facts div { padding: 12px 8px; }
+  #{{ uid }} .bbb__modal--media .bbb__pallet-price { margin-bottom: 16px; }
+  #{{ uid }} .bbb__modal--media .bbb__pallet-price b { font-size: 32px; line-height: 1.1; }
+  #{{ uid }} .bbb__modal--media .bbb__stepper { grid-column: 1; align-self: stretch; margin: 0; }
+  #{{ uid }} .bbb__modal--media .bbb__stepper button { height: 100%; min-height: 44px; }
+  #{{ uid }} .bbb__modal--media [data-pallet-atc] { grid-column: 2; padding: 14px 16px; }
+  #{{ uid }} .bbb__modal--media .bbb__quote { margin-top: 14px; }
+  @media (max-width: 749px) {
+    #{{ uid }} .bbb__modal--media { width: calc(100vw - 24px); max-height: calc(100dvh - 24px); }
+    #{{ uid }} .bbb__modal--media[open] { grid-template-columns: minmax(0, 1fr); }
+    #{{ uid }} .bbb__pm-media { height: auto; min-height: 0; }
+    #{{ uid }} .bbb__modal--media .bbb__pallet { padding: 20px 20px 22px; }
+    #{{ uid }} .bbb__modal--media .bbb__pallet h3 { font-size: 22px; padding-right: 0; }
+    #{{ uid }} .bbb__modal--media .bbb__pallet-badge { margin: 8px 0 14px; }
+    #{{ uid }} .bbb__modal--media .bbb__pallet-facts { gap: 8px; margin-bottom: 16px; }
+    #{{ uid }} .bbb__modal--media .bbb__pallet-facts b { font-size: 16px; }
+    #{{ uid }} .bbb__modal--media .bbb__pallet-price b { font-size: 26px; }
+    #{{ uid }} .bbb__modal--media .bbb__stepper, #{{ uid }} .bbb__modal--media [data-pallet-atc] { grid-column: 1 / -1; }
+    #{{ uid }} .bbb__modal--media .bbb__stepper { justify-content: space-between; margin-bottom: 10px; }
+  }
+  @media (max-width: 749px) {
+    #{{ uid }} .bbb__trust { flex-direction: column; width: max-content; max-width: 100%; margin-inline: auto; }
+    #{{ uid }} .bbb__trust span + span { border-left: 0; padding-left: 0; }
+    #{{ uid }} .bbb__table { font-size: 13px; }
+    #{{ uid }} .bbb__table th, #{{ uid }} .bbb__table td { padding-left: 6px; padding-right: 6px; }
+    #{{ uid }} .bbb__acc-title { font-size: 17px; }
+  }
+</style>
+
+<script>
+(function () {
+  var root = document.getElementById('{{ uid }}');
+  if (!root || root.dataset.ready) return;
+  root.dataset.ready = '1';
+  var d = JSON.parse(root.querySelector('[data-bbb]').textContent);
+  var $ = function (s) { return root.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(root.querySelectorAll(s)); };
+  var ES = !!d.es;
+  function tr(en, es) { return ES ? es : en; }
+  function cs(n) { return n + (ES ? (n === 1 ? ' caja' : ' cajas') : (n === 1 ? ' case' : ' cases')); }
+  var TH = '<thead><tr><th>' + tr('Quantity', 'Cantidad') + '</th><th>' + tr('Bags', 'Bolsas') + '</th><th>' + tr('Per case', 'Por caja') + '</th><th>Total</th><th>' + tr('You save', 'Ahorras') + '</th></tr></thead><tbody>';
+  var SOLD = ' <small style="color:#999">' + tr('(sold out)', '(agotado)') + '</small>';
+
+  var perCaseBags = parseInt((d.title.match(/(\d+)\s*(?:\/|por)\s*(?:Case|Caja)/i) || [0, 0])[1], 10) || 0;
+  function findPack(re) { return d.variants.find(function (v) { return v.options.some(function (o) { return re.test(o.trim()); }); }); }
+  var packs = [];
+  [[/^1 (?:Cases?|Cajas?)$/i, 1], [/^3 (?:Cases?|Cajas?)$/i, 3], [/^10 (?:Cases?|Cajas?)$/i, 10], [/^Pal(?:let|é)/i, 0]].forEach(function (p) {
+    var v = findPack(p[0]);
+    if (!v) return;
+    var cases = p[1] || parseInt((v.options.join(' ').match(/(\d+)\s*(?:Cases?|Cajas?)\)/i) || [0, 0])[1], 10);
+    if (cases) packs.push({ v: v, cases: cases, pallet: !p[1] });
+  });
+  // Single-option products (no case packs): sell as 1 case, without bulk tables or pallet
+  var singleOnly = false;
+  if (!packs.length && d.variants.length === 1) { packs.push({ v: d.variants[0], cases: 1, pallet: false }); singleOnly = true; }
+  if (!packs.length) { root.style.display = 'none'; return; }
+  if (singleOnly) Array.prototype.forEach.call(root.querySelectorAll('.bbb__acc, [data-open="pricing"], .bbb__row'), function (el) { el.style.display = 'none'; });
+  var single = packs[0].cases === 1 ? packs[0] : null;
+  var base = single ? single.v.price : packs[0].v.price / packs[0].cases;
+  var pallet = packs.find(function (p) { return p.pallet; });
+
+  function money(c, digits) {
+    return (c / 100).toLocaleString(undefined, { style: 'currency', currency: d.currency, minimumFractionDigits: digits == null ? 2 : digits, maximumFractionDigits: digits == null ? 2 : digits });
+  }
+
+  // Cheapest mix of available packs for n cases (unbounded knapsack over case counts)
+  function plan(n) {
+    var use = packs.filter(function (p) { return p.v.available && !(p.pallet); });
+    var cost = [0], pick = [null];
+    for (var i = 1; i <= n; i++) {
+      cost[i] = Infinity; pick[i] = null;
+      use.forEach(function (p) {
+        if (p.cases <= i && cost[i - p.cases] + p.v.price < cost[i]) { cost[i] = cost[i - p.cases] + p.v.price; pick[i] = p; }
+      });
+    }
+    if (!isFinite(cost[n])) return null;
+    var lines = {}, k = n;
+    while (k > 0) { var p = pick[k]; lines[p.v.id] = (lines[p.v.id] || 0) + 1; k -= p.cases; }
+    return { total: cost[n], lines: lines };
+  }
+
+  // Menu choices + table rows
+  var choices = [1, 2, 3, 5, 10, 20, 50].filter(function (n) { return plan(n); });
+  var state = { n: choices[0] || 1, sub: false };
+
+  function rowFor(p) {
+    var perCase = p.v.price / p.cases;
+    var save = Math.round((1 - perCase / base) * 100);
+    return { label: p.pallet ? tr('Pallet', 'Palé') + ' (' + cs(p.cases) + ')' : cs(p.cases), bags: p.cases * perCaseBags, perCase: perCase, total: p.v.price, save: save, cases: p.cases, avail: p.v.available };
+  }
+  function renderTables() {
+    var rows = packs.map(rowFor);
+    var html = TH +
+      rows.map(function (r) {
+        var cur = r.cases === state.n ? ' class="is-current"' : '';
+        return '<tr' + cur + '><td>' + r.label + (r.avail ? '' : SOLD) + '</td><td>' + r.bags.toLocaleString() + '</td><td>' + money(r.perCase) + '</td><td>' + money(r.total) + '</td><td class="bbb__save-cell">' + (r.save > 0 ? r.save + '%' : '—') + '</td></tr>';
+      }).join('') + '</tbody>';
+    $$('[data-table]').forEach(function (t) { t.innerHTML = html; });
+    // Quantity Discount accordion: 1/2/3/5/10/20/50 cases + pallet (enabled per SKU in Liquid)
+    var at = root.querySelector('[data-table-acc]');
+    if (at) {
+      var pr = pallet ? rowFor(pallet) : null;
+      at.innerHTML = TH +
+        [1, 2, 3, 5, 10, 20, 50].map(function (n) {
+          var pl = plan(n); if (!pl) return '';
+          var per = pl.total / n, save = Math.round((1 - per / base) * 100);
+          return '<tr' + (n === state.n ? ' class="is-current"' : '') + '><td>' + cs(n) + '</td><td>' + (n * perCaseBags).toLocaleString() + '</td><td>' + money(per) + '</td><td>' + money(pl.total) + '</td><td class="bbb__save-cell">' + (save > 0 ? save + '%' : '—') + '</td></tr>';
+        }).join('') +
+        (pr ? '<tr><td>' + pr.label + (pr.avail ? '' : SOLD) + '</td><td>' + pr.bags.toLocaleString() + '</td><td>' + money(pr.perCase) + '</td><td>' + money(pr.total) + '</td><td class="bbb__save-cell">' + (pr.save > 0 ? pr.save + '%' : '—') + '</td></tr>' : '') + '</tbody>';
+    }
+    // Visual pricing popup: drop-down quantities from 2 cases up, with bag artwork (enabled per SKU in Liquid)
+    var qd = root.querySelector('[data-qd-list]');
+    if (qd) qd.innerHTML = choices.filter(function (n) { return n > 1; }).map(function (n) {
+      var pl = plan(n), per = pl.total / n, save = Math.round((1 - per / base) * 100);
+      return '<div class="bbb__qd-row' + (n === state.n ? ' is-current' : '') + '">' +
+        '<div class="bbb__qd-card"><div class="bbb__qd-label">' + n + tr(' Cases', ' Cajas') + '</div><div class="bbb__qd-bags" aria-hidden="true">' + bagsArt(n) + '</div></div>' +
+        '<div class="bbb__qd-cell" data-label="' + tr('Bags', 'Bolsas') + '">' + (n * perCaseBags).toLocaleString() + '</div>' +
+        '<div class="bbb__qd-cell" data-label="' + tr('Per case', 'Por caja') + '">' + money(per) + '</div>' +
+        '<div class="bbb__qd-cell" data-label="Total">' + money(pl.total) + '</div>' +
+        '<div class="bbb__qd-cell bbb__qd-save" data-label="' + tr('You save', 'Ahorras') + '">' + (save > 0 ? save + '%' : '—') + '</div></div>';
+    }).join('');
+  }
+
+  var BAG = '<svg viewBox="0 0 40 46"><path fill="currentColor" d="M13 4l5 6h4l5-6 3 3-4 6c6 4 10 12 10 22 0 4-1 8-3 9H7c-2-1-3-5-3-9 0-10 4-18 10-22l-4-6z"/><path d="M15 14h10" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
+  function bagsArt(n) {
+    var rows = n <= 10 ? [n] : [Math.ceil(n / 2), Math.floor(n / 2)];
+    var size = n <= 5 ? 'l' : n <= 10 ? 'm' : n <= 20 ? 's' : 'xs';
+    return rows.map(function (c) {
+      var s = '';
+      for (var k = 0; k < c; k++) s += BAG;
+      return '<span class="bbb__qd-line bbb__qd-line--' + size + '">' + s + '</span>';
+    }).join('');
+  }
+
+  function renderMenu() {
+    $('.bbb__qty-options').innerHTML = choices.map(function (n) {
+      var pl = plan(n), per = pl.total / n, save = Math.round((1 - per / base) * 100);
+      return '<button type="button" class="bbb__qty-item' + (n === state.n ? ' is-active' : '') + '" data-n="' + n + '"><span>' + cs(n) +
+        '<small>' + (n * perCaseBags).toLocaleString() + tr(' bags', ' bolsas') + '</small></span>' + (save > 0 ? '<span class="bbb__tag">' + tr('Save ', 'Ahorra ') + save + '%</span>' : '') + '<b>' + money(per) + tr('/case', '/caja') + '</b></button>';
+    }).join('');
+  }
+
+  function subPrice(total) {
+    var pid = state.planId || (freq && !freq.disabled ? freq.value : null);
+    if (!pid) return d.subPct ? total * (1 - d.subPct / 100) : null;
+    var pl = plan(state.n), sum = 0;
+    Object.keys(pl.lines).forEach(function (id) {
+      var v = d.variants.find(function (x) { return String(x.id) === id; });
+      var a = v.plans.find(function (x) { return String(x.id) === String(pid); });
+      sum += (a ? a.price : v.price) * pl.lines[id];
+    });
+    return sum;
+  }
+
+  function render() {
+    var pl = plan(state.n);
+    var btn = $('[data-atc]');
+    if (!pl) {
+      $('.bbb__qty-main').textContent = cs(state.n);
+      $('[data-total]').textContent = '—';
+      $('[data-total-meta]').textContent = tr('Not available in this quantity right now.', 'No disponible en esta cantidad por ahora.');
+      btn.disabled = true;
+      return;
+    }
+    var per = pl.total / state.n, save = state.n * base - pl.total;
+    $('.bbb__qty-main').innerHTML = cs(state.n) + '<small>' + (state.n * perCaseBags).toLocaleString() + tr(' bags total', ' bolsas en total') + '</small>';
+    $('.bbb__qty-side').textContent = money(per) + tr('/case', '/caja');
+    var sp = subPrice(pl.total);
+    $('[data-onetime]').textContent = money(pl.total);
+    if ($('[data-sub]')) $('[data-sub]').textContent = sp ? money(sp) : '';
+    var shown = state.sub && sp ? sp : pl.total;
+    $('[data-total]').textContent = money(shown);
+    $('[data-total-meta]').innerHTML = money(shown / (state.n * perCaseBags || 1), 3) + tr(' per bag', ' por bolsa') + (save > 0.5 ? ' · <span class="bbb__save">' + tr('You save ', 'Ahorras ') + money(save) + '</span>' : '');
+    var infoContainer = root.closest ? root.closest('.product__info-container') : null;
+    var priceSummary = infoContainer && infoContainer.querySelector('[data-tb-price-summary]');
+    if (priceSummary) {
+      var priceCase = priceSummary.querySelector('[data-tb-price-case]');
+      var priceBag = priceSummary.querySelector('[data-tb-price-bag]');
+      if (priceCase) priceCase.textContent = money(state.sub && sp ? sp / state.n : per);
+      if (priceBag) priceBag.textContent = money(shown / (state.n * perCaseBags || 1), 3);
+    }
+    btn.disabled = false;
+    renderMenu();
+    renderTables();
+  }
+
+  // Dropdown
+  var toggle = $('.bbb__qty-toggle'), list = $('.bbb__qty-list');
+  function openList(open) { list.hidden = !open; toggle.setAttribute('aria-expanded', open); }
+  toggle.addEventListener('click', function () { openList(list.hidden); });
+  document.addEventListener('click', function (e) { if (!root.querySelector('.bbb__qty').contains(e.target)) openList(false); });
+  list.addEventListener('click', function (e) {
+    var item = e.target.closest('[data-n]');
+    if (item) { state.n = +item.dataset.n; openList(false); render(); }
+  });
+  var custom = $('.bbb__qty-custom input');
+  function applyCustom() { var n = Math.max(1, Math.min(999, parseInt(custom.value, 10) || 0)); if (n) { state.n = n; custom.value = ''; openList(false); render(); } }
+  $('.bbb__qty-custom button').addEventListener('click', applyCustom);
+  custom.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); applyCustom(); } });
+
+  // Purchase options
+  var freq = $('[data-freq]');
+  $$('input[type=radio]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      state.sub = r.value === 'sub';
+      $$('.bbb__opt').forEach(function (o) { o.classList.toggle('is-active', o.contains(r) ? r.checked : false); });
+      state.planId = state.sub && freq && !freq.disabled ? freq.value : null;
+      render();
+    });
+  });
+  if (freq) freq.addEventListener('change', function () { if (state.sub) { state.planId = freq.value; render(); } });
+
+  // Accordion
+  $('.bbb__acc-head').addEventListener('click', function () {
+    var acc = $('.bbb__acc'); acc.classList.toggle('is-open');
+    this.setAttribute('aria-expanded', acc.classList.contains('is-open'));
+  });
+
+  // Modals
+  $$('[data-open]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var m = $('[data-modal="' + b.dataset.open + '"]');
+      if (b.dataset.open === 'pallet') renderPallet();
+      if (m.showModal) m.showModal(); else m.setAttribute('open', '');
+    });
+  });
+  $$('.bbb__modal').forEach(function (m) {
+    m.addEventListener('click', function (e) { if (e.target === m || e.target.closest('[data-close]')) m.close(); });
+  });
+
+  // Pallet popup
+  var palletQty = 1;
+  function contactHref() { return /^https?:|^\//.test(d.contact) ? d.contact : 'mailto:' + d.contact + '?subject=' + encodeURIComponent(tr('Pallet quote: ', 'Cotización de palé: ') + d.title); }
+  function renderPallet() {
+    var box = $('[data-pallet]');
+    if (!pallet) {
+      box.innerHTML = '<h3>' + tr('Order by the pallet', 'Pedidos por palé') + '</h3><p class="bbb__modal-sub">' + tr('Pallet pricing for this product is available on request.', 'El precio por palé de este producto está disponible bajo pedido.') + '</p><a class="bbb__atc" style="display:block;text-align:center;text-decoration:none" href="' + contactHref() + '">' + tr('Get a custom quote', 'Solicita una cotización') + '</a>';
+      return;
+    }
+    var full = base * pallet.cases, save = Math.round((1 - pallet.v.price / full) * 100);
+    box.innerHTML =
+      '<h3>' + tr('Order a full pallet', 'Pide un palé completo') + '</h3>' +
+      '<span class="bbb__pallet-badge">' + tr('Save ', 'Ahorra ') + save + '%</span>' +
+      '<div class="bbb__pallet-facts"><div><b>' + pallet.cases + '</b>' + tr('cases / pallet', 'cajas / palé') + '</div><div><b>' + (pallet.cases * perCaseBags).toLocaleString() + '</b>' + tr('bags / pallet', 'bolsas / palé') + '</div><div><b>' + money(pallet.v.price / pallet.cases) + '</b>' + tr('per case', 'por caja') + '</div></div>' +
+      '<div class="bbb__pallet-price"><s>' + money(full * palletQty) + '</s><b>' + money(pallet.v.price * palletQty) + '</b></div>' +
+      '<div class="bbb__stepper"><button type="button" data-step="-1" aria-label="' + tr('Fewer pallets', 'Menos palés') + '">−</button><span>' + palletQty + (ES ? (palletQty === 1 ? ' palé' : ' palés') : (palletQty === 1 ? ' pallet' : ' pallets')) + '</span><button type="button" data-step="1" aria-label="' + tr('More pallets', 'Más palés') + '">+</button></div>' +
+      '<button type="button" class="bbb__atc" data-pallet-atc' + (pallet.v.available ? '' : ' disabled') + '>' + (pallet.v.available ? tr('Add pallet to cart', 'Agregar palé al carrito') : tr('Pallets currently unavailable', 'Palés no disponibles por ahora')) + '</button>' +
+      '<p class="bbb__quote">' + tr('Need 4 or more pallets? ', '¿Necesitas 4 palés o más? ') + '<a href="' + contactHref() + '">' + tr('Contact us for custom pricing', 'Contáctanos para un precio especial') + '</a>.</p>';
+  }
+  $('[data-pallet]').addEventListener('click', function (e) {
+    var s = e.target.closest('[data-step]');
+    if (s) { palletQty = Math.max(1, Math.min(3, palletQty + +s.dataset.step)); renderPallet(); }
+    var a = e.target.closest('[data-pallet-atc]');
+    if (a) addToCart([{ id: pallet.v.id, quantity: palletQty }], a);
+  });
+
+  // Cart
+  function addToCart(items, btn) {
+    var label = btn.textContent, msg = $('[data-msg]');
+    btn.disabled = true; btn.textContent = tr('Adding…', 'Agregando…'); msg.textContent = '';
+    var r = (window.Shopify && Shopify.routes && Shopify.routes.root) || '/';
+    fetch(r + 'cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ items: items }) })
+      .then(function (res) { return res.json().then(function (j) { if (!res.ok) throw j; return j; }); })
+      .then(function () { if (window.TBCart) { btn.disabled = false; btn.textContent = label; $$('.bbb__modal').forEach(function (m) { if (m.open) m.close(); }); return TBCart.open(); } window.location.href = r + 'cart'; })
+      .catch(function (err) { btn.disabled = false; btn.textContent = label; msg.textContent = (err && (err.description || err.message)) || tr('Could not add to cart. Please try again.', 'No se pudo agregar al carrito. Inténtalo de nuevo.'); });
+  }
+  $('[data-atc]').addEventListener('click', function () {
+    var pl = plan(state.n); if (!pl) return;
+    var items = Object.keys(pl.lines).map(function (id) {
+      var it = { id: +id, quantity: pl.lines[id] };
+      if (state.sub && state.planId) it.selling_plan = +state.planId;
+      return it;
+    });
+    addToCart(items, this);
+  });
+
+  render();
+})();
+</script>

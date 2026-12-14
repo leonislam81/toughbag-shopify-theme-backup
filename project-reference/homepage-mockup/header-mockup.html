@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071744">
+  <title>ToughBag — Responsive Header Mockup</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #071744;
+      --navy-deep: #06133a;
+      --orange: #f97316;
+      --orange-dark: #e85f08;
+      --ink: #172440;
+      --muted: #65728a;
+      --line: #e4e8ef;
+      --paper: #f5f7fa;
+      --white: #fff;
+      --content-width: 1620px;
+      --page-gutter: clamp(16px, 3vw, 42px);
+      --content-offset: max(var(--page-gutter), calc((100vw - var(--content-width)) / 2));
+      --utility-bar-height: 38px;
+      --header-row-height: 104px;
+      --shadow: 0 18px 42px rgba(7, 23, 68, .14);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--white);
+      font-family: Inter, Montserrat, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.menu-open { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    svg { display: block; }
+    .container { width: min(var(--content-width), calc(100% - var(--page-gutter) * 2)); margin-inline: auto; }
+
+    .site-header { position: sticky; z-index: 50; top: 0; background: var(--white); box-shadow: 0 4px 18px rgba(7, 23, 68, .055); }
+    .utility-bar { color: var(--white); background: var(--navy); }
+    .utility-inner { display: flex; min-height: 38px; align-items: center; justify-content: space-between; gap: 18px; }
+    .utility-message, .utility-links, .utility-link { display: flex; align-items: center; }
+    .utility-message { gap: 9px; font-size: 12px; font-weight: 600; letter-spacing: .01em; }
+    .promo-short { display: none; }
+    .utility-message svg { width: 16px; height: 16px; color: #ffae71; }
+    .utility-message strong { color: #ffae71; font-weight: 750; }
+    .utility-links { gap: 23px; }
+    .utility-link { min-height: 38px; gap: 7px; font-size: 12px; font-weight: 600; }
+    .utility-link svg { width: 15px; height: 15px; color: #ffae71; }
+    .language-button { border: 0; padding: 0; background: transparent; cursor: pointer; }
+    .language-button svg:last-child { width: 12px; height: 12px; }
+
+    .main-row { display: grid; grid-template-columns: 160px max-content minmax(180px, 1fr) max-content; min-height: 104px; align-items: center; gap: clamp(12px, 1.35vw, 20px); border-bottom: 1px solid var(--line); }
+    .brand { display: inline-flex; width: fit-content; align-items: center; }
+    .brand img { display: block; width: 160px; max-height: 86px; object-fit: contain; }
+    .search-form { display: flex; width: min(100%, 720px); min-height: 48px; justify-self: center; overflow: hidden; border: 1px solid #dce2ec; border-radius: 8px; background: #f7f8fa; transition: border-color .18s, box-shadow .18s, background .18s; }
+    .search-form:focus-within { border-color: #9aa8c3; background: var(--white); box-shadow: 0 0 0 3px rgba(7, 23, 68, .07); }
+    .search-form input { width: 100%; min-width: 0; border: 0; outline: 0; padding: 0 17px; background: transparent; color: var(--ink); font-size: 14px; }
+    .search-form input::placeholder { color: #758096; opacity: 1; }
+    .search-submit { display: grid; width: 48px; min-width: 48px; place-items: center; border: 0; background: var(--orange); color: var(--white); cursor: pointer; transition: background .18s; }
+    .search-submit:hover { background: var(--orange-dark); }
+    .search-submit svg { width: 20px; height: 20px; }
+
+    .header-actions { display: flex; align-items: center; gap: clamp(12px, 1.6vw, 22px); }
+    .header-action { position: relative; display: inline-flex; min-height: 48px; align-items: center; gap: 10px; white-space: nowrap; color: var(--navy); }
+    .header-action > svg { width: 23px; height: 23px; flex: 0 0 auto; stroke-width: 1.7; }
+    .action-copy { display: grid; gap: 2px; }
+    .action-copy strong { font-size: 14px; font-weight: 700; }
+    .action-copy small { color: var(--muted); font-size: 12px; font-weight: 500; }
+    .cart-count { position: absolute; top: 1px; left: 15px; display: grid; width: 21px; height: 21px; place-items: center; border: 2px solid var(--white); border-radius: 50%; background: var(--orange); color: var(--white); font-size: 12px; font-weight: 800; line-height: 1; }
+    .cart-label { margin-left: 2px; font-size: 14px; font-weight: 700; }
+    .menu-button, .mobile-search, .drawer-heading, .drawer-support, .nav-backdrop { display: none; }
+
+    .navigation-shell { display: contents; }
+    .primary-nav { position: relative; width: max-content; }
+    .nav-list { display: flex; width: max-content; min-height: 104px; align-items: stretch; justify-content: flex-start; gap: clamp(10px, 1.15vw, 17px); margin: 0; padding: 0; list-style: none; }
+    .nav-item { position: relative; display: flex; align-items: stretch; }
+    .nav-trigger, .nav-direct { position: relative; display: inline-flex; min-height: 104px; align-items: center; gap: 5px; border: 0; padding: 0 1px; background: transparent; color: var(--navy); cursor: pointer; font-size: 12px; font-weight: 750; white-space: nowrap; }
+    .nav-trigger::after, .nav-direct::after { position: absolute; right: 0; bottom: 0; left: 0; height: 3px; background: var(--orange); content: ""; transform: scaleX(0); transform-origin: left; transition: transform .18s; }
+    .nav-trigger:hover::after, .nav-trigger:focus-visible::after, .nav-direct:hover::after, .nav-direct:focus-visible::after, .nav-item:hover > .nav-trigger::after, .nav-item:focus-within > .nav-trigger::after { transform: scaleX(1); }
+    .nav-trigger svg { width: 14px; height: 14px; transition: transform .18s; }
+    .nav-item:hover > .nav-trigger svg, .nav-item:focus-within > .nav-trigger svg, .nav-item.is-expanded > .nav-trigger svg { transform: rotate(180deg); }
+    .nav-direct.business { color: var(--orange-dark); }
+    .mega-menu { position: fixed; z-index: 10; top: calc(var(--utility-bar-height) + var(--header-row-height) - 1px); left: var(--content-offset); display: none; width: min(680px, calc(100vw - var(--content-offset) - var(--content-offset))); padding: 24px; border: 1px solid var(--line); border-radius: 0 0 12px 12px; background: var(--white); box-shadow: var(--shadow); transform: none; }
+    .nav-item:hover > .mega-menu, .nav-item:focus-within > .mega-menu, .nav-item.is-expanded > .mega-menu { display: block; }
+    .mega-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0 0 15px; color: var(--navy); font-size: 14px; font-weight: 800; }
+    .mega-heading span { color: var(--muted); font-size: 12px; font-weight: 500; }
+    .mega-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; margin: 0; padding: 0; list-style: none; }
+    .mega-links a { display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: 9px; border: 1px solid #e9edf3; border-radius: 7px; padding: 9px 11px; background: #fff; color: var(--ink); font-size: 12px; font-weight: 650; transition: border-color .18s, background .18s, color .18s; }
+    .mega-links a:hover, .mega-links a:focus-visible { border-color: #ffd1ae; background: #fff8f3; color: var(--orange-dark); }
+    .mega-links a svg { width: 14px; height: 14px; flex: 0 0 auto; color: var(--orange); }
+    .mega-menu--wide { width: min(760px, calc(100vw - var(--content-offset) - var(--content-offset))); }
+    .mega-menu--wide .mega-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .context-hero { overflow: hidden; min-height: 435px; background: var(--paper); }
+    .hero-inner { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(30px, 5vw, 74px); padding-block: 42px; }
+    .hero-copy { max-width: 570px; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 17px; color: var(--orange-dark); font-size: 12px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .eyebrow::before { width: 25px; height: 2px; background: var(--orange); content: ""; }
+    h1 { max-width: 570px; margin: 0; color: var(--navy); font-size: clamp(40px, 5vw, 64px); font-weight: 820; letter-spacing: -.05em; line-height: 1.02; }
+    .hero-copy p { max-width: 515px; margin: 19px 0 0; color: #5e6b84; font-size: 16px; line-height: 1.65; }
+    .hero-points { display: flex; flex-wrap: wrap; gap: 12px 19px; margin: 22px 0 0; padding: 0; list-style: none; }
+    .hero-points li { display: flex; align-items: center; gap: 7px; color: var(--navy); font-size: 12px; font-weight: 700; }
+    .hero-points svg { width: 16px; height: 16px; color: #2b9b70; }
+    .hero-visual { position: relative; overflow: hidden; min-height: 328px; border-radius: 17px; background: #d6dee8; box-shadow: 0 16px 36px rgba(7, 23, 68, .13); }
+    .hero-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .hero-caption { position: absolute; right: 0; bottom: 0; left: 0; display: flex; align-items: end; justify-content: space-between; gap: 15px; padding: 46px 20px 18px; background: linear-gradient(0deg, rgba(5, 18, 54, .82), transparent); color: #fff; }
+    .hero-caption small { display: block; margin-bottom: 6px; color: #ffd1ae; font-size: 12px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+    .hero-caption strong { font-size: 18px; font-weight: 750; }
+    .made-in-usa { flex: 0 0 auto; border: 1px solid rgba(255,255,255,.55); border-radius: 999px; padding: 9px 12px; background: rgba(7, 23, 68, .72); color: #fff; font-size: 12px; font-weight: 750; }
+
+    :focus-visible { outline: 3px solid #f97316; outline-offset: 3px; }
+
+    @media (max-width: 1320px) and (min-width: 1121px) {
+      .main-row { grid-template-columns: 126px max-content minmax(145px, 1fr) max-content; gap: 10px; }
+      .brand img { width: 122px; }
+      .header-actions { gap: 10px; }
+      .header-action { gap: 6px; }
+      .action-copy strong, .cart-label { font-size: 12px; }
+      .action-copy small { display: none; }
+      .nav-list { gap: 9px; }
+      .nav-trigger, .nav-direct { font-size: 11px; gap: 3px; }
+      .nav-trigger svg { width: 12px; height: 12px; }
+      .search-form input { padding-inline: 12px; font-size: 13px; }
+    }
+    @media (max-width: 1120px) {
+      :root { --page-gutter: 20px; }
+      .site-header { box-shadow: 0 3px 14px rgba(7, 23, 68, .07); }
+      .utility-inner { min-height: 36px; gap: 10px; }
+      .utility-message { gap: 7px; font-size: 12px; }
+      .promo-long { display: none; }
+      .utility-links { gap: 0; }
+      .utility-link--phone { display: none; }
+      .utility-link { min-height: 36px; }
+      .main-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) 86px; min-height: 69px; gap: 6px; border-bottom: 0; }
+      .menu-button { display: inline-flex; width: 42px; height: 42px; align-items: center; justify-content: center; gap: 0; border: 1px solid #e6eaf0; border-radius: 8px; background: #fff; color: var(--navy); cursor: pointer; }
+      .menu-button svg { width: 21px; height: 21px; }
+      .menu-button-label { display: none; }
+      .desktop-search { display: none; }
+      .brand { justify-self: center; }
+      .brand img { width: 126px; max-height: 64px; }
+      .header-actions { justify-self: end; gap: 6px; }
+      .header-action { display: grid; width: 40px; min-height: 42px; place-items: center; }
+      .header-action > svg { width: 22px; height: 22px; }
+      .action-copy, .cart-label { display: none; }
+      .cart-count { top: 0; left: auto; right: 0; width: 20px; height: 20px; }
+      .mobile-search { display: block; border-top: 1px solid #f0f2f6; padding-block: 9px 11px; }
+      .mobile-search .search-form { width: 100%; min-height: 43px; }
+      .mobile-search .search-form input { font-size: 13px; }
+      .mobile-search .search-submit { width: 43px; min-width: 43px; }
+      .navigation-shell { display: contents; height: 0; border: 0; }
+      .primary-nav { position: fixed; z-index: 102; top: 0; bottom: 0; left: 0; width: min(390px, 88vw); overflow: hidden auto; border-radius: 0 14px 14px 0; background: var(--white); box-shadow: 16px 0 48px rgba(7, 23, 68, .18); overscroll-behavior: contain; transform: translateX(-105%); transition: transform .25s cubic-bezier(.2,.75,.25,1); visibility: hidden; }
+      .primary-nav.is-open { transform: translateX(0); visibility: visible; }
+      .drawer-heading { display: flex; min-height: 68px; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--line); padding: 12px 18px; background: #fff; }
+      .drawer-brand { display: flex; align-items: center; gap: 11px; color: var(--navy); font-size: 14px; font-weight: 800; }
+      .drawer-brand img { width: 104px; max-height: 52px; object-fit: contain; }
+      .drawer-close { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--navy); cursor: pointer; }
+      .drawer-close svg { width: 19px; height: 19px; }
+      .nav-list { display: block; width: auto; min-height: 0; padding: 7px 18px 20px; }
+      .drawer-support { display: flex; align-items: center; gap: 12px; margin: 0 18px 20px; border: 1px solid #ffd7bd; border-radius: 9px; padding: 13px; background: #fff8f3; color: var(--navy); }
+      .drawer-support-icon { display: grid; width: 38px; height: 38px; flex: 0 0 38px; place-items: center; border-radius: 50%; background: #ffeadc; color: var(--orange-dark); }
+      .drawer-support-icon svg { width: 18px; height: 18px; }
+      .drawer-support-copy { display: grid; gap: 4px; }
+      .drawer-support-copy strong { font-size: 12px; }
+      .drawer-support-copy a { color: var(--muted); font-size: 12px; font-weight: 650; }
+      .promo-short { display: inline; }
+      .nav-item { display: block; border-bottom: 1px solid var(--line); }
+      .nav-trigger, .nav-direct { display: flex; width: 100%; min-height: 56px; align-items: center; justify-content: space-between; gap: 14px; padding: 0 3px; font-size: 15px; text-align: left; white-space: normal; }
+      .nav-trigger::after, .nav-direct::after { display: none; }
+      .nav-trigger svg { width: 16px; height: 16px; }
+      .nav-item.is-expanded > .nav-trigger { color: var(--orange-dark); }
+      .mega-menu, .mega-menu--wide { position: static; width: auto; margin: -2px 0 12px; padding: 0 0 2px; border: 0; border-radius: 0; background: transparent; box-shadow: none; transform: none; }
+      .mega-heading { margin: 0 0 9px; padding: 0 2px; font-size: 12px; }
+      .mega-heading span { display: none; }
+      .mega-links, .mega-menu--wide .mega-links { grid-template-columns: minmax(0, 1fr); gap: 7px; }
+      .mega-links li, .mega-links a { min-width: 0; }
+      .mega-links a { min-height: 42px; padding: 8px 10px; font-size: 12px; overflow-wrap: anywhere; }
+      .nav-backdrop { position: fixed; z-index: 101; inset: 0; display: block; border: 0; background: rgba(3, 12, 36, .5); opacity: 0; transition: opacity .25s; visibility: hidden; }
+      .nav-backdrop.is-visible { opacity: 1; visibility: visible; }
+      .context-hero { min-height: auto; }
+      .hero-inner { grid-template-columns: minmax(0, .93fr) minmax(0, 1.07fr); gap: 26px; padding-block: 32px; }
+      .hero-visual { min-height: 285px; }
+      h1 { font-size: clamp(35px, 5vw, 48px); }
+      .hero-copy p { font-size: 14px; }
+      .hero-points { gap: 10px 13px; }
+      .hero-points li { font-size: 12px; }
+    }
+    @media (max-width: 620px) {
+      :root { --page-gutter: 16px; }
+      .utility-inner { min-height: 35px; }
+      .utility-message { font-size: 12px; }
+      .utility-message svg { width: 15px; height: 15px; }
+      .utility-link { min-height: 35px; font-size: 12px; }
+      .utility-links { gap: 0; }
+      .main-row { grid-template-columns: 42px minmax(0, 1fr) 82px; min-height: 65px; }
+      .menu-button { width: 40px; height: 40px; }
+      .brand img { width: 117px; max-height: 61px; }
+      .header-actions { gap: 2px; }
+      .header-action { width: 39px; }
+      .mobile-search { padding-block: 8px 10px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 22px; padding-block: 30px 28px; }
+      .hero-copy { max-width: none; }
+      .eyebrow { margin-bottom: 13px; font-size: 12px; }
+      h1 { max-width: 430px; font-size: clamp(36px, 10vw, 48px); }
+      .hero-copy p { margin-top: 13px; font-size: 14px; line-height: 1.6; }
+      .hero-points { gap: 9px 14px; margin-top: 17px; }
+      .hero-visual { min-height: 225px; border-radius: 12px; }
+      .hero-caption { padding: 37px 14px 13px; }
+      .hero-caption small { font-size: 12px; }
+      .hero-caption strong { font-size: 15px; }
+      .made-in-usa { padding: 8px 10px; font-size: 12px; }
+    }
+    @media (max-width: 360px) {
+      :root { --page-gutter: 12px; }
+      .utility-message { gap: 5px; }
+      .utility-message .promo-long { display: none; }
+      .main-row { grid-template-columns: 40px minmax(0, 1fr) 78px; gap: 4px; }
+      .brand img { width: 110px; }
+      .header-action { width: 37px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="utility-bar">
+      <div class="container utility-inner">
+        <div class="utility-message">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><path d="M6 7V4h8v3"/></svg>
+          <span><strong>Free shipping</strong><span class="promo-long"> on 6+ case orders · ships in about 3 weeks</span><span class="promo-short"> on 6+ case orders</span></span>
+        </div>
+        <div class="utility-links">
+          <a class="utility-link utility-link--phone" href="tel:7188879899">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3h3l1.4 4-2 1.6a15 15 0 0 0 6 6l1.6-2L21 14v3c0 1.1-.9 2-2 2C10.7 19 5 13.3 5 6c0-1.7.7-3 2-3Z"/></svg>
+            Need help? 718-887-9899
+          </a>
+          <button class="utility-link language-button" type="button" aria-label="Language: English">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            English
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container main-row">
+      <button class="menu-button" type="button" aria-label="Open navigation menu" aria-controls="primary-navigation" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <span class="menu-button-label">Menu</span>
+      </button>
+      <a class="brand" href="https://toughbag.com/" aria-label="ToughBag home">
+        <img src="https://toughbag.com/cdn/shop/files/toughbag_compact_af5bbdfb-fc18-42ec-95c3-c03c1adb1ca5.png?v=1788959126&amp;width=260" alt="ToughBag" width="260" height="141">
+      </a>
+      <div class="navigation-shell">
+        <nav class="primary-nav" id="primary-navigation" aria-label="Primary navigation" tabindex="-1">
+          <div class="drawer-heading">
+            <a class="drawer-brand" href="https://toughbag.com/" aria-label="ToughBag home"><img src="https://toughbag.com/cdn/shop/files/toughbag_compact_af5bbdfb-fc18-42ec-95c3-c03c1adb1ca5.png?v=1788959126&amp;width=200" alt="ToughBag" width="200" height="108"></a>
+            <button class="drawer-close" type="button" aria-label="Close navigation menu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+            </button>
+          </div>
+          <ul class="nav-list">
+            <li class="nav-item">
+              <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-size">Shop by Size
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="mega-menu" id="menu-size">
+                <h2 class="mega-heading">Shop by bag capacity <span>Choose a gallon range</span></h2>
+                <ul class="mega-links">
+                  <li><a href="https://toughbag.com/collections/13-gal">13 gallon <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
+                  <li><a href="https://toughbag.com/collections/16-25-gal">16–25 gallon <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
+                  <li><a href="https://toughbag.com/collections/30-33-gal">30–33 gallon <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
+                  <li><a href="https://toughbag.com/collections/40-45-gal">40–45 gallon <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
+                  <li><a href="https://toughbag.com/collections/50-gal">50 gallon <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
+                  <li><a href="https://toughbag.com/collections/55-60-gal">55–60 gallon <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
+                  <li><a href="https://toughbag.com/collections/65-gal">65 gallon <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
+                  <li><a href="https://toughbag.com/collections/95-96-gal">95–96 gallon <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="nav-item">
+              <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-thickness">Thickness
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="mega-menu" id="menu-thickness">
+                <h2 class="mega-heading">Choose the right strength <span>Compare mil thickness</span></h2>
+                <ul class="mega-links">
+                  <li><a href="https://toughbag.com/collections/0-7-1-2-mil-thicknes">Everyday liner · 0.7–1.2 mil <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
+                  <li><a href="https://toughbag.com/collections/1-5-2-0-mil-thickness">Heavy duty · 1.5–2.0 mil <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
+                  <li><a href="https://toughbag.com/collections/2-5-3-0-mil-thickness">Contractor grade · 2.5–3.0 mil <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="nav-item">
+              <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-can">Can Compatibility
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="mega-menu mega-menu--wide" id="menu-can">
+                <h2 class="mega-heading">Find a liner for your can <span>Shop by fit</span></h2>
+                <ul class="mega-links">
+                  <li><a href="https://toughbag.com/collections/95-96-gal">Toters &amp; wheeled carts <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
+                  <li><a href="https://toughbag.com/collections/13-gal">Tall kitchen bins <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
+                  <li><a href="https://toughbag.com/collections/16-25-gal">Round 20&quot; &amp; square 15&quot; cans <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
+                  <li><a href="https://toughbag.com/collections/30-33-gal">30–33 gallon cans &amp; bins <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
+                  <li><a href="https://toughbag.com/collections/40-45-gal">40–45 gallon cans &amp; bins <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
+                  <li><a href="https://toughbag.com/collections/42-gal">42 gallon cans <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
+                  <li><a href="https://toughbag.com/collections/55-60-gal">55–60 gallon cans &amp; drums <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
+                  <li><a href="https://toughbag.com/collections/65-gal">64–65 gallon cans &amp; toters <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="nav-item"><a class="nav-direct business" href="https://toughbag.com/collections/business">Contractor Bags</a></li>
+          </ul>
+          <div class="drawer-support">
+            <span class="drawer-support-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3h3l1.4 4-2 1.6a15 15 0 0 0 6 6l1.6-2L21 14v3c0 1.1-.9 2-2 2C10.7 19 5 13.3 5 6c0-1.7.7-3 2-3Z"/></svg></span>
+            <span class="drawer-support-copy"><strong>Need help choosing?</strong><a href="tel:7188879899">Call 718-887-9899</a></span>
+          </div>
+        </nav>
+      </div>
+      <form class="search-form desktop-search" action="https://toughbag.com/search" method="get" role="search">
+        <input type="search" name="q" aria-label="Search products" placeholder="Search by size, thickness, or product">
+        <button class="search-submit" type="submit" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.1"/><path d="m16 16 5 5"/></svg>
+        </button>
+      </form>
+      <div class="header-actions">
+        <a class="header-action account-action" href="https://toughbag.com/account/login" aria-label="Sign in or register">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          <span class="action-copy"><strong>Sign in / Register</strong><small>My account</small></span>
+        </a>
+        <a class="header-action cart-action" href="https://toughbag.com/cart" aria-label="Cart, 0 items">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 8h16l1 13H3L4 8Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg>
+          <span class="cart-count" aria-hidden="true">0</span><span class="cart-label">Cart</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="container mobile-search">
+      <form class="search-form" action="https://toughbag.com/search" method="get" role="search">
+        <input type="search" name="q" aria-label="Search products" placeholder="Search by size, thickness, or product">
+        <button class="search-submit" type="submit" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.1"/><path d="m16 16 5 5"/></svg>
+        </button>
+      </form>
+    </div>
+
+    <button class="nav-backdrop" type="button" tabindex="-1" aria-label="Close navigation menu"></button>
+  </header>
+
+  <main>
+    <section class="context-hero" aria-label="Homepage preview">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow">Built for home, business and job sites</div>
+          <h1>The right bag for every job.</h1>
+          <p>Shop by capacity, compare dimensions and thickness, then choose the case size that works for you.</p>
+          <ul class="hero-points">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Made in USA</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Volume pricing by case</li>
+          </ul>
+        </div>
+        <div class="hero-visual">
+          <img src="https://toughbag.com/cdn/shop/files/header_toughbag_web3.png?v=1789676839&amp;width=1400" alt="ToughBag trash bags and packaging in a warehouse" width="1400" height="800">
+          <div class="hero-caption"><div><small>Built for home, business and job sites</small><strong>One dependable bag at a time.</strong></div><span class="made-in-usa">ToughBag · USA</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const nav = document.querySelector('#primary-navigation');
+      const menuButton = document.querySelector('.menu-button');
+      const closeButton = document.querySelector('.drawer-close');
+      const backdrop = document.querySelector('.nav-backdrop');
+      const groupButtons = [...document.querySelectorAll('.nav-trigger')];
+      const mobileLayout = window.matchMedia('(max-width: 1120px)');
+
+      function closeGroups(except) {
+        groupButtons.forEach((button) => {
+          const item = button.closest('.nav-item');
+          if (item === except) return;
+          item.classList.remove('is-expanded');
+          button.setAttribute('aria-expanded', 'false');
+        });
+      }
+
+      function setMenu(open) {
+        nav.classList.toggle('is-open', open && mobileLayout.matches);
+        backdrop.classList.toggle('is-visible', open && mobileLayout.matches);
+        document.body.classList.toggle('menu-open', open && mobileLayout.matches);
+        menuButton.setAttribute('aria-expanded', String(open && mobileLayout.matches));
+        menuButton.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+        if (open && mobileLayout.matches) closeButton.focus();
+        if (!open && mobileLayout.matches) menuButton.focus();
+      }
+
+      menuButton.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
+      closeButton.addEventListener('click', () => setMenu(false));
+      backdrop.addEventListener('click', () => setMenu(false));
+
+      groupButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const item = button.closest('.nav-item');
+          const open = !item.classList.contains('is-expanded');
+          closeGroups(item);
+          item.classList.toggle('is-expanded', open);
+          button.setAttribute('aria-expanded', String(open));
+        });
+      });
+
+      nav.querySelectorAll('.mega-links a, .nav-direct').forEach((link) => {
+        link.addEventListener('click', () => setMenu(false));
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          closeGroups();
+          setMenu(false);
+        }
+      });
+
+      mobileLayout.addEventListener('change', () => {
+        if (!mobileLayout.matches) {
+          nav.classList.remove('is-open');
+          backdrop.classList.remove('is-visible');
+          document.body.classList.remove('menu-open');
+          menuButton.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      const previewMode = new URLSearchParams(location.search).get('preview');
+      if ((previewMode === 'mobile-menu' || previewMode === 'mobile-menu-thickness') && mobileLayout.matches) {
+        nav.style.transition = 'none';
+        backdrop.style.transition = 'none';
+        setMenu(true);
+        const requestedGroup = (new URLSearchParams(location.search).get('group') || (previewMode === 'mobile-menu-thickness' ? 'thickness' : '')).toLowerCase();
+        const previewGroup = groupButtons.find((button) => button.textContent.trim().toLowerCase() === requestedGroup) || groupButtons[0];
+        previewGroup.closest('.nav-item').classList.add('is-expanded');
+        previewGroup.setAttribute('aria-expanded', 'true');
+        closeButton.blur();
+      }
+    })();
+  </script>
+</body>
+</html>
+

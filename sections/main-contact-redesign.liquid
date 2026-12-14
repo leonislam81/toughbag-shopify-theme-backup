@@ -1,0 +1,171 @@
+{{ 'toughbag-contact.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign form_id = 'TBContactForm-' | append: section.id
+  assign phone_href = section.settings.phone_number | remove: ' ' | remove: '-' | remove: '(' | remove: ')'
+-%}
+
+<section class="tb-contact-section" aria-labelledby="tb-contact-heading-{{ section.id }}">
+  <div class="tb-contact__container">
+    <div class="tb-contact__layout">
+      <div class="tb-contact__info">
+        <div class="tb-contact__intro">
+          <p class="tb-contact__eyebrow">{{ section.settings.contact_eyebrow | escape }}</p>
+          <h1 id="tb-contact-heading-{{ section.id }}">{{ section.settings.contact_heading | escape }}</h1>
+          <p class="tb-contact__lead">{{ section.settings.contact_text | escape }}</p>
+          {%- if page.content != blank -%}
+            <div class="tb-contact__page-copy rte">{{ page.content }}</div>
+          {%- endif -%}
+        </div>
+
+        <div class="tb-contact__details">
+          <a class="tb-contact__detail tb-contact__detail--link" href="mailto:{{ section.settings.email_address | escape }}">
+            <span class="tb-contact__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+            </span>
+            <span>
+              <small>{{ section.settings.email_heading | escape }}</small>
+              <strong>{{ section.settings.email_address | escape }}</strong>
+            </span>
+          </a>
+          <a class="tb-contact__detail tb-contact__detail--link" href="tel:{{ phone_href | escape }}">
+            <span class="tb-contact__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M5 3h4l2 5-2.5 1.5a15 15 0 0 0 6 6L16 13l5 2v4c0 1.1-.9 2-2 2C10.2 20.5 3.5 13.8 3 5c0-1.1.9-2 2-2Z"/></svg>
+            </span>
+            <span>
+              <small>{{ section.settings.phone_heading | escape }}</small>
+              <strong>{{ section.settings.phone_number | escape }}</strong>
+            </span>
+          </a>
+          <div class="tb-contact__detail">
+            <span class="tb-contact__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+            <span>
+              <small>{{ section.settings.hours_heading | escape }}</small>
+              <strong>{{ section.settings.hours_text | escape }}</strong>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tb-contact__form-panel">
+        <p class="tb-contact__eyebrow tb-contact__eyebrow--form">{{ section.settings.form_eyebrow | escape }}</p>
+        <h2>{{ section.settings.form_heading | escape }}</h2>
+        <p class="tb-contact__form-intro">{{ section.settings.form_text | escape }}</p>
+
+        {%- form 'contact', id: form_id, class: 'tb-contact__form' -%}
+          {%- if form.posted_successfully? -%}
+            <div class="tb-contact__form-message tb-contact__form-message--success" role="status" tabindex="-1" autofocus>
+              {% render 'icon-success', size: 'small' %}
+              {{ 'templates.contact.form.post_success' | t }}
+            </div>
+          {%- elsif form.errors -%}
+            <div class="tb-contact__form-message tb-contact__form-message--error" role="alert" tabindex="-1" autofocus>
+              {% render 'icon-error', size: 'small' %}
+              {{ 'templates.contact.form.error_heading' | t }}
+              {{ form.errors | default_errors }}
+            </div>
+          {%- endif -%}
+
+          <div class="tb-contact__fields">
+            <div class="tb-contact__field">
+              <label for="{{ form_id }}-name">{{ 'templates.contact.form.name' | t | escape }}</label>
+              <input
+                id="{{ form_id }}-name"
+                type="text"
+                name="contact[{{ 'templates.contact.form.name' | t | escape }}]"
+                autocomplete="name"
+                value="{% if form.name %}{{ form.name | escape }}{% elsif customer %}{{ customer.name | escape }}{% endif %}"
+                placeholder="{{ 'templates.contact.form.name' | t | escape }}"
+              >
+            </div>
+            <div class="tb-contact__field">
+              <label for="{{ form_id }}-email">{{ 'templates.contact.form.email' | t | escape }} <span aria-hidden="true">*</span></label>
+              <input
+                id="{{ form_id }}-email"
+                type="email"
+                name="contact[email]"
+                autocomplete="email"
+                autocapitalize="off"
+                spellcheck="false"
+                value="{% if form.email %}{{ form.email | escape }}{% elsif customer %}{{ customer.email | escape }}{% endif %}"
+                placeholder="{{ 'templates.contact.form.email' | t | escape }}"
+                required
+                {% if form.errors contains 'email' %}aria-invalid="true" aria-describedby="{{ form_id }}-email-error"{% endif %}
+              >
+              {%- if form.errors contains 'email' -%}
+                <span class="tb-contact__field-error" id="{{ form_id }}-email-error">
+                  {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}
+                </span>
+              {%- endif -%}
+            </div>
+            <div class="tb-contact__field">
+              <label for="{{ form_id }}-phone">{{ 'templates.contact.form.phone' | t | escape }} <span aria-hidden="true">*</span></label>
+              <input
+                id="{{ form_id }}-phone"
+                type="tel"
+                name="contact[{{ 'templates.contact.form.phone' | t | escape }}]"
+                autocomplete="tel"
+                pattern="[0-9\-]*"
+                value="{% if form.phone %}{{ form.phone | escape }}{% elsif customer %}{{ customer.phone | escape }}{% endif %}"
+                placeholder="{{ 'templates.contact.form.phone' | t | escape }}"
+                required
+              >
+            </div>
+            <div class="tb-contact__field">
+              <label for="{{ form_id }}-order">Order Number</label>
+              <input
+                id="{{ form_id }}-order"
+                type="text"
+                name="contact[Order Number]"
+                value="{{ form['Order Number'] | escape }}"
+                placeholder="Order Number"
+              >
+            </div>
+            <div class="tb-contact__field tb-contact__field--wide">
+              <label for="{{ form_id }}-body">{{ 'templates.contact.form.comment' | t | escape }}</label>
+              <textarea
+                id="{{ form_id }}-body"
+                name="contact[{{ 'templates.contact.form.comment' | t | escape }}]"
+                rows="5"
+                placeholder="{{ 'templates.contact.form.comment' | t | escape }}"
+              >{{ form.body | escape }}</textarea>
+            </div>
+          </div>
+
+          <button class="tb-contact__submit" type="submit">
+            {{ section.settings.submit_label | escape }}
+            <span aria-hidden="true">→</span>
+          </button>
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ToughBag contact page",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "contact_eyebrow", "label": "Contact eyebrow", "default": "Contact ToughBag" },
+    { "type": "text", "id": "contact_heading", "label": "Contact heading", "default": "We’re here to help." },
+    { "type": "textarea", "id": "contact_text", "label": "Contact intro", "default": "Questions about sizing, thickness or a bulk order? Get in touch and we’ll help you find the right bag." },
+    { "type": "text", "id": "email_heading", "label": "Email label", "default": "Email Us" },
+    { "type": "text", "id": "email_address", "label": "Contact email", "default": "cs@toughbag.com" },
+    { "type": "text", "id": "phone_heading", "label": "Phone label", "default": "Call our team" },
+    { "type": "text", "id": "phone_number", "label": "Phone number", "default": "+1 718-887-9899" },
+    { "type": "text", "id": "hours_heading", "label": "Hours label", "default": "Working hours" },
+    { "type": "text", "id": "hours_text", "label": "Working hours", "default": "Mon – Fri, 9:30 AM – 5:00 PM" },
+    { "type": "text", "id": "form_eyebrow", "label": "Form eyebrow", "default": "Send a message" },
+    { "type": "text", "id": "form_heading", "label": "Form heading", "default": "How can we help?" },
+    { "type": "textarea", "id": "form_text", "label": "Form intro", "default": "Share a few details and include your order number if your question is about an existing order." },
+    { "type": "text", "id": "submit_label", "label": "Submit button label", "default": "Send message" }
+  ],
+  "presets": [
+    { "name": "ToughBag contact page" }
+  ]
+}
+{% endschema %}

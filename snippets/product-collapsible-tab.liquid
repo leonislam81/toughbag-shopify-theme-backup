@@ -1,0 +1,126 @@
+{%- liquid
+  assign heading_size = block.settings.heading_size | default: 'h4'
+-%}
+<details
+  id="Details-{{ block.id }}-{{ section_id }}"
+  class="accordion-details"
+  is="accordion-group"
+  {% if block.settings.default_open %}
+    open
+    aria-expanded="true"
+  {% else %}
+    aria-expanded="false"
+  {% endif %}
+>
+  <summary class="accordion-details__summary flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      {% render 'icons', icon: block.settings.icon %}
+      <h2 class="{{ heading_size }} inline-richtext">
+        {{ block.settings.heading | default: block.settings.page.title | escape }}
+      </h2>
+    </div>
+    {%- render 'icon-plus-toggle' -%}
+  </summary>
+  <div class="accordion-details__content rte text-subtext">
+    {%- liquid
+      assign spec_variant = product.selected_or_first_available_variant
+      assign tb_es = false
+      if request.locale.iso_code == 'es'
+        assign tb_es = true
+      endif
+      # Tab type from its heading, in English or Spanish (headings can be translated)
+      assign tb_hd = block.settings.heading | downcase
+      assign tb_details = false
+      assign tb_specs = false
+      if tb_hd contains 'product details' or tb_hd contains 'detalles'
+        assign tb_details = true
+      elsif tb_hd contains 'specification' or tb_hd contains 'especificaciones'
+        assign tb_specs = true
+      endif
+    -%}
+    {%- if tb_specs -%}
+      {%- liquid
+        assign spec_cap = ''
+        assign spec_dims = ''
+        assign spec_color = ''
+        assign spec_pallet = ''
+        assign title_parts = product.title | split: ' - '
+        assign title_words = title_parts[0] | split: ' '
+        assign previous_word = ''
+        for word in title_words
+          assign word_lower = word | downcase
+          if word_lower contains 'gal'
+            assign spec_cap = previous_word
+            break
+          endif
+          assign previous_word = word
+        endfor
+        for opt in product.options_with_values
+          assign option_name = opt.name | downcase
+          if option_name contains 'size' or option_name contains 'dimension' or option_name contains 'tamaño'
+            assign option_value = spec_variant.options[forloop.index0] | default: opt.values.first
+            if option_value contains 'x' or option_value contains '×'
+              assign spec_dims = option_value | remove: ' inches' | remove: ' inch' | remove: ' pulgadas' | remove: ' pulg.'
+            elsif option_value contains 'gal' and spec_cap == blank
+              assign spec_cap = option_value | remove: ' Gallon' | remove: ' gallon' | remove: ' Gal' | remove: ' gal'
+            endif
+          elsif option_name contains 'capacity' or option_name contains 'capacidad'
+            assign spec_cap = spec_variant.options[forloop.index0] | default: opt.values.first
+            assign spec_cap = spec_cap | remove: ' Gallon' | remove: ' gallon' | remove: ' Gal' | remove: ' gal'
+          elsif option_name contains 'color' or option_name contains 'colour'
+            assign spec_color = spec_variant.options[forloop.index0] | default: opt.values.first
+          elsif option_name contains 'case quantity' or option_name contains 'cantidad por caja'
+            for val in opt.values
+              if val contains 'Pallet' or val contains 'Palé'
+                assign spec_pallet = val | split: '(' | last | split: ' ' | first
+              endif
+            endfor
+          endif
+        endfor
+        unless product.metafields.shopify['color-pattern'].value == blank
+          assign spec_color = ''
+          for color_value in product.metafields.shopify['color-pattern'].value
+            unless spec_color == ''
+              assign spec_color = spec_color | append: ', '
+            endunless
+            assign spec_color = spec_color | append: color_value.label.value
+          endfor
+        endunless
+        assign spec_count = product.metafields.custom.count.value
+        if spec_count.size > 0
+          assign spec_count = spec_count.first | round
+        endif
+        if spec_count == blank and title_parts.size > 2
+          assign spec_count = title_parts[2] | split: '/' | first | strip
+        endif
+        assign spec_thickness = product.metafields.custom.thickness.value
+        if spec_thickness == blank and title_parts.size > 1
+          assign spec_thickness = title_parts[1] | strip
+        endif
+        assign dens_src = product.title | append: ' ' | append: product.metafields.global.description_tag.value | downcase
+        assign spec_density = ''
+        if dens_src contains 'high density' or dens_src contains 'high-density'
+          assign spec_density = 'High Density'
+        elsif dens_src contains 'low density' or dens_src contains 'low-density'
+          assign spec_density = 'Low Density'
+        endif
+      -%}
+      <table class="tb-product-spec-table"><tbody>
+        {%- if spec_variant.sku != blank -%}<tr><th>SKU</th><td>{{ spec_variant.sku | escape }}</td></tr>{%- endif -%}
+        {%- if spec_cap != blank -%}<tr><th>{% if tb_es %}Capacidad{% else %}Capacity{% endif %}</th><td>{{ spec_cap | escape }} {% if tb_es %}galones{% else %}gallon{% endif %}</td></tr>{%- endif -%}
+        {%- if spec_dims != blank -%}<tr><th>{% if tb_es %}Tamaño{% else %}Size{% endif %}</th><td>{{ spec_dims | escape }}</td></tr>{%- endif -%}
+        {%- if spec_thickness != blank -%}<tr><th>{% if tb_es %}Espesor{% else %}Thickness{% endif %}</th><td>{{ spec_thickness | escape }}</td></tr>{%- endif -%}
+        {%- if spec_count != blank -%}<tr><th>{% if tb_es %}Cantidad{% else %}Count{% endif %}</th><td>{{ spec_count | escape }} {% if tb_es %}bolsas por caja{% else %}bags / case{% endif %}</td></tr>{%- endif -%}
+        {%- if spec_color != blank -%}<tr><th>{% if tb_es %}Color{% else %}Color{% endif %}</th><td>{{ spec_color | escape }}</td></tr>{%- endif -%}
+        {%- if spec_density != blank -%}<tr><th>{% if tb_es %}Densidad{% else %}Density{% endif %}</th><td>{{ spec_density }}</td></tr>{%- endif -%}
+        {%- if spec_variant.weight > 0 -%}<tr><th>{% if tb_es %}Peso{% else %}Weight{% endif %}</th><td>{{ spec_variant.weight | weight_with_unit: spec_variant.weight_unit }}</td></tr>{%- endif -%}
+        {%- if spec_pallet != blank -%}<tr><th>{% if tb_es %}Cajas por palé{% else %}Cases per pallet{% endif %}</th><td>{{ spec_pallet | escape }}</td></tr>{%- endif -%}
+      </tbody></table>
+    {%- elsif tb_details -%}
+      {%- if product.description != blank -%}{{ product.description }}{%- else -%}{{ block.settings.content }}{%- endif -%}
+    {%- else -%}
+      {{ block.settings.content }}
+    {%- endif -%}
+    {{ block.settings.page.content }}
+  </div>
+</details>

@@ -1,0 +1,342 @@
+<div class="tbh tbh-bottom">
+  <section class="section why-section" id="why">
+    <div class="wrap why-grid">
+      <div class="why-image"><img src="https://toughbag.com/cdn/shop/files/BUSINESS.png?v=1786463061&amp;width=1100" alt="{{ section.settings.why_image_alt | escape }}" width="1100" height="800" loading="lazy"></div>
+      <div class="why-copy"><div class="eyebrow">{{ section.settings.why_eyebrow | escape }}</div><h2>{{ section.settings.why_heading | escape }}</h2><p>{{ section.settings.why_copy | escape }}</p><ul class="proof-list"><li><span class="check">✓</span><span>{{ section.settings.proof_dimensions | escape }}</span></li><li><span class="check">✓</span><span>{{ section.settings.proof_cases | escape }}</span></li><li><span class="check">✓</span><span>{{ section.settings.proof_pricing | escape }}</span></li><li><span class="check">✓</span><span>{{ section.settings.proof_usa | escape }}</span></li></ul><a class="button button-primary" href="/collections/business">{{ section.settings.cta_business | escape }} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </section>
+
+  <section class="section reviews-section" id="reviews">
+    <div class="wrap">
+      <div class="section-heading"><div><div class="eyebrow">{{ section.settings.reviews_eyebrow | escape }}</div><h2>{{ section.settings.reviews_heading | escape }}</h2></div><a class="text-link" href="tel:7188879899">{{ section.settings.talk_team | escape }} <span aria-hidden="true">→</span></a></div>
+      <div class="review-carousel" data-review-carousel data-interval="4600" role="region" aria-roledescription="carousel" aria-label="Customer reviews">
+        <div class="review-toolbar">
+          <span class="review-position" data-review-position aria-live="off"></span>
+          <div class="review-controls">
+            <button class="review-arrow" type="button" data-review-prev aria-label="Previous reviews" aria-controls="tb-review-track-{{ section.id }}"><span aria-hidden="true">←</span></button>
+            <button class="review-arrow" type="button" data-review-next aria-label="Next reviews" aria-controls="tb-review-track-{{ section.id }}"><span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+        <div class="review-track" id="tb-review-track-{{ section.id }}" data-review-track tabindex="0" aria-label="Customer reviews">
+          {% for review_index in (1..6) %}
+            {% assign quote_key = 'review_quote_' | append: review_index %}
+            {% assign author_key = 'review_author_' | append: review_index %}
+            {% assign review_quote = section.settings[quote_key] %}
+            {% assign review_author = section.settings[author_key] %}
+            {% if review_quote != blank and review_author != blank %}
+              {% assign author_parts = review_author | split: ' ' %}
+              {% assign author_initials = '' %}
+              {% for author_part in author_parts limit: 2 %}
+                {% assign first_letter = author_part | slice: 0, 1 %}
+                {% assign author_initials = author_initials | append: first_letter %}
+              {% endfor %}
+              <article class="review-card" data-review-card>
+                <div class="stars" aria-label="Five star review">★★★★★</div>
+                <blockquote>{{ review_quote | escape }}</blockquote>
+                <div class="review-author">
+                  <span class="author-avatar" aria-hidden="true">{{ author_initials | upcase }}</span>
+                  <span class="review-author-name">{{ review_author | escape }}</span>
+                  <span class="review-status-badge review-status-badge--verified">{{ 'sections.toughbag.verified_buyer' | t }}</span>
+                </div>
+              </article>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="mobile-dock"><a class="button button-secondary" href="#capacity">Shop by size</a><a class="button button-primary" href="#finder">Bulk savings</a></div>
+</div>
+
+<script>
+(function () {
+  document.querySelectorAll('[data-review-carousel]').forEach(function (carousel) {
+    if (carousel.dataset.initialized === 'true') return;
+    var track = carousel.querySelector('[data-review-track]');
+    if (!track) return;
+    var cards = Array.prototype.slice.call(track.querySelectorAll('[data-review-card]'));
+    var position = carousel.querySelector('[data-review-position]');
+    var prev = carousel.querySelector('[data-review-prev]');
+    var next = carousel.querySelector('[data-review-next]');
+    if (!cards.length || !prev || !next) return;
+    carousel.dataset.initialized = 'true';
+
+    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var rotationEnabled = !reducedMotion;
+    var focused = false;
+    var timer = null;
+    var settleTimer = null;
+    var resizeTimer = null;
+    var cloneCount = 0;
+    var interval = Number(carousel.dataset.interval) || 4600;
+
+    function visibleCount() {
+      if (window.matchMedia('(max-width: 760px)').matches) return 1;
+      if (window.matchMedia('(max-width: 1100px)').matches) return 2;
+      return 3;
+    }
+    function stepSize() {
+      var gap = parseFloat(window.getComputedStyle(track).columnGap) || 0;
+      return cards[0].getBoundingClientRect().width + gap;
+    }
+    function modulo(value, divisor) { return ((value % divisor) + divisor) % divisor; }
+    function currentIndex() {
+      var step = stepSize();
+      return step ? Math.round(track.scrollLeft / step) - cloneCount : 0;
+    }
+    function jumpTo(index) {
+      var previousBehavior = track.style.scrollBehavior;
+      track.style.scrollBehavior = 'auto';
+      track.scrollLeft = (index + cloneCount) * stepSize();
+      track.style.scrollBehavior = previousBehavior;
+    }
+    function buildLoop(index) {
+      Array.prototype.slice.call(track.querySelectorAll('[data-review-clone]')).forEach(function (clone) {
+        clone.remove();
+      });
+      cloneCount = Math.min(visibleCount(), cards.length);
+
+      var before = document.createDocumentFragment();
+      cards.slice(cards.length - cloneCount).forEach(function (card) {
+        var clone = card.cloneNode(true);
+        clone.setAttribute('data-review-clone', 'true');
+        clone.setAttribute('aria-hidden', 'true');
+        before.appendChild(clone);
+      });
+      track.insertBefore(before, track.firstChild);
+
+      var after = document.createDocumentFragment();
+      cards.slice(0, cloneCount).forEach(function (card) {
+        var clone = card.cloneNode(true);
+        clone.setAttribute('data-review-clone', 'true');
+        clone.setAttribute('aria-hidden', 'true');
+        after.appendChild(clone);
+      });
+      track.appendChild(after);
+      jumpTo(index);
+    }
+    function slideTo(index, behavior) {
+      index = Math.max(-cloneCount, Math.min(cards.length, index));
+      track.scrollTo({ left: (index + cloneCount) * stepSize(), behavior: reducedMotion ? 'auto' : (behavior || 'smooth') });
+    }
+    function normalizeLoop() {
+      var index = currentIndex();
+      if (index >= cards.length) jumpTo(index - cards.length);
+      else if (index < 0) jumpTo(index + cards.length);
+      update();
+    }
+    function update() {
+      var start = modulo(currentIndex(), cards.length);
+      var end = modulo(start + visibleCount() - 1, cards.length) + 1;
+      if (position) position.textContent = (start + 1) + '–' + end + ' of ' + cards.length;
+      carousel.classList.toggle('is-static', cards.length <= visibleCount());
+    }
+    function stopTimer() {
+      window.clearTimeout(timer);
+      timer = null;
+    }
+    function schedule() {
+      stopTimer();
+      if (!rotationEnabled || focused || document.hidden || cards.length <= visibleCount()) return;
+      timer = window.setTimeout(advance, interval);
+    }
+    function advance() {
+      slideTo(currentIndex() + 1, 'smooth');
+      schedule();
+    }
+
+    prev.addEventListener('click', function () { slideTo(currentIndex() - 1, 'smooth'); });
+    next.addEventListener('click', function () { slideTo(currentIndex() + 1, 'smooth'); });
+    track.addEventListener('scroll', function () {
+      update();
+      window.clearTimeout(settleTimer);
+      settleTimer = window.setTimeout(normalizeLoop, 140);
+    }, { passive: true });
+    track.addEventListener('pointerdown', stopTimer, { passive: true });
+    track.addEventListener('pointerup', schedule, { passive: true });
+    track.addEventListener('pointercancel', schedule, { passive: true });
+    carousel.addEventListener('focusin', function () { focused = true; stopTimer(); });
+    carousel.addEventListener('focusout', function () {
+      window.setTimeout(function () {
+        focused = carousel.contains(document.activeElement);
+        schedule();
+      }, 0);
+    });
+    document.addEventListener('visibilitychange', schedule);
+    window.addEventListener('resize', function () {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(function () {
+        var index = modulo(currentIndex(), cards.length);
+        stopTimer();
+        window.clearTimeout(settleTimer);
+        buildLoop(index);
+        update();
+        schedule();
+      }, 120);
+    });
+
+    buildLoop(0);
+    carousel.classList.add('is-ready');
+    schedule();
+    update();
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "ToughBag home bottom",
+  "settings": [
+    {
+      "type": "text",
+      "id": "why_image_alt",
+      "label": "Why Image Alt",
+      "default": "ToughBag business and manufacturing story"
+    },
+    {
+      "type": "text",
+      "id": "why_eyebrow",
+      "label": "Why Eyebrow",
+      "default": "Why ToughBag?"
+    },
+    {
+      "type": "text",
+      "id": "why_heading",
+      "label": "Why Heading",
+      "default": "Extruded in America. Rated honestly. Sold by the case."
+    },
+    {
+      "type": "textarea",
+      "id": "why_copy",
+      "label": "Why Copy",
+      "default": "We publish the flat dimensions and the true thickness on every product, so you can compare bags with more confidence and choose the right one for the job."
+    },
+    {
+      "type": "text",
+      "id": "proof_dimensions",
+      "label": "Proof Dimensions",
+      "default": "Clear dimensions and thickness"
+    },
+    {
+      "type": "text",
+      "id": "proof_cases",
+      "label": "Proof Cases",
+      "default": "Case quantities shown upfront"
+    },
+    {
+      "type": "text",
+      "id": "proof_pricing",
+      "label": "Proof Pricing",
+      "default": "Volume tiers easy to compare"
+    },
+    {
+      "type": "text",
+      "id": "proof_usa",
+      "label": "Proof Usa",
+      "default": "Made in America"
+    },
+    {
+      "type": "text",
+      "id": "cta_business",
+      "label": "Cta Business",
+      "default": "Shop for business"
+    },
+    {
+      "type": "text",
+      "id": "reviews_eyebrow",
+      "label": "Reviews Eyebrow",
+      "default": "What customers say"
+    },
+    {
+      "type": "text",
+      "id": "reviews_heading",
+      "label": "Reviews Heading",
+      "default": "Made For The Work. Chosen By Customers."
+    },
+    {
+      "type": "text",
+      "id": "talk_team",
+      "label": "Talk Team",
+      "default": "Talk with our team"
+    },
+    {
+      "type": "textarea",
+      "id": "review_quote_1",
+      "label": "Review Quote 1",
+      "default": "“Really surprised at the size and durability of these bags, considering how many you get for the price. 100% will buy again! Delivery is very convenient.”"
+    },
+    {
+      "type": "text",
+      "id": "review_author_1",
+      "label": "Review Author 1",
+      "default": "Paul Stevenson"
+    },
+    {
+      "type": "textarea",
+      "id": "review_quote_2",
+      "label": "Review Quote 2",
+      "default": "“At this price and quality, they’re a great value and a must-have for anyone needing strong, dependable trash bags.”"
+    },
+    {
+      "type": "text",
+      "id": "review_author_2",
+      "label": "Review Author 2",
+      "default": "Angel Smurf"
+    },
+    {
+      "type": "textarea",
+      "id": "review_quote_3",
+      "label": "Review Quote 3",
+      "default": "“I've bought many boxes of these. They are very durable, work well with all the trash at the farm & outside the home.”"
+    },
+    {
+      "type": "text",
+      "id": "review_author_3",
+      "label": "Review Author 3",
+      "default": "Cindie Ammons"
+    },
+    {
+      "type": "textarea",
+      "id": "review_quote_4",
+      "label": "Review Quote 4",
+      "default": "“Great quality trash bags! They're strong, durable, and hold up really well even with heavy loads. Definitely worth the price.”"
+    },
+    {
+      "type": "text",
+      "id": "review_author_4",
+      "label": "Review Author 4",
+      "default": "Michael Anderson"
+    },
+    {
+      "type": "textarea",
+      "id": "review_quote_5",
+      "label": "Review Quote 5",
+      "default": "“I've tried several brands, but these bags are really impressive. Good thickness, no leaks, and the price is reasonable. Very satisfied!”"
+    },
+    {
+      "type": "text",
+      "id": "review_author_5",
+      "label": "Review Author 5",
+      "default": "Jessica Miller"
+    },
+    {
+      "type": "textarea",
+      "id": "review_quote_6",
+      "label": "Review Quote 6",
+      "default": "“Perfect for everyday use. The bags are sturdy, easy to handle, and work great for both home and outdoor cleanup. Will definitely order again!”"
+    },
+    {
+      "type": "text",
+      "id": "review_author_6",
+      "label": "Review Author 6",
+      "default": "Robert Wilson"
+    }
+  ],
+  "presets": [
+    {
+      "name": "ToughBag home bottom"
+    }
+  ]
+}
+{% endschema %}

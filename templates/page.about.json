@@ -1,0 +1,33 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-about-us",
+      "settings": {},
+      "blocks": {
+        "value_answers": { "type": "value", "settings": { "icon": "message", "heading": "Straight Answers", "text": "Not sure which bag fits your can or your job? We’ll help you pick the right size and thickness—and tell you if we don’t carry what you need." } },
+        "value_usa": { "type": "value", "settings": { "icon": "shield", "heading": "Made in the USA", "text": "Every ToughBag is made in America, from 13-gallon kitchen liners to 95-gallon toter bags and 3.0 mil contractor bags." } },
+        "value_strength": { "type": "value", "settings": { "icon": "bag", "heading": "Strength You Can Count On", "text": "Our bags are built to resist rips, tears, and leaks—whether they’re full of kitchen waste, yard debris, or renovation rubble." } },
+        "value_bulk": { "type": "value", "settings": { "icon": "bulk", "heading": "Better Prices in Bulk", "text": "Buy by the case or pallet. The more you buy, the less each bag costs, with free shipping on qualifying orders." } },
+        "value_delivery": { "type": "value", "settings": { "icon": "clock", "heading": "Fast Delivery", "text": "We work to get orders moving quickly, so the bags you count on arrive when you need them." } },
+        "value_satisfaction": { "type": "value", "settings": { "icon": "heart", "heading": "Your Satisfaction Comes First", "text": "If something isn’t right, tell us. We’ll listen and work with you to make it right." } },
+        "logo_aa": { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0000_Layer-56-copy.png?v=1791557853&width=320", "company_name": "American Airlines" } },
+        "logo_spacex": { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0001_Layer-55.png?v=1791557853&width=320", "company_name": "SpaceX" } },
+        "logo_chevron": { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0011_Layer-44.png?v=1791557853&width=320", "company_name": "Chevron" } },
+        "logo_harley": { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0004_Layer-48.png?v=1791557853&width=320", "company_name": "Harley-Davidson" } },
+        "logo_whole_foods": { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0007_Whole_Foods_Market_201x_logo_svg.png?v=1791557853&width=320", "company_name": "Whole Foods Market" } },
+        "logo_ups": { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0002_Layer-54.png?v=1791557853&width=320", "company_name": "UPS" } },
+        "logo_harvard": { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0005_Layer-57.png?v=1791557853&width=320", "company_name": "Harvard University" } },
+        "logo_nyt": { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0006_Layer-56.png?v=1791557853&width=320", "company_name": "The New York Times" } },
+        "logo_air_force": { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0008_Layer-47.png?v=1791557853&width=320", "company_name": "U.S. Air Force" } },
+        "logo_planet_fitness": { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0010_Layer-45.png?v=1791557853&width=320", "company_name": "Planet Fitness" } },
+        "logo_gp": { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0003_Layer-58.png?v=1791557853&width=320", "company_name": "Georgia-Pacific" } },
+        "logo_rac": { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0009_Layer-46.png?v=1791557853&width=320", "company_name": "RAC" } }
+      },
+      "block_order": [
+        "value_answers", "value_usa", "value_strength", "value_bulk", "value_delivery", "value_satisfaction",
+        "logo_aa", "logo_spacex", "logo_chevron", "logo_harley", "logo_whole_foods", "logo_ups", "logo_harvard", "logo_nyt", "logo_air_force", "logo_planet_fitness", "logo_gp", "logo_rac"
+      ]
+    }
+  },
+  "order": ["main"]
+}

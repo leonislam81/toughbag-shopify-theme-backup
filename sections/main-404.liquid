@@ -1,0 +1,81 @@
+{{ 'toughbag-404.css' | asset_url | stylesheet_tag }}
+
+<section class="tb404" aria-labelledby="tb404-title-{{ section.id }}">
+  <div class="tb404__container">
+    <nav class="tb404__breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">Home</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">Page not found</span>
+    </nav>
+
+    <div class="tb404__hero">
+      <div class="tb404__copy">
+        <p class="tb404__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        <h1 id="tb404-title-{{ section.id }}">{{ section.settings.heading | escape }}</h1>
+        <p class="tb404__intro">{{ section.settings.description | escape }}</p>
+
+        <form class="tb404__search" action="{{ routes.search_url }}" method="get" role="search">
+          <label class="visually-hidden" for="tb404-search-{{ section.id }}">Search products</label>
+          <input
+            id="tb404-search-{{ section.id }}"
+            type="search"
+            name="q"
+            placeholder="{{ section.settings.search_placeholder | escape }}"
+            autocomplete="off"
+          >
+          <button type="submit">
+            <span>{{ section.settings.search_button | escape }}</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <div class="tb404__actions">
+          <a class="tb404__primary" href="{{ routes.all_products_collection_url }}">
+            <span>{{ section.settings.catalog_label | escape }}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a class="tb404__secondary" href="{{ routes.root_url }}">{{ section.settings.home_label | escape }}</a>
+        </div>
+      </div>
+
+      <aside class="tb404__side" aria-labelledby="tb404-side-title-{{ section.id }}">
+        <div class="tb404__side-top">
+          <span class="tb404__side-label">{{ section.settings.panel_label | escape }}</span>
+          <div class="tb404__code" aria-hidden="true">404</div>
+          <h2 id="tb404-side-title-{{ section.id }}">{{ section.settings.panel_heading | escape }}</h2>
+          <p>{{ section.settings.panel_text | escape }}</p>
+        </div>
+        <div class="tb404__links">
+          <a href="{{ routes.all_products_collection_url }}">
+            <span>{{ section.settings.catalog_link_label | escape }}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="{{ routes.root_url }}pages/contact">
+            <span>{{ section.settings.contact_link_label | escape }}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ToughBag 404 page",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "ToughBag · Page not found" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "That page couldn’t be found." },
+    { "type": "textarea", "id": "description", "label": "Description", "default": "The link may be outdated, or the page may have moved. Search for a product or head back to our full bag catalog." },
+    { "type": "text", "id": "search_placeholder", "label": "Search placeholder", "default": "Search bags or sizes" },
+    { "type": "text", "id": "search_button", "label": "Search button label", "default": "Search" },
+    { "type": "text", "id": "catalog_label", "label": "Catalog button label", "default": "Browse all bags" },
+    { "type": "text", "id": "home_label", "label": "Home link label", "default": "Return to home" },
+    { "type": "text", "id": "panel_label", "label": "Panel eyebrow", "default": "Error 404" },
+    { "type": "text", "id": "panel_heading", "label": "Panel heading", "default": "Let’s get you back on track." },
+    { "type": "textarea", "id": "panel_text", "label": "Panel description", "default": "Find the bags, product details, and help you came here for." },
+    { "type": "text", "id": "catalog_link_label", "label": "Catalog link label", "default": "Explore all ToughBag products" },
+    { "type": "text", "id": "contact_link_label", "label": "Contact link label", "default": "Need a hand? Contact our team" }
+  ]
+}
+{% endschema %}

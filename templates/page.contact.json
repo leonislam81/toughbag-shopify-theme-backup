@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "breadcrumbs_xYaBHj": {
+      "type": "breadcrumbs",
+      "settings": {
+        "container": "fixed",
+        "text_alignment": "start",
+        "padding_top": 16,
+        "padding_bottom": 20
+      }
+    },
+    "tb_contact_main": {
+      "type": "main-contact-redesign",
+      "settings": {}
+    }
+  },
+  "order": [
+    "breadcrumbs_xYaBHj",
+    "tb_contact_main"
+  ]
+}

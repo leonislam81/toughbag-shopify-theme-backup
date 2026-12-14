@@ -1,0 +1,30 @@
+{%- comment -%} Breadcrumb bar: home icon / Home / current page (Plastic Place style). {%- endcomment -%}
+<nav class="tbbc page-width" id="tbbc-{{ section.id }}" aria-label="Breadcrumb">
+  <a class="tbbc__home" href="{{ routes.root_url }}" aria-label="{{ 'general.breadcrumbs.home' | t }}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 11.2h2.8V21h5v-6h3.4v6h5v-9.8h2.8z" fill="currentColor"/></svg></a>
+  <span class="tbbc__sep">/</span>
+  <a class="tbbc__link" href="{{ routes.root_url }}">{{ 'general.breadcrumbs.home' | t }}</a>
+  {%- if template.name == 'product' -%}
+    <span class="tbbc__sep">/</span>
+    <span class="tbbc__here" aria-current="page">{{ product.title | split: ' - ' | slice: 0, 3 | join: ' - ' }}</span>
+  {%- elsif template.name == 'collection' -%}
+    <span class="tbbc__sep">/</span>
+    <span class="tbbc__here" aria-current="page">{{ collection.title }}</span>
+  {%- endif -%}
+</nav>
+<style>
+  #tbbc-{{ section.id }} { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding-top: 22px; padding-bottom: 18px; font-size: 16px; color: #111; }
+  #tbbc-{{ section.id }} .tbbc__home { display: inline-flex; color: #111; }
+  #tbbc-{{ section.id }} .tbbc__sep { color: #6b7280; }
+  #tbbc-{{ section.id }} .tbbc__link { color: {{ section.settings.accent }}; text-decoration: none; }
+  #tbbc-{{ section.id }} .tbbc__link:hover { text-decoration: underline; }
+  #tbbc-{{ section.id }} .tbbc__here { color: #111; }
+</style>
+{% schema %}
+{
+  "name": "ToughBag breadcrumbs",
+  "settings": [
+    { "type": "color", "id": "accent", "label": "Link color", "default": "#F2672A" }
+  ],
+  "presets": [{ "name": "ToughBag breadcrumbs" }]
+}
+{% endschema %}

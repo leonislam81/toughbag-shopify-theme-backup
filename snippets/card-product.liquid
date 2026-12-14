@@ -1,0 +1,582 @@
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+
+  assign show_color_swatches = settings.pcard_enable_color_swatches
+
+  if show_vendor == null
+    assign show_vendor = settings.pcard_show_vendor
+  endif
+
+  if show_type == null
+    assign show_type = settings.pcard_show_type
+  endif
+
+  if show_price == null
+    assign show_price = settings.pcard_show_price
+  endif
+
+  if show_product_option == null
+    assign show_product_option = settings.pcard_show_color_swatch
+  endif
+
+  assign first_media_type = product.featured_media.media_type
+  assign featured_media = product.featured_media
+
+  if first_media_type == 'model' or first_media_type == 'video'
+    assign featured_media = product.featured_media.preview_image
+  endif
+
+  if image_ratio == blank
+    assign image_ratio = settings.pcard_image_ratio | default: '1'
+  endif
+  if image_ratio == 'adapt'
+    if featured_media != blank
+      assign image_ratio = featured_media.aspect_ratio
+    else
+      assign image_ratio = '1'
+    endif
+  endif
+
+  assign second_image = ''
+  if settings.pcard_show_second_img and product.images.size > 1 and product.images[1] != blank
+    assign second_image = product.images[1]
+  endif
+
+  if enable_quick_add == null
+    assign enable_quick_add = settings.pcard_show_cart_button
+  endif
+
+  if enable_quick_view == null
+    assign enable_quick_view = settings.pcard_show_quickview_button
+  endif
+
+  if enable_compare_checkbox == null
+    assign enable_compare_checkbox = false
+  endif
+
+  assign mobile_hide_quick_add = settings.pcard_mobile_hide_quick_add
+
+  assign atc_button_tag = 'a'
+  unless settings.pcard_choose_options_actions == 'product_page'
+    assign atc_button_tag = 'button'
+  endunless
+
+  if use_short_text_for_atc_button == null
+    assign use_short_text_for_atc_button = false
+  endif
+
+  assign product_url = product.url
+
+  if remove_params
+    assign product_url = product_url | split: '?' | first
+  endif
+
+  assign card_wrapper_class = ''
+  if custom_class != blank
+    assign card_wrapper_class = card_wrapper_class | append: ' ' | append: custom_class
+  endif
+  if mobile_hide_quick_add
+    assign card_wrapper_class = card_wrapper_class | append: ' mobile-hide-quick-add'
+  endif
+
+  assign quick_view_suffix = quick_view_suffix | default: ''
+  assign quick_view_modal_id = 'QuickView-' | append: product.id | append: '-' | append: section.id | append: quick_view_suffix
+
+  assign loading = 'lazy'
+  assign fetchpriority = 'low'
+  if section_index < 3 and index == 1
+    assign loading = 'eager'
+    assign fetchpriority = 'high'
+  endif
+
+  if pcard_style == null
+    assign pcard_style = settings.pcard_style
+  endif
+
+  # Update default values here also need to update for pcard-color-swatch.liquid
+  assign image_sizes = image_sizes | default: '450px'
+  assign image_widths = '70, 140, 165, 355, 450, 535, 710, 900, 1070, 1420'
+
+  assign color_scheme_first = settings.color_schemes | first
+  assign parent_color_scheme = parent_color_scheme | default: color_scheme_first
+
+  if color_inherit == nil
+    assign parent_background = parent_color_scheme.settings.background | downcase
+    assign card_background = settings.pcard_color_scheme.settings.background | downcase
+    assign color_inherit = false
+    if parent_background == card_background
+      assign color_inherit = true
+    endif
+  endif
+-%}
+<div
+  class="product-card product-card-style-{{ pcard_style }}{% if pcard_style == 'card' %} color-{{ settings.pcard_color_scheme }}{% endif %}{{ card_wrapper_class }}{% if list_on_mobile %} product-card-list-on-mobile{% endif %}{% if color_inherit %} color-inherit{% endif %}"
+>
+  <div class="product-card__wrapper h-full">
+    <div class="product-card__image-wrapper{% if second_image == blank %} product-card__image-wrapper--main-only{% endif %} {% if list_on_mobile %}desktop-{% endif %}color-{{ settings.pcard_overlay_color_scheme }} bg-none">
+      <a href="{{ product.url }}" aria-label="{{ product.title | escape }}" tabindex="-1">
+        <motion-element data-motion="zoom-out-sm" class="block">
+          {%- if featured_media -%}
+            {%- unless first_media_type == 'video' or first_media_type == 'external_video' -%}
+              <div
+                class="media-wrapper product-card__image product-card__image--main"
+                style="--aspect-ratio: {{ image_ratio }}"
+              >
+                {%- assign first_image_widths = image_widths | append: ', ' | append: featured_media.width -%}
+                {{
+                  featured_media
+                  | image_url: width: featured_media.width
+                  | image_tag:
+                    loading: loading,
+                    fetchpriority: fetchpriority,
+                    class: 'motion-reduce',
+                    widths: first_image_widths,
+                    sizes: image_sizes,
+                    is: 'image-lazy'
+                }}
+              </div>
+              {%- unless second_image == blank -%}
+                <div
+                  class="media-wrapper product-card__image product-card__image--second inset-full hidden md:block"
+                  style="--aspect-ratio: {{ image_ratio }}"
+                >
+                  {%- assign second_image_widths = image_widths | append: ', ' | append: second_image.width -%}
+                  {{
+                    second_image
+                    | image_url: width: second_image.width
+                    | image_tag:
+                      loading: 'lazy',
+                      class: 'motion-reduce',
+                      widths: second_image_widths,
+                      sizes: image_sizes,
+                      is: 'image-lazy'
+                  }}
+                </div>
+              {%- endunless -%}
+            {%- else -%}
+              <div class="media media--adapt" style="--media-ratio: {{ image_ratio }};">
+                {% render 'video',
+                  video: product.featured_media,
+                  muted: true,
+                  autoplay: true,
+                  loop: true,
+                  cover_image: featured_media,
+                  show_play_button: false
+                %}
+              </div>
+            {%- endunless -%}
+          {%- else -%}
+            <div class="product-card__image product-card__image--main" style="--aspect-ratio: {{ image_ratio }};">
+              {{- 'product-1' | placeholder_svg_tag: 'placeholder-svg' -}}
+            </div>
+          {%- endif -%}
+        </motion-element>
+      </a>
+      {%- render 'pcard-badges', product: product -%}
+      {%- if search_best_match -%}
+        <span class="tb-search__match-badge">{{ 'templates.search.best_match' | t }}</span>
+      {%- endif -%}
+      {%- render 'pcard-flash-sale', product: product -%}
+      {%- if enable_quick_view -%}
+        <button
+          class="product-card__quickview btn btn--icon-circle {{ settings.quickview_button_style }} no-js-hidden"
+          aria-label="{{ 'products.product.quick_view' | t }}"
+          aria-controls="{{ quick_view_modal_id }}"
+          aria-haspopup="dialog"
+          type="button"
+        >
+          <span class="btn__text flex gap-1 items-center">{%- render 'icon-search', size: 'large' -%}</span>
+        </button>
+      {%- endif -%}
+      {%- if enable_quick_add -%}
+        {%- liquid
+          assign product_form_id = 'quick-add-' | append: section.id | append: product.id
+          assign qty_rules = false
+          if variant.quantity_rule.min > 1 or variant.quantity_rule.max != null or variant.quantity_rule.increment > 1
+            assign qty_rules = true
+          endif
+        -%}
+        {%- liquid
+          # Products with direct add to cart (no options popup): add the first variant and open the cart drawer
+          assign needs_options = false
+          if product.variants.size > 1 or qty_rules
+            assign needs_options = true
+          endif
+          assign card_skus = product.variants | map: 'sku'
+          if card_skus.size > 0 and qty_rules == false
+            assign needs_options = false
+          endif
+        -%}
+        {%- if needs_options -%}
+          <div class="product-card__actions product-card__main-actions{% unless settings.pcard_choose_options_actions == 'product_page' %} no-js-hidden{% endunless %}">
+            <{{ atc_button_tag }}
+              {% if settings.pcard_choose_options_actions == 'product_page' %}
+                href="{{- product_url -}}"
+              {% else %}
+                aria-controls="{{ quick_view_modal_id }}"
+                aria-haspopup="dialog"
+                type="button"
+              {% endif %}
+              class="product-card__atc product-card__action-button btn {{ settings.pcard_button_style }}"
+            >
+              <div class="btn__text flex gap-1 items-center">
+                <span class="product-card__atc-icon product-card__action-icon inline-flex md:hidden">
+                  {%- render 'icon-cart', name: settings.cart_icon -%}
+                </span>
+                <span class="product-card__atc-text product-card__action-text">
+                  {%- if use_short_text_for_atc_button -%}
+                    {{- 'products.product.choose_options_short' | t -}}
+                  {%- else -%}
+                    {{- 'products.product.choose_options' | t -}}
+                  {%- endif -%}
+                </span>
+              </div>
+            </{{ atc_button_tag }}>
+          </div>
+        {%- else -%}
+          {%- form 'product',
+            product,
+            id: product_form_id,
+            class: 'product-card__actions product-card__main-actions',
+            novalidate: 'novalidate',
+            data-type: 'add-to-cart-form',
+            is: 'product-form'
+          -%}
+            <input
+              type="hidden"
+              name="id"
+              value="{{- variant.id -}}"
+              class="product-variant-id"
+              {% if variant.available == false %}
+                disabled
+              {% endif %}
+            >
+            <button
+              id="{{ product_form_id }}-submit"
+              type="submit"
+              name="add"
+              {% if variant.available == false %}
+                disabled
+              {% endif %}
+              aria-label="{{ 'products.product.add_to_cart' | t }}"
+              class="product-card__atc product-card__action-button btn {{ settings.pcard_button_style }}"
+            >
+              <div class="btn__text flex gap-1 items-center">
+                <span class="product-card__atc-icon product-card__action-icon inline-flex md:hidden">
+                  {%- render 'icon-cart', name: settings.cart_icon -%}
+                </span>
+                <span class="product-card__atc-text product-card__action-text">
+                  {%- if variant.available -%}
+                    {%- if use_short_text_for_atc_button -%}
+                      {{- 'products.product.add_to_cart_short' | t -}}
+                    {%- else -%}
+                      {{- 'products.product.add_to_cart' | t -}}
+                    {%- endif -%}
+                  {%- else -%}
+                    {{- 'products.product.sold_out' | t -}}
+                  {%- endif -%}
+                </span>
+              </div>
+              {% render 'loading-spinner' %}
+            </button>
+          {%- endform -%}
+        {%- endif -%}
+      {%- endif -%}
+      {%- if enable_compare_checkbox -%}
+        <compare-checkbox class="product-card__compare hidden">
+          <label
+            data-tooltip="left"
+            class="flex items-center justify-center cursor-pointer"
+            for="CompareCheckbox-{{ section.id }}-{{ block.id }}-{{ product.id }}"
+          >
+            <input
+              id="CompareCheckbox-{{ section.id }}-{{ block.id }}-{{ product.id }}"
+              class="js-compare-checkbox"
+              type="checkbox"
+              name="product-compare"
+              data-product-id="{{ product.id }}"
+              data-product-url="{{ product.url }}"
+            >
+            <span class="tooltip pointer-events-none">{{- 'products.product.compare' | t -}}</span>
+          </label>
+        </compare-checkbox>
+      {%- endif -%}
+    </div>
+    <div class="product-card__info text-{{ settings.pcard_content_alignment }}">
+      {%- if show_vendor and product.vendor != blank -%}
+        <p class="product-card__vendor text-sm-extra m-0">
+          <a
+            href="{{ product.vendor | url_for_vendor }}"
+            class="reversed-link"
+            aria-label="{{ 'accessibility.vendor' | t }}{{ product.vendor }}"
+          >
+            {{- product.vendor -}}
+          </a>
+        </p>
+      {%- endif -%}
+      {%- if show_type and product.type != blank -%}
+        <p class="product-card__type text-sm-extra m-0">
+          <a
+            href="{{ product.type | url_for_type }}"
+            class="reversed-link"
+            aria-label="{{ 'accessibility.product_type' | t }}{{ product.type }}"
+          >
+            {{- product.type -}}
+          </a>
+        </p>
+      {%- endif -%}
+      <h3 class="product-card__title text-pcard-title">
+        <a
+          class="reversed-link block {% if settings.pcard_title_line_limit != 'none' %} text-limit-{{ settings.pcard_title_line_limit }}{% endif %}"
+          href="{{ product.url }}"
+        >
+          <span class="reversed-link__text">{{- product.title -}}</span>
+        </a>
+      </h3>
+      {%- if search_card -%}
+        {%- liquid
+          assign search_title_parts = product.title | split: ' - '
+          assign search_title_words = search_title_parts[0] | split: ' '
+          assign search_capacity = ''
+          assign search_previous_word = ''
+          for search_word in search_title_words
+            assign search_word_lower = search_word | downcase
+            if search_word_lower contains 'gal'
+              assign search_capacity = search_previous_word
+              break
+            endif
+            assign search_previous_word = search_word
+          endfor
+
+          assign search_dimensions = ''
+          for search_option in product.options_with_values
+            assign search_option_name = search_option.name | downcase
+            if search_option_name contains 'size' or search_option_name contains 'dimension'
+              assign search_option_value = variant.options[forloop.index0] | default: search_option.values.first
+              if search_option_value contains 'x' or search_option_value contains '×'
+                assign search_dimensions = search_option_value | remove: ' inches' | remove: ' inch' | remove: ' pulgadas' | remove: ' pulg.'
+              endif
+            endif
+          endfor
+
+          assign search_count = product.metafields.custom.count.value
+          if search_count.size > 0
+            assign search_count = search_count.first | round
+          endif
+          if search_count == blank and search_title_parts.size > 2
+            assign search_count = search_title_parts[2] | split: '/' | first | strip
+          endif
+        -%}
+        {%- if search_dimensions != blank or search_capacity != blank or search_count != blank -%}
+          <div class="tb-search__specs" aria-label="{{ 'templates.search.product_specs' | t }}">
+            {%- if search_dimensions != blank -%}
+              <span>{{ search_dimensions | escape }}</span>
+            {%- elsif search_capacity != blank -%}
+              <span>{{ search_capacity | escape }} gal</span>
+            {%- endif -%}
+            {%- if search_count != blank -%}
+              <span>{{ search_count | escape }} / case</span>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- endif -%}
+      {%- if show_price -%}
+        
+      {%- liquid
+        # Bulk / subscription savings note with per-case price table (enabled per SKU)
+        assign tbs_skus = product.variants | map: 'sku'
+        assign tbs_p1 = 0
+        assign tbs_p3 = 0
+        assign tbs_p10 = 0
+        assign tbs_pp = 0
+        assign tbs_pc = 0
+        assign tbs_sub = 0
+        if tbs_skus.size > 0
+          for v in product.variants
+            if v.options contains '1 Case' or v.options contains '1 Cases' or v.options contains '1 Caja' or v.options contains '1 Cajas'
+              assign tbs_p1 = v.price
+              if v.selling_plan_allocations.size > 0
+                assign tbs_sub = v.selling_plan_allocations.first.price | times: 100.0 | divided_by: v.price | round
+                assign tbs_sub = 100 | minus: tbs_sub
+              endif
+            elsif v.options contains '3 Case' or v.options contains '3 Cases' or v.options contains '3 Caja' or v.options contains '3 Cajas'
+              assign tbs_p3 = v.price | divided_by: 3.0 | round
+            elsif v.options contains '10 Case' or v.options contains '10 Cases' or v.options contains '10 Caja' or v.options contains '10 Cajas'
+              assign tbs_p10 = v.price | divided_by: 10.0 | round
+            else
+              for o in v.options
+                if o contains 'Pallet' or o contains 'Palé'
+                  assign tbs_pc = o | split: '(' | last | split: ' ' | first | plus: 0
+                  assign tbs_pp = v.price | times: 1.0 | divided_by: tbs_pc | round
+                endif
+              endfor
+            endif
+          endfor
+        endif
+        assign tbs_last = tbs_pc | minus: 1
+      -%}
+      {%- if tbs_p1 > 0 and tbs_pp > 0 -%}
+        <div class="tbs-price" style="color: #c4301c; font-size: 18px; font-weight: 700; line-height: 1.3;">{%- if show_details_link == true -%}From {{ tbs_p1 | money }} <small>/ case</small>{%- else -%}{{ tbs_pp | money }} - {{ tbs_p1 | money }}{% if search_card %} <small>/ case</small>{% endif %}{%- endif -%}</div>
+      {%- elsif product.variants.size == 1 -%}
+        <div class="tbs-price" style="color: #c4301c; font-size: 18px; font-weight: 700; line-height: 1.3;">{{ product.price | money }}</div>
+      {%- else -%}
+        {% render 'price', product: product, alignment: settings.pcard_content_alignment %}
+      {%- endif -%}
+      {%- if tbs_p1 > 0 and tbs_p3 > 0 and tbs_p10 > 0 and tbs_pp > 0 -%}
+        <div class="tbs">
+          <div class="tbs__line">
+            <span>{% if request.locale.iso_code == 'es' %}Más ahorro por volumen o con suscripción{% else %}More savings with bulk or subscription{% endif %}</span>
+            <button type="button" class="tbs__info" aria-expanded="false" aria-label="{% if request.locale.iso_code == 'es' %}Ver precios por volumen{% else %}Show bulk pricing{% endif %}" onclick="var t=this.closest('.tbs').querySelector('.tbs__panel');t.hidden=!t.hidden;this.setAttribute('aria-expanded',String(!t.hidden));">
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.5" r="1.3" fill="currentColor"/></svg>
+            </button>
+          </div>
+          <div class="tbs__panel" hidden>
+            <div class="tbs__cap">{% if request.locale.iso_code == 'es' %}Precio por caja{% else %}Price per case{% endif %}</div>
+            <div class="tbs__grid">
+              <span>1-2</span><span>3-9</span><span>10-{{ tbs_last }}</span><span>{{ tbs_pc }}+</span>
+              <b>{{ tbs_p1 | money }}</b><b>{{ tbs_p3 | money }}</b><b>{{ tbs_p10 | money }}</b><b>{{ tbs_pp | money }}</b>
+            </div>
+            {%- if tbs_sub > 0 -%}<div class="tbs__cap">{% if request.locale.iso_code == 'es' %}Suscríbete y ahorra: {{ tbs_sub }}% de descuento adicional en cada entrega{% else %}Subscribe &amp; save: extra {{ tbs_sub }}% off every delivery{% endif %}</div>{%- endif -%}
+          </div>
+        </div>
+        <style>
+          .tbs { margin-top: 6px; font-size: 13px; line-height: 1.35; }
+          .tbs__line { display: block; } .tbs__line .tbs__info { vertical-align: -3px; margin-left: 2px; }
+          .tbs__info { all: unset; display: inline-flex; flex: 0 0 auto; cursor: pointer; color: inherit; border-radius: 50%; }
+          .tbs__info:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+          .tbs__cap { margin-top: 8px; font-size: 11.5px; color: #6b7080; }
+          .tbs__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 4px; border: 1px solid #d9dbe3; border-radius: 6px; text-align: center; }
+          .tbs__grid span, .tbs__grid b { padding: 5px 2px; font-size: 11.5px; white-space: nowrap; }
+          .tbs__grid b { font-weight: 600; border-top: 1px solid #ececf1; }
+        </style>
+      {%- endif -%}
+      {%- endif -%}
+      {%- if show_color_swatches -%}
+        {%- render 'pcard-color-swatch',
+          product: product,
+          image_sizes: image_sizes,
+          image_widths: image_widths,
+          enable_quick_view: enable_quick_view,
+          quick_view_modal_id: quick_view_modal_id
+        -%}
+      {%- endif -%}
+      {%- liquid
+        # Always-visible Add To Cart button at the bottom of the card (enabled per SKU); hides the hover button
+        assign tba_skus = product.variants | map: 'sku'
+        assign tba_id = 'tb-atc-' | append: section.id | append: product.id
+      -%}
+      {%- if show_details_link == true or tba_skus.size > 0 -%}
+        {%- form 'product', product, id: tba_id, class: 'tba', novalidate: 'novalidate', data-type: 'add-to-cart-form', is: 'product-form' -%}
+          <input type="hidden" name="id" value="{{- variant.id -}}" class="product-variant-id"{% unless variant.available %} disabled{% endunless %}>
+          <button id="{{ tba_id }}-submit" type="submit" name="add" class="btn tba__btn"{% unless variant.available %} disabled{% endunless %}>
+            <span class="btn__text">{% if variant.available %}{% if request.locale.iso_code == 'es' %}Agregar al carrito{% else %}Add To Cart{% endif %}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}</span>
+            {% render 'loading-spinner' %}
+          </button>
+        {%- endform -%}
+        <style>
+          .product-card:has(.tba) .product-card__image-wrapper .product-card__main-actions { display: none !important; }
+          .tba { margin-top: auto; padding-top: 12px; }
+          .product-card:has(.tba) { height: 100%; }
+          .product-card:has(.tba) .product-card__wrapper { height: 100%; display: flex; flex-direction: column; }
+          .product-card:has(.tba) .product-card__info { flex: 1 1 auto; display: flex; flex-direction: column; }
+          .tba .tba__btn { width: 100%; min-height: 46px; padding: 10px 16px; border: 0 !important; border-radius: 999px; background: #ff7a00 !important; color: #fff !important; font-size: 15px; font-weight: 700; letter-spacing: .02em; cursor: pointer; box-shadow: none !important; }
+          .tba .tba__btn::before, .tba .tba__btn::after { display: none !important; }
+          .tba .tba__btn:hover { filter: brightness(1.07); }
+          .tba .tba__btn:disabled { opacity: .55; cursor: not-allowed; }
+        </style>
+      {%- endif -%}
+    </div>
+    <div class="product-card__list-actions hidden gap-3 flex-col">
+      {%- if enable_quick_add -%}
+        {%- liquid
+          assign product_form_id = 'list-view-quick-add-' | append: section.id | append: product.id
+          assign qty_rules = false
+          if variant.quantity_rule.min > 1 or variant.quantity_rule.max != null or variant.quantity_rule.increment > 1
+            assign qty_rules = true
+          endif
+        -%}
+        {%- liquid
+          # Products with direct add to cart (no options popup): add the first variant and open the cart drawer
+          assign needs_options = false
+          if product.variants.size > 1 or qty_rules
+            assign needs_options = true
+          endif
+          assign card_skus = product.variants | map: 'sku'
+          if card_skus.size > 0 and qty_rules == false
+            assign needs_options = false
+          endif
+        -%}
+        {%- if needs_options -%}
+          <div class="product-card__list-actions-main">
+            <{{ atc_button_tag }}
+              {% if settings.pcard_choose_options_actions == 'product_page' %}
+                href="{{- product_url -}}"
+              {% else %}
+                aria-controls="{{ quick_view_modal_id }}"
+                aria-haspopup="dialog"
+                type="button"
+              {% endif %}
+              class="product-card__list-atc btn btn--primary"
+            >
+              <span class="btn__text flex gap-1 items-center">
+                {%- if use_short_text_for_atc_button -%}
+                  {{- 'products.product.choose_options_short' | t -}}
+                {%- else -%}
+                  {{- 'products.product.choose_options' | t -}}
+                {%- endif -%}
+              </span>
+            </{{ atc_button_tag }}>
+          </div>
+        {%- else -%}
+          {%- form 'product',
+            product,
+            id: product_form_id,
+            class: 'product-card__list-actions-main',
+            novalidate: 'novalidate',
+            data-type: 'add-to-cart-form',
+            is: 'product-form'
+          -%}
+            <input
+              type="hidden"
+              name="id"
+              value="{{- variant.id -}}"
+              class="product-variant-id"
+              {% if variant.available == false %}
+                disabled
+              {% endif %}
+            >
+            <button
+              id="{{ product_form_id }}-submit"
+              type="submit"
+              name="add"
+              {% if variant.available == false %}
+                disabled
+              {% endif %}
+              aria-label="{{ 'products.product.add_to_cart' | t }}"
+              class="product-card__list-atc btn btn--primary w-full"
+            >
+              <span class="btn__text flex gap-1 items-center">
+                {%- if variant.available -%}
+                  {%- if use_short_text_for_atc_button -%}
+                    {{- 'products.product.add_to_cart_short' | t -}}
+                  {%- else -%}
+                    {{- 'products.product.add_to_cart' | t -}}
+                  {%- endif -%}
+                {%- else -%}
+                  {{- 'products.product.sold_out' | t -}}
+                {%- endif -%}
+              </span>
+              {% render 'loading-spinner' %}
+            </button>
+          {%- endform -%}
+        {%- endif -%}
+      {%- endif -%}
+      <a href="{{- product_url -}}" class="btn btn--secondary">
+        <span class="btn__text flex gap-1 items-center">{{- 'products.product.view_details' | t -}}</span>
+      </a>
+    </div>
+  </div>
+  {%- if settings.pcard_choose_options_actions == 'open_popup' or enable_quick_view -%}
+    {% render 'quick-view-modal', modal_id: quick_view_modal_id, product: product %}
+  {%- endif -%}
+</div>

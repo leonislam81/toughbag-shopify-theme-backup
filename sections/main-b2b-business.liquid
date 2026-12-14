@@ -1,0 +1,23 @@
+{% render 'b2b-business-content', b2b_section: section %}
+
+{% schema %}
+{
+  "name": "ToughBag B2B page",
+  "tag": "section",
+  "class": "section-toughbag-b2b",
+  "settings": [
+    { "type": "text", "id": "hero_eyebrow", "label": "Hero eyebrow", "default": "ToughBag for business" },
+    { "type": "text", "id": "hero_heading", "label": "Hero heading", "default": "Bulk trash bags for business, without the guesswork." },
+    { "type": "textarea", "id": "hero_text", "label": "Hero introduction", "default": "For facilities, contractors, and property teams, a better bulk order starts with the right spec. Match your can capacity, compare bag dimensions and thickness, then choose from the case and pallet options listed for each product." },
+    { "type": "text", "id": "primary_label", "label": "Primary button label", "default": "Browse business bags" },
+    { "type": "text", "id": "secondary_label", "label": "Secondary button label", "default": "Talk through an order" },
+    { "type": "text", "id": "logos_heading", "label": "Customer logos heading", "default": "Trusted by businesses" },
+    { "type": "textarea", "id": "logos_text", "label": "Customer logos text", "default": "Dependable bags for teams with a lot of work to get through." }
+  ],
+  "blocks": [
+    { "type": "logo", "name": "Customer logo", "settings": [ { "type": "url", "id": "logo_url", "label": "Logo image URL" }, { "type": "text", "id": "company_name", "label": "Company name" } ] }
+  ],
+  "max_blocks": 12,
+  "presets": [ { "name": "ToughBag B2B page" } ]
+}
+{% endschema %}

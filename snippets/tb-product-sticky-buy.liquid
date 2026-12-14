@@ -1,0 +1,56 @@
+{%- assign tb_sticky_variant = product.selected_or_first_available_variant -%}
+<div class="tb-sticky-buy" data-tb-sticky-buy aria-hidden="true">
+  <div class="tb-sticky-buy__inner">
+    <div class="tb-sticky-buy__product">
+      {%- if product.featured_image -%}
+        {{ product.featured_image | image_url: width: 120 | image_tag: widths: '60, 120', sizes: '60px', loading: 'lazy', alt: product.title }}
+      {%- endif -%}
+      <span>{{ product.title | escape }}<small>{{ tb_sticky_variant.sku | escape }}</small></span>
+    </div>
+    <div class="tb-sticky-buy__action">
+      <strong data-tb-sticky-price>{{ tb_sticky_variant.price | money }} / {% if request.locale.iso_code == 'es' %}caja{% else %}case{% endif %}</strong>
+      <button type="button" data-tb-sticky-atc{% unless product.available %} disabled{% endunless %}>
+        {% if request.locale.iso_code == 'es' %}Agregar al carrito{% else %}Add to cart{% endif %}
+      </button>
+    </div>
+  </div>
+</div>
+<script>
+  (function () {
+    var bar = document.querySelector('[data-tb-sticky-buy]');
+    if (!bar || bar.dataset.initialized === 'true') return;
+    bar.dataset.initialized = 'true';
+    var sourcePrice = document.querySelector('[data-tb-price-summary] [data-tb-price-case]');
+    var sourceButton = document.querySelector('.bbb__atc[data-atc]');
+    var targetPrice = bar.querySelector('[data-tb-sticky-price]');
+    var stickyButton = bar.querySelector('[data-tb-sticky-atc]');
+
+    function syncPrice() {
+      if (sourcePrice && targetPrice) {
+        targetPrice.textContent = sourcePrice.textContent.trim() + ' / ' + (document.documentElement.lang.indexOf('es') === 0 ? 'caja' : 'case');
+      }
+    }
+    function setVisible(visible) {
+      bar.classList.toggle('is-visible', visible);
+      bar.setAttribute('aria-hidden', visible ? 'false' : 'true');
+    }
+    if (sourceButton && 'IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        setVisible(!entries[0].isIntersecting && entries[0].boundingClientRect.top < 0);
+      }, { threshold: 0 });
+      observer.observe(sourceButton);
+    } else if (sourceButton) {
+      window.addEventListener('scroll', function () {
+        setVisible(sourceButton.getBoundingClientRect().bottom < 0);
+      }, { passive: true });
+    }
+    if (sourcePrice && 'MutationObserver' in window) {
+      new MutationObserver(syncPrice).observe(sourcePrice, { childList: true, characterData: true, subtree: true });
+    }
+    if (stickyButton) stickyButton.addEventListener('click', function () {
+      var addToCart = document.querySelector('.bbb__atc[data-atc]');
+      if (addToCart && !addToCart.disabled) addToCart.click();
+    });
+    syncPrice();
+  })();
+</script>

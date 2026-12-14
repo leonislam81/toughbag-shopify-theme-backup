@@ -1,0 +1,128 @@
+{%- comment -%}
+  Product header (Plastic Place style): title, spec line, rating (only if a reviews app has
+  written real ratings to product.metafields.reviews), stock, SKU and three highlights.
+  Usage: {% render 'tb-product-header', product: product, block: block %}
+{%- endcomment -%}
+{%- liquid
+  assign bs = block.settings
+  assign tb_es = false
+  if request.locale.iso_code == 'es'
+    assign tb_es = true
+  endif
+  assign v = product.selected_or_first_available_variant
+  assign parts = product.title | split: ' - '
+  # Size = the word right before "Gallon" (English titles) or "galones" (Spanish titles)
+  assign size = ''
+  assign prev_word = ''
+  assign words = parts[0] | split: ' '
+  for w in words
+    assign wl = w | downcase
+    if wl contains 'gal'
+      assign size = prev_word
+      break
+    endif
+    assign prev_word = w
+  endfor
+  assign thick = parts[1]
+  assign count = parts[2] | split: '/' | first | split: ' ' | first
+  assign color = parts[3]
+  assign rating = product.metafields.reviews.rating.value
+  assign rating_count = product.metafields.reviews.rating_count
+  # Per-product values for the highlight text: [thickness], [dims], [capacity]
+  assign tb_thick = thick | downcase | strip
+  assign tb_dims = ''
+  assign tb_cap = size
+  for opt in product.options_with_values
+    assign oname = opt.name | downcase
+    if oname == 'size' or oname == 'tamaño'
+      assign tb_dims = opt.values.first | remove: ' inches' | remove: ' pulgadas'
+      if tb_es
+        assign tb_dims = tb_dims | append: ' pulg., '
+      else
+        assign tb_dims = tb_dims | append: ' in, '
+      endif
+    elsif oname == 'capacity' or oname == 'capacidad'
+      assign tb_cap = opt.values.first | remove: ' Galones' | remove: ' galones' | remove: ' Gal'
+    endif
+  endfor
+-%}
+<div class="tbph" id="tbph-{{ block.id }}">
+  <div class="tbph__eyebrow-row">
+    {%- if product.type != blank -%}<span class="tbph__type">{{ product.type | escape }}</span>{%- endif -%}
+    {%- if product.available -%}
+      <span class="tbph__stock is-in"><span class="tbph__stock-dot" aria-hidden="true"></span>{% if tb_es %}En existencia{% else %}In stock{% endif %}</span>
+    {%- else -%}
+      <span class="tbph__stock is-out"><span class="tbph__stock-dot" aria-hidden="true"></span>{% if tb_es %}Agotado{% else %}Out of stock{% endif %}</span>
+    {%- endif -%}
+  </div>
+  <h1 class="tbph__title">{{ product.title | split: ' - ' | slice: 0, 3 | join: ' - ' }}</h1>
+  <div class="tbph__spec">
+    {%- if size != blank -%}<span>{{ size }} {% if tb_es %}galones{% else %}Gallon{% endif %}</span>{%- endif -%}
+    {%- if color != blank -%}<span>{{ color }}</span>{%- endif -%}
+    {%- if thick != blank -%}<span>{{ thick }}</span>{%- endif -%}
+    {%- if count != blank -%}<span>{{ count }} {% if tb_es %}bolsas{% else %}bags{% endif %}</span>{%- endif -%}
+  </div>
+  <div class="tbph__row">
+    {%- if rating and rating_count.value > 0 -%}
+      {%- assign pct = rating.rating | divided_by: rating.scale_max | times: 100 -%}
+      <span class="tbph__stars" aria-label="{{ rating.rating | round: 1 }} {% if tb_es %}de{% else %}out of{% endif %} {{ rating.scale_max }}"><span style="width: {{ pct }}%"></span></span>
+      <a class="tbph__reviews" href="#reviews">{{ rating_count.value }} {% if tb_es %}reseñas{% else %}Reviews{% endif %}</a>
+    {%- endif -%}
+  </div>
+  {%- if v.sku != blank -%}<div class="tbph__sku">SKU: {{ v.sku }}</div>{%- endif -%}
+  <ul class="tbph__points">
+    {%- for i in (1..3) -%}
+      {%- capture k1 -%}point{{ i }}_title{%- endcapture -%}
+      {%- capture k2 -%}point{{ i }}_text{%- endcapture -%}
+      {%- if bs[k1] != blank or bs[k2] != blank -%}
+        <li>
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          {%- assign ptxt = bs[k2] | replace: '[thickness]', tb_thick | replace: '[dims]', tb_dims | replace: '[capacity]', tb_cap -%}
+          {%- assign pfirst = ptxt | slice: 0 | upcase -%}
+          {%- assign ptxt = ptxt | slice: 1, 500 | prepend: pfirst -%}
+          <span><strong>{{ bs[k1] }}</strong> {{ ptxt }}</span>
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+  <div class="tbph__price-line" data-tb-price-summary aria-live="polite">
+    <strong data-tb-price-case>{{ v.price | money }}</strong>
+    <span>{% if tb_es %}por caja{% else %}per case{% endif %}</span>
+    <span class="tbph__price-unit"><b data-tb-price-bag></b> {% if tb_es %}por bolsa{% else %}per bag{% endif %}</span>
+  </div>
+</div>
+<style>
+  #tbph-{{ block.id }} { color: #0b1a4f; }
+  #tbph-{{ block.id }} .tbph__eyebrow-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 9px; }
+  #tbph-{{ block.id }} .tbph__type { color: #e85f00; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+  #tbph-{{ block.id }} .tbph__title { margin: 0 0 10px; font-size: clamp(28px, 2.6vw, 42px); line-height: 1.12; font-weight: 800; color: #0b1a4f; letter-spacing: -0.035em; }
+  #tbph-{{ block.id }} .tbph__spec { display: flex; flex-wrap: wrap; gap: 0; font-size: 16px; color: #53627e; margin-bottom: 12px; }
+  #tbph-{{ block.id }} .tbph__spec span + span::before { content: "\2022"; margin: 0 9px; color: #a8b3c5; }
+  #tbph-{{ block.id }} .tbph__row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 13px; }
+  #tbph-{{ block.id }} .tbph__row:empty { display: none; }
+  #tbph-{{ block.id }} .tbph__stars { position: relative; display: inline-block; font-size: 18px; line-height: 1; letter-spacing: 2px; color: #d1d5db; }
+  #tbph-{{ block.id }} .tbph__stars::before { content: "\2605\2605\2605\2605\2605"; }
+  #tbph-{{ block.id }} .tbph__stars span { position: absolute; inset: 0 auto 0 0; overflow: hidden; white-space: nowrap; color: #f08a24; }
+  #tbph-{{ block.id }} .tbph__stars span::before { content: "\2605\2605\2605\2605\2605"; }
+  #tbph-{{ block.id }} .tbph__reviews { font-size: 15px; font-weight: 700; color: #0b1a4f; text-decoration: none; }
+  #tbph-{{ block.id }} .tbph__stock { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 750; white-space: nowrap; }
+  #tbph-{{ block.id }} .tbph__stock.is-in { color: #13834b; }
+  #tbph-{{ block.id }} .tbph__stock.is-out { color: #b42318; }
+  #tbph-{{ block.id }} .tbph__stock-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  #tbph-{{ block.id }} .tbph__sku { font-size: 13px; color: #53627e; margin-bottom: 16px; }
+  #tbph-{{ block.id }} .tbph__points { list-style: none; margin: 0 0 6px; padding: 0; display: grid; gap: 10px; }
+  #tbph-{{ block.id }} .tbph__points li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.45; }
+  #tbph-{{ block.id }} .tbph__points svg { flex: 0 0 20px; width: 20px; height: 20px; color: #f97316; margin-top: 1px; }
+  #tbph-{{ block.id }} .tbph__points strong { font-weight: 700; }
+  #tbph-{{ block.id }} .tbph__price-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; color: #53627e; }
+  #tbph-{{ block.id }} .tbph__price-line > strong { color: #0b1a4f; font-size: 29px; font-weight: 850; letter-spacing: -.04em; line-height: 1.1; }
+  #tbph-{{ block.id }} .tbph__price-line > span { font-size: 13px; }
+  #tbph-{{ block.id }} .tbph__price-unit { margin-left: auto; font-weight: 700; }
+  #tbph-{{ block.id }} .tbph__price-unit b { color: #0b1a4f; }
+  @media (max-width: 749px) {
+    #tbph-{{ block.id }} .tbph__spec { font-size: 14px; }
+    #tbph-{{ block.id }} .tbph__points li { font-size: 14px; }
+    #tbph-{{ block.id }} .tbph__price-line { margin-top: 18px; }
+    #tbph-{{ block.id }} .tbph__price-line > strong { font-size: 27px; }
+  }
+</style>

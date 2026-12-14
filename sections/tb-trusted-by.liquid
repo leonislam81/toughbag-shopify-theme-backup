@@ -1,0 +1,86 @@
+{{ 'tb-trusted-by.css' | asset_url | stylesheet_tag }}
+
+<div class="tbh">
+  <section class="section tb-trusted-by" id="trusted-by" aria-labelledby="tb-trusted-heading-{{ section.id }}">
+    <div class="wrap">
+      <div class="tb-trusted-by__head">
+        <div class="eyebrow">{{ section.settings.eyebrow | escape }}</div>
+        <h2 id="tb-trusted-heading-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+        <p>{{ section.settings.description | escape }}</p>
+      </div>
+      <ul class="tb-trusted-by__grid" role="list" aria-label="{% if request.locale.iso_code == 'es' %}Logos de clientes{% else %}ToughBag customer logos{% endif %}">
+        {% for block in section.blocks %}
+          {% if block.settings.logo_url != blank %}
+            <li class="tb-trusted-by__item" {{ block.shopify_attributes }}>
+              <img src="{{ block.settings.logo_url | escape }}" alt="{{ block.settings.company_name | escape }}" width="320" height="120" loading="lazy" decoding="async">
+            </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+</div>
+{% schema %}
+{
+  "name": "ToughBag customer logos",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Built for real work"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Trusted by businesses"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Dependable bags for teams with a lot of work to get through."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "logo",
+      "name": "Customer logo",
+      "settings": [
+        {
+          "type": "url",
+          "id": "logo_url",
+          "label": "Logo image URL"
+        },
+        {
+          "type": "text",
+          "id": "company_name",
+          "label": "Company name"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "ToughBag customer logos",
+      "blocks": [
+        { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0000_Layer-56-copy.png?v=1791557853&width=320", "company_name": "American Airlines" } },
+        { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0001_Layer-55.png?v=1791557853&width=320", "company_name": "SpaceX" } },
+        { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0011_Layer-44.png?v=1791557853&width=320", "company_name": "Chevron" } },
+        { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0004_Layer-48.png?v=1791557853&width=320", "company_name": "Harley-Davidson" } },
+        { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0007_Whole_Foods_Market_201x_logo_svg.png?v=1791557853&width=320", "company_name": "Whole Foods Market" } },
+        { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0002_Layer-54.png?v=1791557853&width=320", "company_name": "UPS" } },
+        { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0005_Layer-57.png?v=1791557853&width=320", "company_name": "Harvard University" } },
+        { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0006_Layer-56.png?v=1791557853&width=320", "company_name": "The New York Times" } },
+        { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0008_Layer-47.png?v=1791557853&width=320", "company_name": "U.S. Air Force" } },
+        { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0010_Layer-45.png?v=1791557853&width=320", "company_name": "Planet Fitness" } },
+        { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0003_Layer-58.png?v=1791557853&width=320", "company_name": "Georgia-Pacific" } },
+        { "type": "logo", "settings": { "logo_url": "https://toughbag.com/cdn/shop/files/customers_logos_0009_Layer-46.png?v=1791557853&width=320", "company_name": "RAC" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
+

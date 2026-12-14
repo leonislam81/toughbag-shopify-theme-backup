@@ -1,0 +1,502 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "breadcrumbs_Gxg9wp": {
+      "type": "breadcrumbs",
+      "disabled": true,
+      "settings": {
+        "container": "fixed",
+        "text_alignment": "start",
+        "padding_top": 16,
+        "padding_bottom": 20
+      }
+    },
+    "collection_list_slider_YxYNUF": {
+      "type": "collection-list-slider",
+      "blocks": {
+        "featured_collection_rgkBMr": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "home-1",
+            "image": "shopify://shop_images/kitchen_c2e0267a-0744-4846-85fd-c74bb081b50f.jpg",
+            "title": "Kitchen"
+          }
+        },
+        "featured_collection_zNiAyE": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "outdoor",
+            "image": "shopify://shop_images/outdoors_c10a5433-81f0-424b-a6d2-23ae24b75fe0.jpg",
+            "title": "Outdoor"
+          }
+        },
+        "featured_collection_3DTBwk": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "storage",
+            "image": "shopify://shop_images/storage_e52e5675-e629-4e0c-8bea-9c86c86d229a.jpg",
+            "title": "Storage"
+          }
+        },
+        "featured_collection_PHdkL6": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "construction",
+            "image": "shopify://shop_images/construction_cd858e06-a6d8-4dfd-8b51-61524aa68879.jpg",
+            "title": "Construction"
+          }
+        },
+        "featured_collection_PXmwDq": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "landscaping",
+            "image": "shopify://shop_images/gardening_dd402b36-859d-44f6-a87f-88eb436b94ff.jpg",
+            "title": "Landscaping"
+          }
+        },
+        "featured_collection_FRdTdB": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "janitorial",
+            "image": "shopify://shop_images/janitor_f904299f-67e3-41a9-b1f3-c6263f6a2bd9.jpg",
+            "title": "Janitorial"
+          }
+        },
+        "featured_collection_CNQhjY": {
+          "type": "featured_collection",
+          "disabled": true,
+          "settings": {
+            "collection": "bathroom",
+            "image": "shopify://shop_images/bathroom_65cc6474-d435-43e6-9b55-75e9c6ed4f53.jpg",
+            "title": "Bathroom"
+          }
+        },
+        "featured_collection_7Bf8qf": {
+          "type": "featured_collection",
+          "disabled": true,
+          "settings": {
+            "collection": "hospitality",
+            "image": "shopify://shop_images/hospitality_0417e2fe-4e84-4308-949b-34ca72f7892f.jpg",
+            "title": "Hospitality"
+          }
+        },
+        "featured_collection_k7XfiM": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "public-sector",
+            "image": "shopify://shop_images/public_1e240094-d710-4371-a984-af5521ce6963.jpg",
+            "title": "Public Sector"
+          }
+        },
+        "featured_collection_hMRyDA": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "biohazard",
+            "image": "shopify://shop_images/biohazard_96abca5e-70b2-4e76-a9ef-5157df6d20a8.jpg",
+            "title": "Biohazard"
+          }
+        }
+      },
+      "block_order": [
+        "featured_collection_rgkBMr",
+        "featured_collection_zNiAyE",
+        "featured_collection_3DTBwk",
+        "featured_collection_PHdkL6",
+        "featured_collection_PXmwDq",
+        "featured_collection_FRdTdB",
+        "featured_collection_CNQhjY",
+        "featured_collection_7Bf8qf",
+        "featured_collection_k7XfiM",
+        "featured_collection_hMRyDA"
+      ],
+      "custom_css": [
+        "@media (max-width: 767.98px) {collection-list.swipe-mobile {display: block !important; overflow: visible !important; } .collection-list__items {grid: auto-flow/repeat(4, minmax(0, 1fr)) !important; width: 100% !important; gap: 10px 8px !important; padding-bottom: 10px !important; } .collection-list__items > * {width: auto !important; min-width: 0 !important; } .collection-card__inner {padding-top: 7px !important; line-height: 0; } .collection-card__title {font-size: 12px !important; line-height: 1.2 !important; white-space: nowrap; }}"
+      ],
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "",
+        "section_header_alignment": "center",
+        "section_header_alignment_mobile": "center",
+        "subheading": "",
+        "heading": "",
+        "highlight_style": "none",
+        "highlight_font_style": "italic",
+        "highlight_style_color": "",
+        "highlight_text_color": "",
+        "heading_size": "h1",
+        "description": "",
+        "text_size": "text-base",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "btn--underline",
+        "button_icon": "none",
+        "card_color_scheme": "",
+        "card_style": "standard",
+        "card_heading_size": "text-base",
+        "card_image_ratio": "1/1",
+        "card_image_width": "medium",
+        "card_image_padding": "none",
+        "rounded_card_image": true,
+        "mobile_layout": "vertical",
+        "carousel_item_size": "fixed",
+        "columns_desktop": 8,
+        "carousel_control_color_scheme": "",
+        "padding_top": 28,
+        "padding_bottom": 0,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "banner": {
+      "type": "main-collection-banner",
+      "blocks": {
+        "collection_info_zUNyKV": {
+          "type": "collection_info",
+          "settings": {
+            "heading_size": "h2",
+            "heading_tag": "h1",
+            "show_description": true,
+            "padding_top": 10,
+            "padding_bottom": 10
+          }
+        }
+      },
+      "block_order": [
+        "collection_info_zUNyKV"
+      ],
+      "custom_css": [],
+      "settings": {
+        "container": "full",
+        "color_scheme": "scheme-aae12640-0a30-4601-be75-75114da9df22",
+        "text_alignment": "center",
+        "show_collection_image": false,
+        "image_overlay_opacity": 0,
+        "image_position": "right",
+        "image_height": "small",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "image_height_mobile": "auto",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "blocks": {
+        "image_card_mwkyJy": {
+          "type": "image_card",
+          "disabled": true,
+          "settings": {
+            "color_scheme": "scheme-inverse",
+            "image_position": 1,
+            "image_ratio": "adapt",
+            "image_overlay_opacity": 10,
+            "content_position": "split-bottom-button",
+            "content_alignment": "center",
+            "content_spacing": "small",
+            "content_gap": "fitted",
+            "card_link": "",
+            "subheading": "Home & Decor",
+            "subheading_style": "",
+            "heading": "Saving $30 for Lighting",
+            "highlight_style": "none",
+            "highlight_font_style": "italic",
+            "highlight_style_color": "",
+            "highlight_text_color": "",
+            "heading_size": "h3",
+            "heading_size_mobile": "inherit",
+            "heading_size_custom": 18,
+            "description": "",
+            "text_size": "text-base",
+            "button_label": "Shop Now",
+            "button_style": "btn--primary",
+            "button_icon": "none",
+            "enable_preload_image": false
+          }
+        }
+      },
+      "block_order": [
+        "image_card_mwkyJy"
+      ],
+      "custom_css": [],
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-1",
+        "products_per_page": 20,
+        "columns_desktop": 4,
+        "column_gap": "medium",
+        "row_gap": "large",
+        "pagination": "number",
+        "enable_filtering": true,
+        "enable_color_swatch": true,
+        "filter_type": "vertical",
+        "expand_filter_groups": "Availability, Price, Color, Size, Capacity, Type, Thickness",
+        "enable_sorting": false,
+        "enable_layout_switching": true,
+        "columns_mobile": "2",
+        "padding_top": 28,
+        "padding_bottom": 60,
+        "show_section_divider": true,
+        "divider_width": "fixed"
+      }
+    },
+    "rich_text_dgPtDV": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_kVf6qj": {
+          "type": "heading",
+          "settings": {
+            "heading": "About Hospitality Trash Bags",
+            "highlight_style": "none",
+            "highlight_font_style": "italic",
+            "highlight_style_color": "",
+            "highlight_text_color": "",
+            "heading_size": "h3"
+          }
+        },
+        "text_xtLQE8": {
+          "type": "text",
+          "settings": {
+            "text": "<p>From classic wood and metal to contemporary acrylic and glass, each material brings unique advantages to furniture design. Wood offers timeless strength and natural warmth, while metal adds resilience and industrial charm. Acrylic and glass, on the other hand, bring a modern touch, providing sleek, versatile options for contemporary spaces. The choice of material is not just about appearance; it defines durability and functionality, ensuring each piece serves its purpose beautifully.</p><p>When selecting furniture, it’s important to think beyond aesthetics. The right pieces create a cohesive atmosphere that balances beauty, practicality, and longevity. Minimalist designs, with their clean lines and simplicity, appeal to those who value modern elegance. However, traditional styles like Victorian, Art Deco, or Mid-Century Modern captivate with their intricate details and timeless craftsmanship, offering a sense of history and character that enriches any space.</p><p>This guide explores a variety of furniture styles and materials, helping you discover what aligns with your preferences and needs. Whether you lean toward contemporary sophistication or classic charm, choosing the right furniture ensures your space reflects your unique personality while meeting functional requirements. With the right selections, you can create a harmonious and inviting home.</p>",
+            "text_size": "text-base",
+            "text_line_limit": "5-lines",
+            "button_style": "btn--underline",
+            "button_icon": "none"
+          }
+        }
+      },
+      "block_order": [
+        "heading_kVf6qj",
+        "text_xtLQE8"
+      ],
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-10",
+        "use_color_scheme_in_container": true,
+        "content_spacing": "standard",
+        "content_alignment": "left",
+        "padding_top": 0,
+        "padding_bottom": 60,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "buttons_with_icon_MjeR8i": {
+      "type": "buttons-with-icon",
+      "blocks": {
+        "button_item_BiWcgC": {
+          "type": "button_item",
+          "settings": {
+            "button_label": "Living Room",
+            "button_link": "",
+            "icon": "check"
+          }
+        },
+        "button_item_cMN9jF": {
+          "type": "button_item",
+          "settings": {
+            "button_label": "Planters",
+            "button_link": "",
+            "icon": "check"
+          }
+        },
+        "button_item_brEqap": {
+          "type": "button_item",
+          "settings": {
+            "button_label": "Gravel Rug",
+            "button_link": "",
+            "icon": "check"
+          }
+        },
+        "button_item_cdXxtW": {
+          "type": "button_item",
+          "settings": {
+            "button_label": "Table Mirror",
+            "button_link": "",
+            "icon": "check"
+          }
+        },
+        "button_item_JJW7dr": {
+          "type": "button_item",
+          "settings": {
+            "button_label": "Table Wears",
+            "button_link": "",
+            "icon": "check"
+          }
+        },
+        "button_item_BACqy3": {
+          "type": "button_item",
+          "settings": {
+            "button_label": "Dining Decor",
+            "button_link": "",
+            "icon": "check"
+          }
+        },
+        "button_item_LxTaHn": {
+          "type": "button_item",
+          "settings": {
+            "button_label": "Ray Table Lamp",
+            "button_link": "",
+            "icon": "check"
+          }
+        },
+        "button_item_EqXp3Y": {
+          "type": "button_item",
+          "settings": {
+            "button_label": "Chairs",
+            "button_link": "",
+            "icon": "check"
+          }
+        },
+        "button_item_7tzdU9": {
+          "type": "button_item",
+          "settings": {
+            "button_label": "Living Room",
+            "button_link": "",
+            "icon": "check"
+          }
+        },
+        "button_item_idaFU3": {
+          "type": "button_item",
+          "settings": {
+            "button_label": "Planters",
+            "button_link": "",
+            "icon": "check"
+          }
+        }
+      },
+      "block_order": [
+        "button_item_BiWcgC",
+        "button_item_cMN9jF",
+        "button_item_brEqap",
+        "button_item_cdXxtW",
+        "button_item_JJW7dr",
+        "button_item_BACqy3",
+        "button_item_LxTaHn",
+        "button_item_EqXp3Y",
+        "button_item_7tzdU9",
+        "button_item_idaFU3"
+      ],
+      "disabled": true,
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "",
+        "section_header_alignment": "left",
+        "section_header_alignment_mobile": "inherit",
+        "subheading": "",
+        "heading": "Popular Search",
+        "highlight_style": "none",
+        "highlight_font_style": "italic",
+        "highlight_style_color": "",
+        "highlight_text_color": "",
+        "heading_size": "h2",
+        "item_alignment": "left",
+        "item_button_style": "btn--icon",
+        "item_button_font": "button",
+        "enable_slider": true,
+        "swipe_on_mobile": true,
+        "show_section_divider": false,
+        "divider_width": "fixed",
+        "padding_top": 0,
+        "padding_bottom": 60
+      }
+    },
+    "scrolling_promotion_Fy9Yhn": {
+      "type": "scrolling-promotion",
+      "blocks": {
+        "text_gijz7Q": {
+          "type": "text",
+          "settings": {
+            "text_link": "",
+            "text": "Fast Delivery",
+            "text_size": "h4",
+            "text_opacity": 100,
+            "use_custom_color": false,
+            "custom_color": "#000000"
+          }
+        },
+        "text_3TVCPg": {
+          "type": "text",
+          "settings": {
+            "text_link": "",
+            "text": "30 Days Free Returns",
+            "text_size": "h4",
+            "text_opacity": 100,
+            "use_custom_color": false,
+            "custom_color": "#000000"
+          }
+        },
+        "text_iD6689": {
+          "type": "text",
+          "settings": {
+            "text_link": "",
+            "text": "Secure Payment",
+            "text_size": "h4",
+            "text_opacity": 100,
+            "use_custom_color": false,
+            "custom_color": "#000000"
+          }
+        },
+        "text_CtJBtL": {
+          "type": "text",
+          "settings": {
+            "text_link": "",
+            "text": "24/7 Customer Support",
+            "text_size": "h4",
+            "text_opacity": 100,
+            "use_custom_color": false,
+            "custom_color": "#000000"
+          }
+        },
+        "text_dGmg9m": {
+          "type": "text",
+          "settings": {
+            "text_link": "",
+            "text": "Sustainable Materials",
+            "text_size": "h4",
+            "text_opacity": 100,
+            "use_custom_color": false,
+            "custom_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "text_gijz7Q",
+        "text_3TVCPg",
+        "text_iD6689",
+        "text_CtJBtL",
+        "text_dGmg9m"
+      ],
+      "custom_css": [],
+      "settings": {
+        "color_scheme": "scheme-7",
+        "direction": "left",
+        "pause_on_hover": true,
+        "speed": 0.2,
+        "h_spacing": 80,
+        "show_section_divider": false,
+        "padding_top": 22,
+        "padding_bottom": 22
+      }
+    }
+  },
+  "order": [
+    "breadcrumbs_Gxg9wp",
+    "collection_list_slider_YxYNUF",
+    "banner",
+    "product-grid",
+    "rich_text_dgPtDV",
+    "buttons_with_icon_MjeR8i",
+    "scrolling_promotion_Fy9Yhn"
+  ]
+}
